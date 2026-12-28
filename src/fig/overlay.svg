@@ -4,5 +4,5 @@
 <path d="M8 104H332" stroke="currentColor" stroke-width="1.2"/>
 <text x="8" y="136" fill="currentColor">piece(</text><text x="62" y="136" fill="var(--accent)" font-weight="700">white</text><text x="116" y="136" fill="currentColor">,</text><text x="130" y="136" fill="var(--accent)" font-weight="700">queen</text><text x="172" y="136" fill="currentColor">)</text><text x="200" y="136" fill="var(--accent)" font-weight="700">square(d, 1)</text>
 <g fill="none" stroke="var(--accent)" stroke-width="1.4"><path d="M84 38V62M150 38V62M224 38V62"/></g>
-<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="84" y="164" text-anchor="middle">из нижней</text><text x="152" y="164" text-anchor="middle"></text><text x="176" y="164">из верхней</text></g>
+<g font-family="PT Sans, sans-serif" font-size="12" fill="var(--soft)"><text x="83" y="160" text-anchor="middle">из нижней</text><text x="151" y="160" text-anchor="middle">из верхней</text><text x="250" y="160" text-anchor="middle">из верхней</text></g>
 </svg>
