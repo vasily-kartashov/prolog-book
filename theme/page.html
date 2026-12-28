@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title$ · Пролог. Большая интерактивная книга</title>
-<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="book.css?v=$v$">
 </head>
 <body>
 <header class="top"><a href="index.html">Пролог. Большая интерактивная книга</a><span>$part$</span></header>
@@ -17,8 +17,8 @@ $body$
 </main>
 <footer>© 2026 Vasily Kartashov &lt;<a href="mailto:info@kartashov.com">info@kartashov.com</a>&gt;<br>
 Текст и рисунки: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru" rel="license">CC BY-NC-SA 4.0</a>. Программы выполняются прямо в вашем браузере, на движке <a href="https://github.com/mthom/scryer-prolog">Scryer Prolog</a>.</footer>
-$if(number)$<script src="engine.js"></script>
-<script src="tools.js"></script>
-<script src="book.js"></script>$endif$
+$if(number)$<script src="engine.js?v=$v$"></script>
+<script src="tools.js?v=$v$"></script>
+<script src="book.js?v=$v$"></script>$endif$
 </body>
 </html>

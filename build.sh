@@ -7,7 +7,9 @@ out=${SITE:-site}
 mkdir -p "$out"
 cp -R theme/fonts theme/book.css theme/book.js theme/tools.js LICENSE.md THIRD-PARTY.md LICENSE-CC-BY-NC-SA-4.0.txt engine/LICENSE-scryer-prolog engine/LICENSES-rust-crates.txt "$out/"
 cp "${ENGINE:-engine/dist/engine-embedded.js}" "$out/engine.js"
-page() { pandoc "src/$1.md" -f markdown -t html --syntax-highlighting=none --lua-filter theme/book.lua --template theme/page.html -o "$out/$1.html" $2; }
+# The stamp makes browsers fetch styles and scripts again when they change
+v=$(cat theme/book.css theme/*.js "$out/engine.js" | cksum | cut -d" " -f1)
+page() { pandoc "src/$1.md" -f markdown -t html --syntax-highlighting=none --lua-filter theme/book.lua --template theme/page.html -V v="$v" -o "$out/$1.html" $2; }
 page index
 prev=''; chapters=$(cd src && ls ch*.md | sed 's/\.md$//')
 for c in $chapters; do
