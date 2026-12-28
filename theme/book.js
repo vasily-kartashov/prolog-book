@@ -211,7 +211,7 @@ async function verify(checks, parts, say) {
     const need = want.split(' ; ').map(x => x.trim()), got = [...new Set(r.all.map(a => ordered(q, a)))];
     const extra = r.all.find(a => !need.includes(ordered(q, a))), miss = need.filter(x => !got.includes(x));
     if (extra) return fail(`На вопрос «${q}» приходит лишний ответ: ${extra}.` + added());
-    if (miss.length) return fail(r.all.length ? `На вопрос «${q}» ответы приходят не все: не хватает ${miss.length}.` + added() : `На вопрос «${q}» ответов нет, а они должны быть.` + added());
+    if (miss.length) return fail(r.all.length ? `На вопрос «${q}» приходят не все ответы, пропало: ${miss.length}.` + added() : `На вопрос «${q}» ответов нет, а они должны быть.` + added());
   }
   say.className = 'say good'; say.textContent = 'Верно.';
 }
