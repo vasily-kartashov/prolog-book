@@ -160,16 +160,32 @@ function checker(box) {
     else fail(`Не хватает ответов: ${miss.length}. Все ли сведения учтены?`);
   };
 }
-function programCell(id, original, uses, label, name = '') {
+function programCell(id, original, uses, label, name = '', shown = false) {
   const cell = el('div', 'cell program-cell'), area = el('textarea'), bar = el('div', 'bar'), warn = el('p', 'warn');
   const back = el('button', '', 'Вернуть как было'), about = el('span', '', label); back.hidden = true;
-  uses.forEach((u, i) => { const a = el('a', '', `«${programs.get(u).name}»`); a.href = '#' + u; about.append(i ? ', ' : ' Сюда же входит ', a); });
-  if (uses.length) about.append('.');
+  if (!shown) uses.forEach((u, i) => { const a = el('a', '', `«${programs.get(u).name}»`); a.href = '#' + u; about.append(i ? ', ' : ' Сюда же входит ', a); });
+  if (!shown && uses.length) about.append('.');
   area.value = original; area.spellcheck = false; area.autocapitalize = 'off'; area.setAttribute('aria-label', 'Программа, её можно править');
   area.oninput = () => { grow(area); back.hidden = area.value === original; warn.textContent = ''; };
-  back.onclick = () => { area.value = original; area.oninput(); };
+  back.onclick = () => { area.value = original; area.dispatchEvent(new Event('input')); };
   bar.append(about, back); cell.append(area, bar, warn); cell.id = id; programs.set(id, {id, uses, area, warn, name});
   return {cell, bar, area};
+}
+// The programs an exercise starts from, shown above its editor so that nobody has to scroll back.
+// The text follows the program in the chapter. In an editable panel the change goes the other way too.
+function given(parts, direct, box, editable) {
+  const panel = el('div', 'given'), above = box.previousElementSibling;
+  for (const p of parts) {
+    const fold = el('details'), text = el(editable ? 'textarea' : 'pre');
+    const put = () => { if (!editable) text.textContent = p.area.value.trimEnd(); else if (text.value !== p.area.value) text.value = p.area.value; if (editable) grow(text); };
+    if (editable) { text.spellcheck = false; text.autocapitalize = 'off'; text.setAttribute('aria-label', 'Программа, её можно править'); text.oninput = () => { p.area.value = text.value; p.area.dispatchEvent(new Event('input')); }; }
+    else text.tabIndex = 0;
+    // Counters and other helpers, and a program that stands right above, start folded.
+    fold.open = direct.includes(p.id) && !/inference_(count|limit)/.test(p.area.value) && !(above && (above === p.area.parentNode || above.contains(p.area)));
+    fold.append(el('summary', '', 'Дано: ' + (p.name ? `«${p.name}»` : 'программа')), text); fold.ontoggle = put;
+    p.area.addEventListener('input', put); put(); panel.append(fold);
+  }
+  return panel;
 }
 // «Проверить» asks the reader's rule several questions and shows the first that goes wrong.
 const show = a => a.length ? a.join(' ; ') : 'false';
@@ -307,15 +323,19 @@ for (const e of document.querySelectorAll('pre.program, pre.query, pre.log, pre.
     e.replaceWith(stepsCell(e.textContent.trim().replace(/^\?-\s*/, ''), q => `match_show(${quoted(q)}).`, matchRow, {label: 'Две записи, соединённые знаком ='}));
   } else if (e.dataset.expect) {
     const id = nearest, own = usesOf(e);
-    e.querySelector('p').after(queryCell('', () => sourceOf(own.length ? own : [id]), {check: checker(e)}));
+    const ids = own.length ? own : [id];
+    e.querySelector('p').after(given(sourceOf(ids), ids, e, true), queryCell('', () => sourceOf(ids), {check: checker(e)}));
   } else {
     const pre = e.querySelector('pre.answer-cell'), id = e.id + '-rule', checks = e.querySelector('.checks').textContent.trim().split('\n');
-    const {cell, bar} = programCell(id, pre.textContent.trimEnd() + (pre.textContent.trimEnd().endsWith(':-') ? '\n    ' : ''), usesOf(e), 'Ваша программа.');
+    const {cell, bar} = programCell(id, pre.textContent.trimEnd() + (pre.textContent.trimEnd().endsWith(':-') ? '\n    ' : ''), usesOf(e), 'Ваша программа.', '', true);
     const go = el('button', 'main', 'Проверить'), say = el('p', 'say'); say.setAttribute('role', 'status'); cell.classList.add('rule-cell');
     go.onclick = async () => { go.disabled = true; if (active) active.dispatchEvent(new Event('retire')); await verify(checks, sourceOf([id]), say); go.disabled = false; };
     cell.querySelector('textarea').addEventListener('input', () => { say.textContent = ''; });
     bar.prepend(go); cell.append(say); pre.replaceWith(cell);
-    cell.after(queryCell('', () => sourceOf([id])));
+    // given="…" names programs that are only read; ask="no" is for answers found on paper
+    const ids = [...usesOf(e), ...(e.dataset.given || '').split(' ').filter(Boolean)];
+    if (ids.length) cell.before(given(sourceOf(ids), ids, e));
+    if (e.dataset.ask !== 'no') cell.after(queryCell('', () => sourceOf([id])));
   }
 }
 document.querySelectorAll('.program-cell textarea').forEach(grow);

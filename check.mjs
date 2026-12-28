@@ -39,6 +39,7 @@ async function chapter(ch) {
   async function rule(id, text) { const c = ex(id).locator('.rule-cell'); await c.locator('textarea').fill(text); await c.locator('button.main').click(); return say(c); }
   for (const x of blocks) {
     const d = await ex(x.id).evaluate(e => ({...e.dataset}));
+    if ((d.uses || d.given || d.expect) && !await ex(x.id).locator('.given details').count()) fail(x.id, 'the program it starts from is not shown');
     if (d.expect) {
       const prog = p.locator('.program-cell textarea').first(), original = await prog.inputValue();
       if (d.facts) { if (await question(x.id, d.solution) === 'Верно.') fail(x.id, 'passes without new facts'); await prog.fill(original + '\n' + d.facts); }
