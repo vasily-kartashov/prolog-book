@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 160" role="img" aria-label="Середина программы: отношения journal, step и sign. Слева в неё входит прочитанный файл, справа выходит напечатанная табличка" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<rect x="82" y="22" width="176" height="126" rx="10" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="170" y="58" font-family="Fira Mono, monospace">journal</text><text x="170" y="86" font-family="Fira Mono, monospace">step</text><text x="170" y="114" font-family="Fira Mono, monospace">sign</text>
+<text x="170" y="142" font-size="12" fill="var(--accent)">только отношения</text>
+<path d="M8 86H78m-7 -5l7 5-7 5M262 86H332m-7 -5l7 5-7 5" stroke="var(--care)" stroke-width="2" fill="none"/>
+<text x="40" y="70">файл</text><text x="300" y="70">табличка</text>
+<g fill="var(--care)" font-size="12"><text x="40" y="108">прочли</text><text x="300" y="108">напечатали</text></g></svg>
