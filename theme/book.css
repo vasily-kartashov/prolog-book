@@ -48,7 +48,7 @@ button.main{background:var(--accent);color:var(--on-accent)}
 button[hidden]{display:none}
 .out{margin:0;padding:0 1.1rem .8rem;background:none;white-space:pre-wrap;overflow-wrap:anywhere;font:.95rem/1.65 "Fira Mono",monospace}
 .out:empty{display:none}
-.say{padding:0 1.1rem .9rem;margin:0;font:.98rem/1.5 "PT Sans",sans-serif}.say:empty{display:none}
+.say{padding:0 1.1rem .9rem;margin:0;overflow-wrap:anywhere;font:.98rem/1.5 "PT Sans",sans-serif}.say:empty{display:none}
 .say.good{color:var(--good)}.say.bad{color:var(--care)}
 .exercise{margin:2.6rem 0}.exercise>p:first-child{margin-bottom:.6em}
 details{margin:.3rem 0;font:1rem/1.55 "PT Sans",sans-serif}
