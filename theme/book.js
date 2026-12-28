@@ -30,14 +30,18 @@ const usesOf = e => (e.dataset.uses || '').split(' ').filter(Boolean);
 const joined = parts => parts.map(p => p.area.value.trimEnd()).join('\n') + '\n';
 // The engine reports a variable used once; the reader sees it under the program that has it.
 function warn(parts, out) {
-  for (const p of parts) p.warn.textContent = '';
+  const names = new Map(parts.map(p => [p, new Set()]));
   for (const m of out.matchAll(/[Ss]ingleton variables? ([^\n]*?) at line (\d+)/g)) {
     let line = +m[2];
     for (const p of parts) {
       const n = p.area.value.trimEnd().split('\n').length;
-      if (line <= n) { p.warn.textContent += (p.warn.textContent ? ' ' : '') + `Внимание: ${m[1]} встречается в правиле только один раз. Нет ли здесь описки?`; break; }
+      if (line <= n) { m[1].split(/,\s*/).forEach(x => names.get(p).add(x)); break; }
       line -= n;
     }
+  }
+  for (const [p, set] of names) {
+    const all = [...set];
+    p.warn.textContent = !all.length ? '' : `Внимание: ${all.length > 1 ? all.slice(0, -1).join(', ') + ' и ' + all.at(-1) + ' встречаются' : all[0] + ' встречается'} в записи только один раз. Нет ли здесь описки?`;
   }
 }
 async function ask(text, parts) {
@@ -180,8 +184,13 @@ async function verify(checks, parts, say) {
     if (r.type === 'program-error') return fail('Программу не удалось прочитать. ' + (explain(r.text) || r.text));
     if (r.type === 'raised') return fail(`Вопрос «${q}» закончился ошибкой. ` + (explain(r.text) || r.text));
     if (!r.all) { stop(); return fail('Пролог не справился и запущен заново. Попробуйте ещё раз.'); }
-    if (want === 'yes') { if (!r.all.includes('true')) return fail(`На вопрос «${q}» должно быть true, а получилось ${show(r.all)}.`); continue; }
-    if (want === 'no') { if (r.all.length) return fail(`На вопрос «${q}» должно быть false, а получилось ${show(r.all)}.`); continue; }
+    if (want === 'yes') { if (!r.all.includes('true')) return fail(`На вопрос «${q}» должно быть true, а получилось ${show(r.all)}.` + added()); continue; }
+    if (want === 'no') { if (r.all.length) return fail(`На вопрос «${q}» должно быть false, а получилось ${show(r.all)}.` + added()); continue; }
+    if (want === 'one' || want === 'many') {
+      const n = new Set(r.all).size;
+      if (want === 'one' ? n !== 1 : n < 2) return fail(`На вопрос «${q}» ${want === 'one' ? 'должен быть ровно один ответ' : 'должно быть несколько разных ответов'}, а получилось: ${show(r.all)}.` + added());
+      continue;
+    }
     const need = want.split(' ; ').map(x => x.trim()), got = [...new Set(r.all.map(a => ordered(q, a)))];
     const extra = r.all.find(a => !need.includes(ordered(q, a))), miss = need.filter(x => !got.includes(x));
     if (extra) return fail(`На вопрос «${q}» приходит лишний ответ: ${extra}.` + added());

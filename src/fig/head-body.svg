@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 150" role="img" aria-label="Голова: одна вертикаль File в обеих клетках. Тело: ряды From и To различны" font-family="Fira Mono, monospace" font-size="14" fill="currentColor">
+<text x="8" y="34">rook(move(</text><text x="24" y="58">square(<tspan fill="var(--accent)" font-weight="700">File</tspan>, From),</text><text x="24" y="82">square(<tspan fill="var(--accent)" font-weight="700">File</tspan>, To)))</text><text x="8" y="124">:- dif(From, To).</text>
+<g fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M208 22H216V88H208M216 55H226M170 112H178V130H170M178 121H226"/></g>
+<g font-family="PT Sans, sans-serif" font-size="14"><text x="232" y="50" font-weight="700">голова:</text><text x="232" y="68">форма хода</text><text x="232" y="118" font-weight="700">тело:</text><text x="232" y="136">ряды разные</text></g>
+</svg>

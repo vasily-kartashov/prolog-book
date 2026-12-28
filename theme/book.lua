@@ -36,7 +36,14 @@ local function inner(blocks)
   if solution then out:extend(details('answer', 'Решение', pandoc.Blocks{pandoc.CodeBlock(solution.text)})) end
   return out
 end
+-- A link to a chapter that is not written yet stays plain text
+local function link(l)
+  local page = l.target:match('^(ch%d+p?)%.html')
+  if not page then return end
+  local h = io.open('src/'..page..'.md'); if h then h:close() else return l.content end
+end
 function Pandoc(doc)
+  doc = doc:walk{Link = link}
   local out = pandoc.Blocks{}
   for _, b in ipairs(doc.blocks) do
     if b.t == 'Div' and b.classes:includes('note') then

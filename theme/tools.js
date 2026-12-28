@@ -5,6 +5,7 @@ window.TOOLS = String.raw`
 :- use_module(library(charsio)).
 :- use_module(library(dif)).
 :- use_module(library(format)).
+:- use_module(library(iso_ext)).
 
 % log_show(+Program, +Query, +Limit): run Query against the text of Program, one step at a time.
 % A state is s(Goals, Names): goals still to reach, and the variables that have a name.
@@ -50,7 +51,8 @@ log_goals(G, Rest, [G|Rest]).
 % n(NextStep, NextNode, CurrentNode, Limit)
 log_run(_, _, _, _, n(K,_,_,Limit)) :- K > Limit, !, log_line([limit]).
 log_run(s([],Names), Asked, Clauses, Stack, n(K,M,At,L)) :- !,
-    log_bindings(Asked, Names, Names, Bs),
+    log_bindings(Asked, Names, Names, Bs0),
+    log_waiting(Names, Ws), log_join_two(Bs0, Ws, Bs),
     log_stack(Stack, Open),
     log_line([answer, At, Bs, Open]),
     log_back(Asked, Clauses, Stack, n(K,M,At,L)).
@@ -137,11 +139,23 @@ log_changed_([N|Ns], Names, Ts) :-
     ;   log_text(V, Names, T), atom_chars(N, Cs), append(Cs, [' ','=',' '|T], X), Ts = [X|Ts0]
     ),
     log_changed_(Ns, Names, Ts0).
+% Conditions that are still waiting belong to the answer
+log_waiting(Names, Text) :-
+    copy_term(Names, Names1, Gs0),
+    log_plain(Gs0, Gs), log_texts(Gs, Names1, Ts), log_join(Ts, Text).
+log_plain([], []).
+log_plain([G|Gs], [P|Ps]) :- ( G = _:P0 -> P = P0 ; P = G ), log_plain(Gs, Ps).
+log_join_two([], B, B) :- !.
+log_join_two(A, [], A) :- !.
+log_join_two(A, B, C) :- log_join([A,B], C).
 log_bindings(Asked, _, Names, Text) :- log_changed(Asked, Names, Text).
 
 log_rest(Goals, Names, Text) :- log_texts(Goals, Names, Ts), log_join(Ts, Text).
 log_texts([], _, []).
-log_texts([G|Gs], Names, [T|Ts]) :- log_text(G, Names, T), log_texts(Gs, Names, Ts).
+log_texts([G|Gs], Names, [T|Ts]) :-
+    log_text(G, Names, T0),
+    (   nonvar(G), G = (_;_) -> append(['('|T0], [')'], T) ; T = T0 ),
+    log_texts(Gs, Names, Ts).
 log_stack([], []).
 log_stack([p(K,_,_,Alts,_)|Ps], Text) :-
     length(Alts, N), number_chars(K, Kc), number_chars(N, Nc),

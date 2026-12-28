@@ -1,0 +1,8 @@
+<svg viewBox="0 0 340 236" role="img" aria-label="Приглашение для Розы Марковны. Обращение — текст, roza — имя, 17 — число, may — имя" font-family="PT Sans, sans-serif" font-size="15" fill="currentColor">
+<rect x="8" y="10" width="206" height="184" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 60H214" stroke="currentColor" stroke-width=".6"/>
+<text x="22" y="41" font-weight="700">Приглашение</text>
+<text x="22" y="92">кому:</text><text x="22" y="124">число:</text><text x="22" y="152">месяц:</text><text x="22" y="180">«Дорогая Роза…»</text>
+<g font-family="Fira Mono, monospace"><text x="84" y="92">roza</text><text x="84" y="124">17</text><text x="84" y="152">may</text></g>
+<g stroke="var(--accent)" stroke-width="1.4"><path d="M134 87H246M116 119H246M122 147H246M150 175H246"/></g>
+<g fill="var(--accent)" font-weight="700"><text x="254" y="92">имя</text><text x="254" y="124">число</text><text x="254" y="152">имя</text><text x="254" y="180">текст</text></g>
+<text x="170" y="224" text-anchor="middle" font-size="13" fill="var(--soft)">четыре сведения, три рода</text></svg>

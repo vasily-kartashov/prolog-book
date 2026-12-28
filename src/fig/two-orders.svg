@@ -1,0 +1,6 @@
+<svg viewBox="0 0 340 196" role="img" aria-label="Один вопрос, два порядка целей: слева тринадцать шагов и шесть ветвей, справа три шага подряд" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor">
+<g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M110 24L20 74V124M110 24L56 74V124M110 24L128 74V124M110 24L164 74V124M110 24L200 74V124" opacity=".5"/><path d="M110 24L92 74V124" stroke="var(--accent)" stroke-width="2.4"/><path d="M292 24V124" stroke="var(--accent)" stroke-width="2.4"/></g>
+<g fill="var(--soft)"><circle cx="20" cy="74" r="6"/><circle cx="56" cy="74" r="6"/><circle cx="128" cy="74" r="6"/><circle cx="164" cy="74" r="6"/><circle cx="200" cy="74" r="6"/></g>
+<g fill="var(--accent)"><circle cx="110" cy="24" r="6"/><circle cx="92" cy="74" r="6"/><circle cx="92" cy="124" r="6"/><circle cx="292" cy="24" r="6"/><circle cx="292" cy="74" r="6"/><circle cx="292" cy="124" r="6"/></g>
+<path d="M15 119l10 10M25 119l-10 10M51 119l10 10M61 119l-10 10M123 119l10 10M133 119l-10 10M159 119l10 10M169 119l-10 10M195 119l10 10M205 119l-10 10" stroke="var(--care)" stroke-width="2.2"/>
+<g text-anchor="middle"><text x="110" y="158">от старших</text><text x="292" y="158">от Миши</text><g fill="var(--soft)"><text x="110" y="178">13 шагов</text><text x="292" y="178">3 шага</text></g></g></svg>

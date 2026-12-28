@@ -1,0 +1,8 @@
+<svg viewBox="0 0 340 176" role="img" aria-label="Запись piece(Colour, queen) на square(d, 1) и запись piece(white, What) на Where вместе дают piece(white, queen) на square(d, 1)" font-family="Fira Mono, monospace" font-size="14" fill="currentColor">
+<text x="8" y="30" fill="currentColor">piece(</text><text x="62" y="30" fill="currentColor">Colour</text><text x="116" y="30" fill="currentColor">,</text><text x="130" y="30" fill="currentColor">queen</text><text x="172" y="30" fill="currentColor">)</text><text x="200" y="30" fill="currentColor">square(d, 1)</text>
+<text x="8" y="78" fill="currentColor">piece(</text><text x="62" y="78" fill="currentColor">white</text><text x="116" y="78" fill="currentColor">,</text><text x="130" y="78" fill="currentColor">What</text><text x="172" y="78" fill="currentColor">)</text><text x="200" y="78" fill="currentColor">Where</text>
+<path d="M8 104H332" stroke="currentColor" stroke-width="1.2"/>
+<text x="8" y="136" fill="currentColor">piece(</text><text x="62" y="136" fill="var(--accent)" font-weight="700">white</text><text x="116" y="136" fill="currentColor">,</text><text x="130" y="136" fill="var(--accent)" font-weight="700">queen</text><text x="172" y="136" fill="currentColor">)</text><text x="200" y="136" fill="var(--accent)" font-weight="700">square(d, 1)</text>
+<g fill="none" stroke="var(--accent)" stroke-width="1.4"><path d="M84 38V62M150 38V62M224 38V62"/></g>
+<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="84" y="164" text-anchor="middle">из нижней</text><text x="152" y="164" text-anchor="middle"></text><text x="176" y="164">из верхней</text></g>
+</svg>

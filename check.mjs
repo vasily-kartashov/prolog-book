@@ -52,9 +52,9 @@ async function chapter(ch) {
     }
   }
   // An endless query can be stopped and the page keeps working.
-  const last = cells.last(), prog = p.locator('.text > .program-cell textarea, .beside > .program-cell textarea').last(), original = await prog.inputValue();
-  await prog.fill('loop :- loop.\n' + original); await last.locator('textarea').fill('loop.'); await last.locator('button.main').click();
-  await last.getByRole('button', {name: 'Стоп'}).click(); await settled(last); await prog.fill(original);
+  const last = cells.last();
+  await last.locator('textarea').fill('repeat, false.'); await last.locator('button.main').click();
+  await last.getByRole('button', {name: 'Стоп'}).click(); await settled(last);
   await last.locator('textarea').fill(want.at(-1)[0]); await last.locator('button.main').click(); await settled(last);
   if (norm(await last.locator('.out').textContent()).split('\n')[0] !== want.at(-1)[1].split('\n')[0]) fail('no recovery after stop');
   for (const w of [1360, 1000, 390]) { await p.setViewportSize({width: w, height: 900}); await p.waitForTimeout(150);
@@ -64,6 +64,6 @@ async function chapter(ch) {
     if (shots) await p.screenshot({path: `${shots}/${name}-${ch}-${w}.png`, fullPage: true}); }
   log.push(`${want.length} queries, ${stepped.length} step cells, ${blocks.length} exercises: ${bad ? bad + ' FAILED' : 'all passed'}`); console.log(log.join('\n')); await p.close(); return bad;
 }
-const all = fs.readdirSync(here('src')).filter(f => /^ch\d+\.md$/.test(f)).map(f => f.slice(0, -3)).filter(c => !only.length || only.includes(c));
+const all = fs.readdirSync(here('src')).filter(f => /^ch\d+p?\.md$/.test(f)).map(f => f.slice(0, -3)).filter(c => !only.length || only.includes(c));
 const bad = (await Promise.all(all.map(c => chapter(c).catch(e => { console.log(`== ${name} ${c} CRASHED`, e.message); return 1; })))).reduce((x, y) => x + y, 0);
 await b.close(); process.exit(bad ? 1 : 0);

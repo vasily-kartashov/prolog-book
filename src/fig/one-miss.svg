@@ -1,0 +1,29 @@
+<svg viewBox="0 0 340 236" role="img" aria-label="Таблица: шесть жителей и три улики. Марк подходит под все три. Кларе и Полине не хватает красной шерсти, Фёдору вязания, Иде лестницы, Савве сразу двух улик" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<g font-family="PT Sans, sans-serif" font-size="13" text-anchor="middle"><text x="124" y="20">вяжет</text><text x="202" y="20">лестница</text><text x="290" y="20">красная</text><text x="290" y="35">шерсть</text></g>
+<path d="M8 44H332" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="16" y="67">klara</text>
+<circle cx="124" cy="62" r="7" fill="var(--accent)"/>
+<circle cx="202" cy="62" r="7" fill="var(--accent)"/>
+<path d="M284 56L296 68M296 56L284 68" stroke="var(--care)" stroke-width="2.4"/>
+<text x="16" y="98">fedor</text>
+<path d="M118 87L130 99M130 87L118 99" stroke="var(--care)" stroke-width="2.4"/>
+<circle cx="202" cy="93" r="7" fill="var(--accent)"/>
+<circle cx="290" cy="93" r="7" fill="var(--accent)"/>
+<text x="16" y="129">ida</text>
+<circle cx="124" cy="124" r="7" fill="var(--accent)"/>
+<path d="M196 118L208 130M208 118L196 130" stroke="var(--care)" stroke-width="2.4"/>
+<circle cx="290" cy="124" r="7" fill="var(--accent)"/>
+<rect x="8" y="141" width="324" height="28" rx="4" fill="var(--accent)" fill-opacity=".16"/>
+<text x="16" y="160" font-weight="700">mark</text>
+<circle cx="124" cy="155" r="7" fill="var(--accent)"/>
+<circle cx="202" cy="155" r="7" fill="var(--accent)"/>
+<circle cx="290" cy="155" r="7" fill="var(--accent)"/>
+<text x="16" y="191">polina</text>
+<circle cx="124" cy="186" r="7" fill="var(--accent)"/>
+<circle cx="202" cy="186" r="7" fill="var(--accent)"/>
+<path d="M284 180L296 192M296 180L284 192" stroke="var(--care)" stroke-width="2.4"/>
+<text x="16" y="222">savva</text>
+<path d="M118 211L130 223M130 211L118 223" stroke="var(--care)" stroke-width="2.4"/>
+<circle cx="202" cy="217" r="7" fill="var(--accent)"/>
+<path d="M284 211L296 223M296 211L284 223" stroke="var(--care)" stroke-width="2.4"/>
+</svg>

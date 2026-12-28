@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 214" role="img" aria-label="Строка журнала по частям: номер, цель, подошедшая запись, что узнали, что осталось, что отложено" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<rect x="4" y="6" width="332" height="202" rx="5" fill="none" stroke="var(--soft)" stroke-width="1.2"/>
+<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="16" y="34">номер шага</text><text x="16" y="66">цель</text><text x="16" y="98">подошло</text><text x="16" y="130">узнали</text><text x="16" y="162">осталось</text><text x="16" y="194">отложено</text></g>
+<path d="M100 14V200" stroke="var(--soft)" stroke-width="1"/><path d="M10 44H330M10 76H330M10 108H330M10 140H330M10 172H330" stroke="var(--soft)" stroke-width=".6" stroke-dasharray="3 4"/>
+<text x="112" y="34">1</text><text x="112" y="66">was_in(Who, hall)</text><text x="112" y="98">was_in(vera, hall)</text><text x="112" y="130" fill="var(--accent)" font-weight="700">Who = vera</text><text x="112" y="162">has_key(vera, cabinet)</text><text x="112" y="194" fill="var(--care)">шаг 1 (ещё 2)</text></svg>
