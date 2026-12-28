@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 178" role="img" aria-label="Три круга соединения. Начало убывает: Вера и Зоя, одна Зоя, пусто. Конец не меняется, в нём Ида. Целое убывает вместе с началом: Вера, Зоя, Ида, потом Зоя и Ида, потом одна Ида" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<text x="62" y="16">начало</text><text x="164" y="16">конец</text><text x="270" y="16">целое</text>
+<g fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="2"><circle cx="46" cy="46" r="14"/><circle cx="78" cy="46" r="14"/><circle cx="62" cy="98" r="14"/><circle cx="238" cy="46" r="14"/><circle cx="270" cy="46" r="14"/><circle cx="254" cy="98" r="14"/></g>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="2"><circle cx="164" cy="46" r="14"/><circle cx="164" cy="98" r="14"/><circle cx="164" cy="150" r="14"/><circle cx="302" cy="46" r="14"/><circle cx="286" cy="98" r="14"/><circle cx="270" cy="150" r="14"/></g>
+<text x="46" y="51">В</text><text x="78" y="51">З</text><text x="62" y="103">З</text><text x="164" y="51">И</text><text x="164" y="103">И</text><text x="164" y="155">И</text><text x="238" y="51">В</text><text x="270" y="51">З</text><text x="302" y="51">И</text><text x="254" y="103">З</text><text x="286" y="103">И</text><text x="270" y="155">И</text>
+<text x="62" y="155" font-family="Fira Mono, monospace">[]</text>
+<g stroke="var(--soft)" stroke-width="1" stroke-dasharray="2 4"><path d="M10 72H330M10 124H330"/></g></svg>
