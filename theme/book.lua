@@ -10,6 +10,14 @@ local function inline_svg(blocks)
     return pandoc.Div({raw('<figure>'..s..'<figcaption>'..esc(pandoc.utils.stringify(f.caption.long))..'</figcaption></figure>')})
   end}
 end
+-- ::: {.pages} — a row of pictures in the main column, with captions that keep their markup
+local function pages(d)
+  local o = pandoc.Blocks{raw('<div class="pages" role="group" tabindex="0" aria-label="Рисунки по порядку">')}
+  o:extend(d.content:walk{Figure=function(f)
+    local h = assert(io.open('src/'..f.content[1].content[1].src)); local s = h:read('a'); h:close()
+    local b = pandoc.Blocks{raw('<figure>'..s..'<figcaption>')}; b:extend(f.caption.long); b:insert(raw('</figcaption></figure>')); return b
+  end}); o:insert(raw('</div>')); return o
+end
 local function note(d)
   local kind = 'remind'
   for k in pairs(labels) do if d.classes:includes(k) then kind = k end end
@@ -50,6 +58,7 @@ function Pandoc(doc)
       local prev = out[#out]
       if prev and prev.t ~= 'Header' then out:remove(#out) else prev = nil end
       out:insert(raw('<div class="beside">')); out:extend(note(b)); if prev then out:insert(prev) end; out:insert(raw('</div>'))
+    elseif b.t == 'Div' and b.classes:includes('pages') then out:extend(pages(b))
     elseif b.t == 'Div' and (b.classes:includes('exercise') or b.classes:includes('recall')) then
       b.content = inner(b.content); out:insert(b)
     else out:insert(b) end

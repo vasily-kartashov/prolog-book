@@ -1,5 +1,0 @@
-<svg viewBox="0 0 340 170" role="img" aria-label="Стопка закладок: после шага 2 одна, после шага 3 две, после шага 5 снова одна, нижняя" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor">
-<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="92" width="96" height="34" rx="3"/><rect x="122" y="92" width="96" height="34" rx="3"/><rect x="236" y="92" width="96" height="34" rx="3"/></g>
-<rect x="122" y="52" width="96" height="34" rx="3" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
-<g text-anchor="middle"><text x="56" y="114">шаг 2: ещё 5</text><text x="170" y="114">шаг 2: ещё 5</text><text x="284" y="114">шаг 2: ещё 5</text><text x="170" y="74" fill="var(--accent)" font-weight="700">шаг 3: ещё 2</text>
-<g fill="var(--soft)"><text x="56" y="152">после шага 2</text><text x="170" y="152">после шага 3</text><text x="284" y="152">после шага 5</text><text x="170" y="22">эту вынем первой</text></g></g><path d="M170 28V46M165 40l5 7 5-7" fill="none" stroke="var(--accent)" stroke-width="1.8"/></svg>

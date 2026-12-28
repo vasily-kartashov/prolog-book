@@ -77,3 +77,7 @@ main{max-width:42rem}
 .opening{margin-top:2.6rem}}
 @media(max-width:36rem){body{font-size:1.0625rem}.top,main,footer{width:calc(100% - 2rem)}.square{width:3.4rem;height:3.4rem;font-size:1.8rem}.top span{display:none}}
 @media print{.bar,.top{display:none}}
+/* Rows of drawn pages in the main column; on a phone they are swiped sideways */
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 1rem;margin:1.7rem 0}
+.pages figcaption{font-family:"PT Sans",sans-serif;font-size:.92rem}.pages figcaption p{margin:0}
+@media(max-width:36rem){.pages{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.6rem}.pages figure{scroll-snap-align:start}}

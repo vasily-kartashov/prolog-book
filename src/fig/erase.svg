@@ -1,6 +1,0 @@
-<svg viewBox="0 0 340 176" role="img" aria-label="Место Who заполняют трижды: vera, timur, zoya. Перед каждым новым именем прежнее стирают" font-family="Fira Mono, monospace" font-size="15" fill="currentColor">
-<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="8" y="37">шаг 1</text><text x="8" y="93">шаг 3</text><text x="8" y="149">шаг 5</text><text x="226" y="65">возврат: стёрто</text><text x="226" y="121">возврат: стёрто</text></g>
-<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5"><rect x="62" y="14" width="136" height="36"/><rect x="62" y="70" width="136" height="36"/><rect x="62" y="126" width="136" height="36"/></g>
-<text x="74" y="37" opacity=".5">Who = vera</text><text x="74" y="93" opacity=".5">Who = timur</text><text x="74" y="149" fill="var(--accent)">Who = zoya</text>
-<path d="M126 32H170M126 88H178" stroke="var(--care)" stroke-width="2.4"/>
-<g fill="none" stroke="var(--care)" stroke-width="1.8"><path d="M202 32C222 38 222 80 206 87M202 88C222 94 222 136 206 143"/></g><path d="M202 89l10-7 1 10zM202 145l10-7 1 10z" fill="var(--care)"/></svg>
