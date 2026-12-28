@@ -1,0 +1,9 @@
+<svg viewBox="0 0 340 222" role="img" aria-label="Слева без By плюс: у первого круга By равно 2, у второго другое By, равное 3. Справа с By плюс: оба круга смотрят на одно By, и вместе 2 и 3 не подходят" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<g font-family="Fira Mono, monospace" font-size="13" font-weight="700"><text x="82" y="16">\Old^New^…</text><text x="258" y="16">By+\Old^New^…</text></g>
+<g font-size="11.5" fill="var(--soft)"><text x="41" y="42">1-й круг</text><text x="123" y="42">2-й круг</text><text x="217" y="42">1-й круг</text><text x="299" y="42">2-й круг</text></g>
+<g transform="translate(0 18)"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="30" width="70" height="34" rx="4"/><rect x="88" y="30" width="70" height="34" rx="4"/><rect x="182" y="30" width="70" height="34" rx="4"/><rect x="264" y="30" width="70" height="34" rx="4"/></g>
+<g font-family="Fira Mono, monospace" font-size="12.5"><text x="41" y="51">17 → 19</text><text x="123" y="51">19 → 22</text><text x="217" y="51">17 → 19</text><text x="299" y="51">19 → 22</text></g>
+<g stroke="var(--accent)" stroke-width="1.8"><path d="M41 64V100M123 64V100M217 64L246 100M299 64L270 100"/></g>
+<g fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2"><circle cx="41" cy="120" r="20"/><circle cx="123" cy="120" r="20"/><circle cx="258" cy="120" r="20"/></g>
+<g font-family="Fira Mono, monospace" font-size="14"><text x="41" y="125">2</text><text x="123" y="125">3</text><text x="258" y="125">2≠3</text></g>
+<text x="82" y="164">два разных By</text><text x="82" y="184">true</text><text x="258" y="164">одно By на всех</text><text x="258" y="184" fill="var(--care)">false</text></g></svg>
