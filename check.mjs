@@ -1,6 +1,6 @@
 // Runs every query and exercise of every chapter on the built site and compares it with the source.
 // Usage: node check.mjs [chromium|webkit|firefox] [screenshot folder or -] [ch04 ...]   (needs playwright-core)
-import {createRequire} from 'module'; import fs from 'fs';
+import {createRequire} from 'module'; import fs from 'fs'; import os from 'os';
 const require = createRequire(process.env.PW_FROM || import.meta.url), pw = require('playwright-core');
 const name = process.argv[2] || 'chromium', shots = process.argv[3] === '-' ? '' : process.argv[3], only = process.argv.slice(4), site = process.env.SITE || 'site', here = f => new URL(f, import.meta.url);
 const norm = s => s.split('\n').map(l => l.trim().replace(/\s+/g, ' ')).filter(Boolean).join('\n');
@@ -10,7 +10,7 @@ async function chapter(ch) {
   const fail = (...x) => { bad++; log.push('FAIL ' + x.join(' ')); };
   const want = [...src.matchAll(/```\{\.prolog \.query[^}]*\}\n\?- ([\s\S]*?\.)\n([\s\S]*?)```/g)].map(m => [m[1], norm(m[2])]);
   const blocks = [...src.matchAll(/::: \{\.exercise #(\S+?)[ }][\s\S]*?(?=\n::: \{\.(?:exercise|recall)|\n## )/g)].map(m => ({id: m[1], all: k => [...m[0].matchAll(new RegExp('```\\{\\.prolog \\.' + k + '\\}\\n([\\s\\S]*?)```', 'g'))].map(w => w[1]), part: k => m[0].match(new RegExp('```\\{\\.prolog \\.' + k + '\\}\\n([\\s\\S]*?)```'))?.[1]}));
-  const p = await b.newPage({viewport: {width: 1360, height: 900}}); p.setDefaultTimeout(20000);
+  const p = await b.newPage({viewport: {width: 1360, height: 900}}); p.setDefaultTimeout(120000);
   p.on('pageerror', e => fail('page error', String(e)));
   await p.goto(here(`${site}/${ch}.html`).href);
   const cells = p.locator('.query-cell:not(.exercise .query-cell)');
@@ -66,5 +66,8 @@ async function chapter(ch) {
   log.push(`${want.length} queries, ${stepped.length} step cells, ${blocks.length} exercises: ${bad ? bad + ' FAILED' : 'all passed'}`); console.log(log.join('\n')); await p.close(); return bad;
 }
 const all = fs.readdirSync(here('src')).filter(f => /^ch\d+p?\.md$/.test(f)).map(f => f.slice(0, -3)).filter(c => !only.length || only.includes(c));
-const bad = (await Promise.all(all.map(c => chapter(c).catch(e => { console.log(`== ${name} ${c} CRASHED`, e.message); return 1; })))).reduce((x, y) => x + y, 0);
+// A few pages at a time: a small machine that runs them all at once is too slow for the time limits.
+let bad = 0; const queue = [...all];
+const run = async () => { for (let c; c = queue.shift();) { const n = await chapter(c).catch(e => { console.log(`== ${name} ${c} CRASHED`, e.message); return 1; }); bad += n; } };
+await Promise.all(Array.from({length: Math.min(4, os.availableParallelism())}, run));
 await b.close(); process.exit(bad ? 1 : 0);
