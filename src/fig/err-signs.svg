@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 172" role="img" aria-label="Четыре знака. Равно и два равно сравнивают записи, знаки с двоеточием и с решёткой сравнивают величины. Два равно и знак с двоеточием смотрят только сейчас, два других заполняют пустые места" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<text x="154" y="18" fill="var(--soft)">записи</text><text x="272" y="18" fill="var(--soft)">величины</text><text x="46" y="54" fill="var(--soft)">заполняет</text><text x="46" y="71" fill="var(--soft)">или ждёт</text><text x="46" y="128" fill="var(--soft)">только</text><text x="46" y="145" fill="var(--soft)">смотрит</text>
+<rect x="98" y="28" width="112" height="60" rx="6" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="216" y="28" width="112" height="60" rx="6" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="98" y="100" width="112" height="60" rx="6" fill="var(--soft)" fill-opacity=".1" stroke="var(--soft)" stroke-width="1.4"/>
+<rect x="216" y="100" width="112" height="60" rx="6" fill="var(--soft)" fill-opacity=".1" stroke="var(--soft)" stroke-width="1.4"/>
+<g font-family="Fira Mono, monospace" font-size="20"><text x="154" y="64">=</text><text x="272" y="64">#=</text><text x="154" y="136">==</text><text x="272" y="136">=:=</text></g></svg>

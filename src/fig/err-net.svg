@@ -1,0 +1,6 @@
+<svg viewBox="0 0 340 190" role="img" aria-label="Слева catch стоит внутри, закладка на следующих людей лежит снаружи и цела. Справа catch обнимает обе цели, закладка внутри и пропала" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<rect x="10" y="12" width="320" height="72" rx="6" fill="var(--soft)" fill-opacity=".1" stroke="var(--soft)" stroke-width="1.4"/>
+<rect x="150" y="24" width="168" height="48" rx="6" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="6 4"/>
+<g font-family="Fira Mono, monospace" font-size="12.5"><text x="80" y="44">pieces</text><text x="234" y="44">fee</text></g><text x="80" y="63" fill="var(--accent)">закладка цела</text><text x="234" y="63" fill="var(--accent)">сеть</text>
+<rect x="10" y="104" width="320" height="72" rx="6" fill="var(--care)" fill-opacity=".1" stroke="var(--care)" stroke-width="1.4" stroke-dasharray="6 4"/>
+<g font-family="Fira Mono, monospace" font-size="12.5"><text x="80" y="136">pieces</text><text x="234" y="136">fee</text></g><text x="80" y="156" fill="var(--care)">закладка пропала</text><text x="234" y="156" fill="var(--care)">сеть</text></svg>

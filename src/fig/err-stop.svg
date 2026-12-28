@@ -1,0 +1,9 @@
+<svg viewBox="0 0 340 206" role="img" aria-label="Два столбца. После false машина возвращается к закладке и находит Фёдора. После ошибки закладок нет, Фёдор не найден" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<text x="84" y="18" fill="var(--soft)">цель ответила «нет»</text><text x="256" y="18" fill="var(--soft)">цель закричала</text>
+<rect x="24" y="30" width="120" height="32" rx="6" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="24" y="84" width="120" height="32" rx="6" fill="var(--care)" fill-opacity=".1" stroke="var(--care)" stroke-width="1.4"/>
+<rect x="24" y="156" width="120" height="32" rx="6" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="196" y="30" width="120" height="32" rx="6" fill="var(--accent)" fill-opacity=".1" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="196" y="84" width="120" height="32" rx="6" fill="var(--care)" fill-opacity=".1" stroke="var(--care)" stroke-width="1.4"/>
+<rect x="196" y="156" width="120" height="32" rx="6" fill="var(--soft)" fill-opacity=".1" stroke="var(--soft)" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="84" y="51">Ида, Клара</text><text x="256" y="51">Ида, Клара</text><text x="84" y="105">Матвей: нет</text><text x="256" y="105">Матвей: ошибка</text><text x="84" y="177">Фёдор</text><text x="256" y="177" fill="var(--soft)">Фёдор</text><g stroke="currentColor" stroke-width="1.6"><path d="M84 62V78M256 62V78M84 116V148"/></g><g fill="currentColor"><path d="M84 84l-4.5 -9h9zM256 84l-4.5 -9h9zM84 156l-4.5 -9h9z"/></g><path d="M249 129l14 14m0 -14l-14 14" stroke="var(--care)" stroke-width="2.2"/></svg>
