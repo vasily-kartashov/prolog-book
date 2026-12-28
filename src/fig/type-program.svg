@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 176" role="img" aria-label="Слева три случая груза: person, dog, crate. Справа три записи программы in_charge, по одной на случай: за человека отвечает он сам, за собаку хозяин, за ящик lev" font-family="Fira Mono, monospace" font-size="12" fill="currentColor">
+<g font-family="PT Sans, sans-serif" font-size="14" font-weight="700"><text x="6" y="16">тип</text><text x="190" y="16">программа</text></g>
+<g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="28" width="132" height="34" rx="4"/><rect x="6" y="76" width="132" height="34" rx="4"/><rect x="6" y="124" width="132" height="34" rx="4"/></g>
+<g fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-width="1.8"><rect x="190" y="28" width="144" height="34" rx="4"/><rect x="190" y="76" width="144" height="34" rx="4"/><rect x="190" y="124" width="144" height="34" rx="4"/></g>
+<g fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M142 45H183M142 93H183M142 141H183"/><path d="M176 40l8 5-8 5M176 88l8 5-8 5M176 136l8 5-8 5"/></g>
+<text x="14" y="49">person(Who)</text><text x="14" y="97">dog(_, Owner)</text><text x="14" y="145">crate(What)</text>
+<g font-family="PT Sans, sans-serif" font-size="13.5" text-anchor="middle"><text x="262" y="50">отвечает сам, Who</text><text x="262" y="98">хозяин, Owner</text><text x="262" y="146">всегда lev</text></g></svg>

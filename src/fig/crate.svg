@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 196" role="img" aria-label="Большая коробка, в ней часы clock и коробка поменьше, в которой медали medals и коробочка с письмами letters" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="6" y="26" width="328" height="160" rx="5"/><rect x="104" y="58" width="218" height="116" rx="5"/><rect x="204" y="90" width="106" height="72" rx="5"/></g>
+<g font-size="12" fill="var(--accent)"><text x="14" y="18">box</text><text x="112" y="52">box</text><text x="212" y="84">box</text></g>
+<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="54" cy="104" r="19"/><path d="M54 92V104L62 109"/><circle cx="154" cy="118" r="12"/><path d="M146 109L139 92H169L162 109"/><rect x="236" y="104" width="42" height="28" rx="2"/><path d="M236 105L257 121L278 105"/></g>
+<g text-anchor="middle"><text x="54" y="148">clock</text><text x="154" y="152">medals</text><text x="257" y="152">letters</text></g></svg>
