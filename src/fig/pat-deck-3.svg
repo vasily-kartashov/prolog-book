@@ -1,0 +1,14 @@
+<svg viewBox="0 0 216 168" role="img" aria-label="Стопка записана списком: верхний Лев, под ним Вера" font-family="Fira Mono, monospace" font-size="12" fill="currentColor">
+<text x="108" y="14" fill="var(--soft)" font-size="11" text-anchor="middle">[lev, vera]</text>
+<path d="M2 147H214" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M100.0 114v-4h16v4" fill="none" stroke="var(--good)" stroke-width="1.4"/>
+<rect x="77" y="114" width="62" height="31" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="2.3"/>
+<text x="108.0" y="127" fill="var(--good)" font-size="12" text-anchor="middle" font-family="PT Sans, sans-serif">Вера</text>
+<text x="108.0" y="140" fill="var(--good)" font-size="11" text-anchor="middle" font-family="PT Sans, sans-serif">мельница</text>
+<path d="M100.0 78v-4h16v4" fill="none" stroke="var(--good)" stroke-width="1.4"/>
+<rect x="77" y="78" width="62" height="31" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="2.3"/>
+<text x="108.0" y="91" fill="var(--good)" font-size="12" text-anchor="middle" font-family="PT Sans, sans-serif">Лев</text>
+<text x="108.0" y="104" fill="var(--good)" font-size="11" text-anchor="middle" font-family="PT Sans, sans-serif">мельница</text>
+<text x="68" y="97" fill="var(--soft)" font-size="11" text-anchor="end" font-family="PT Sans, sans-serif">1-й в списке</text>
+<text x="68" y="133" fill="var(--soft)" font-size="11" text-anchor="end" font-family="PT Sans, sans-serif">2-й в списке</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg viewBox="0 0 340 170" role="img" aria-label="Три ступени: память ушла, отсечение ушло, флаги ушли. Каждая сравнивается со старой программой, все 43 случая совпадают" font-family="Fira Mono, monospace" font-size="12" fill="currentColor">
+<rect x="4" y="12" width="92" height="150" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="50" y="82" fill="var(--accent)" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">старая</text>
+<text x="50" y="100" fill="var(--accent)" font-size="12" text-anchor="middle">old_bill</text>
+<rect x="172" y="12" width="164" height="42" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="182" y="30" fill="currentColor" font-size="12.5" text-anchor="start">total(old_fee)</text>
+<text x="182" y="46" fill="var(--soft)" font-size="12" text-anchor="start" font-family="PT Sans, sans-serif">память ушла</text>
+<path d="M100 33h66m-6-5l6 5-6 5M106 28l-6 5 6 5" fill="none" stroke="var(--good)" stroke-width="1.6"/>
+<text x="133" y="27" fill="var(--good)" font-size="10.5" text-anchor="middle">43 из 43</text>
+<path d="M254 54v12" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="172" y="66" width="164" height="42" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="182" y="84" fill="currentColor" font-size="12.5" text-anchor="start">total(said_fee)</text>
+<text x="182" y="100" fill="var(--soft)" font-size="12" text-anchor="start" font-family="PT Sans, sans-serif">отсечение ушло</text>
+<path d="M100 87h66m-6-5l6 5-6 5M106 82l-6 5 6 5" fill="none" stroke="var(--good)" stroke-width="1.6"/>
+<text x="133" y="81" fill="var(--good)" font-size="10.5" text-anchor="middle">43 из 43</text>
+<path d="M254 108v12" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="172" y="120" width="164" height="42" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="182" y="138" fill="currentColor" font-size="12.5" text-anchor="start">bill</text>
+<text x="182" y="154" fill="var(--soft)" font-size="12" text-anchor="start" font-family="PT Sans, sans-serif">флаги ушли</text>
+<path d="M100 141h66m-6-5l6 5-6 5M106 136l-6 5 6 5" fill="none" stroke="var(--good)" stroke-width="1.6"/>
+<text x="133" y="135" fill="var(--good)" font-size="10.5" text-anchor="middle">43 из 43</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg viewBox="0 0 216 148" role="img" aria-label="Было item(-1, 0), стало item(not_weighed, hard) или item(weighed(12), hard)" font-family="Fira Mono, monospace" font-size="12" fill="currentColor">
+<rect x="38" y="4" width="140" height="28" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.8"/>
+<text x="108" y="23" fill="var(--care)" font-size="13" text-anchor="middle">item(-1, 0)</text>
+<path d="M108 40v18m-5-6l5 6 5-6" fill="none" stroke="var(--soft)" stroke-width="1.7"/>
+<rect x="4" y="66" width="208" height="28" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/>
+<text x="108" y="84" fill="var(--good)" font-size="13" text-anchor="middle">item(not_weighed, hard)</text>
+<rect x="4" y="104" width="208" height="28" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/>
+<text x="108" y="122" fill="var(--good)" font-size="13" text-anchor="middle">item(weighed(12), hard)</text>
+</svg>

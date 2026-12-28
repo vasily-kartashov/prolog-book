@@ -1,0 +1,22 @@
+<svg viewBox="0 0 340 188" role="img" aria-label="Вопрос: какие едут на остров. noted: коротко, один ответ, но о неизвестном додумывает. sifted: ничего не теряет, но нужно своё отношение и ответов больше" font-family="Fira Mono, monospace" font-size="12" fill="currentColor">
+<rect x="70" y="4" width="200" height="30" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="170" y="24" fill="currentColor" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">какие едут на остров?</text>
+<path d="M130 34L84 58" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<path d="M210 34L256 58" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="4" y="60" width="162" height="122" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.4"/>
+<text x="85" y="80" fill="currentColor" font-size="14" text-anchor="middle">noted</text>
+<text x="28" y="102" fill="var(--good)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">коротко</text>
+<text x="28" y="118" fill="var(--good)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">один ответ</text>
+<text x="28" y="148" fill="var(--care)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">о неизвестном</text>
+<text x="28" y="164" fill="var(--care)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">додумывает</text>
+<text x="12" y="102" fill="var(--good)" font-size="14" text-anchor="start">+</text>
+<text x="12" y="148" fill="var(--care)" font-size="14" text-anchor="start">−</text>
+<rect x="174" y="60" width="162" height="122" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.4"/>
+<text x="255" y="80" fill="currentColor" font-size="14" text-anchor="middle">sifted</text>
+<text x="198" y="102" fill="var(--good)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">ничего</text>
+<text x="198" y="118" fill="var(--good)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">не теряет</text>
+<text x="198" y="148" fill="var(--care)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">своё отношение,</text>
+<text x="198" y="164" fill="var(--care)" font-size="13" text-anchor="start" font-family="PT Sans, sans-serif">ответов больше</text>
+<text x="182" y="102" fill="var(--good)" font-size="14" text-anchor="start">+</text>
+<text x="182" y="148" fill="var(--care)" font-size="14" text-anchor="start">−</text>
+</svg>
