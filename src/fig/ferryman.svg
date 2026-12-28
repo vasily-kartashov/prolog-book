@@ -1,8 +1,9 @@
 <svg viewBox="0 0 340 250" role="img" aria-label="Бронзовый паромщик с шестом на высокой тумбе, на шее у него красный полосатый шарф" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor">
 <path d="M8 226H332" stroke="currentColor" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-width="1.4"><path d="M12 237q10-6 20 0t20 0 20 0 20 0 20 0M220 237q10-6 20 0t20 0 20 0 20 0 20 0"/></g>
-<path d="M124 226V152H196V226M116 152V142H204V152Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
-<g fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M142 142V108L138 70Q160 56 182 70L178 108V142H163V112H157V142Z"/><circle cx="160" cy="43" r="12"/><path d="M144 38Q160 16 176 38Z"/><path d="M181 72L206 88 204 96 180 88Z"/></g>
-<path d="M208 14V142" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<path d="M118 226V152H202V226M106 152V142H214V152Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+<path d="M208 14V141" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<g style="fill:color-mix(in srgb,var(--ink) 20%,var(--bg))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M176 72L206 86 204 96 176 88Z"/><circle cx="207" cy="91" r="5"/><path d="M142 142V108L138 70Q160 56 182 70L178 108V142H163V112H157V142Z"/><path d="M154 50H166V66H154Z"/><circle cx="160" cy="44" r="12"/></g>
+<path d="M147 38Q147 24 160 24T173 38ZM140 37.5H180" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M143 56Q160 68 177 56L179 66Q160 78 141 66ZM146 68L158 72 153 108 141 105Z" fill="var(--care)"/><path d="M144 82L155 85M143 93L153 96" stroke="var(--bg)" stroke-width="2.4"/>
 <g stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="3 3"><path d="M84 62H136M84 226V62" fill="none"/></g>
 <text x="76" y="140" text-anchor="end">без лестницы</text><text x="76" y="156" text-anchor="end">не достать</text></svg>
