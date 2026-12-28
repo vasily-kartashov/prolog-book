@@ -77,6 +77,13 @@ main{max-width:42rem}
 .opening{margin-top:2.6rem}}
 @media(max-width:36rem){body{font-size:1.0625rem}.top,main,footer{width:calc(100% - 2rem)}.square{width:3.4rem;height:3.4rem;font-size:1.8rem}.top span{display:none}}
 @media print{.bar,.top{display:none}}
+/* Tables */
+.table{margin:1.5em 0 1.9em;overflow-x:auto;border:1px solid var(--line);border-radius:5px}
+.table table{width:100%;border-collapse:collapse;font:1rem/1.45 "PT Sans",sans-serif;font-variant-numeric:tabular-nums}
+.table th,.table td{padding:.55rem .9rem;border:1px solid var(--line);vertical-align:top;text-align:left}
+.table tr>:first-child{border-left:0}.table tr>:last-child{border-right:0}.table tbody tr:last-child>*{border-bottom:0}.table thead th{border-top:0;background:var(--code);font-weight:700;vertical-align:bottom}
+.table code{background:none;padding:0;font-size:.92em}
+@media(max-width:36rem){.table th,.table td{padding:.45rem .6rem}}
 /* Rows of drawn pages in the main column; on a phone they are swiped sideways */
 .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 1rem;margin:1.7rem 0}
 .pages figcaption{font-family:"PT Sans",sans-serif;font-size:.92rem}.pages figcaption p{margin:0}

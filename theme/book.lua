@@ -44,6 +44,30 @@ local function inner(blocks)
   if solution then out:extend(details('answer', 'Решение', pandoc.Blocks{pandoc.CodeBlock(solution.text)})) end
   return out
 end
+-- Tables: full width, borders from CSS; after the first column, numbers are aligned right and 10301 becomes 10 301
+local text = pandoc.utils.stringify
+local function number(t) return t:gsub('–', ''):match('^%-?%d[%d ,]*$') ~= nil end
+local function grouped(t)
+  if not t:match('^%d%d%d%d%d+$') then return t end
+  return (t:reverse():gsub('(%d%d%d)', '%1 '):reverse():gsub('^ ', ''):gsub(' ', '\u{202F}'))
+end
+local function table_(t)
+  local rows = pandoc.List{}
+  for _, body in ipairs(t.bodies) do rows:extend(body.body) end
+  for i, spec in ipairs(t.colspecs) do
+    local all, any = true, false
+    for _, row in ipairs(rows) do
+      local v = text(row.cells[i].contents)
+      if v ~= '' then any = true; if not number(v) then all = false end end
+    end
+    local right = spec[1] == 'AlignRight' or (all and any and (i > 1 or #t.colspecs == 1))
+    t.colspecs[i] = {right and 'AlignRight' or 'AlignLeft'}
+    if all and any and i > 1 then for _, row in ipairs(rows) do
+      local c = row.cells[i]; c.contents = pandoc.Blocks(c.contents):walk{Str = function(x) return pandoc.Str(grouped(x.text)) end}
+    end end
+  end
+  return pandoc.Div({t}, pandoc.Attr('', {'table'}, {tabindex = '0', role = 'group', ['aria-label'] = 'Таблица'}))
+end
 -- A link to a chapter that is not written yet stays plain text
 local function link(l)
   local page = l.target:match('^(ch%d+p?)%.html')
@@ -51,7 +75,7 @@ local function link(l)
   local h = io.open('src/'..page..'.md'); if h then h:close() else return l.content end
 end
 function Pandoc(doc)
-  doc = doc:walk{Link = link}
+  doc = doc:walk{Link = link, Table = table_}
   local out = pandoc.Blocks{}
   for _, b in ipairs(doc.blocks) do
     if b.t == 'Div' and b.classes:includes('note') then
