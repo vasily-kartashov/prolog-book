@@ -1,0 +1,11 @@
+<svg viewBox="0 0 340 188" role="img" aria-label="Модуль boat как дом. На двери табличка change/3, стрелка от вопроса change ведёт прямо в дверь. Внутри второе отношение, fits/1. К нему в обход двери ведёт пунктирная стрелка от вопроса boat:fits(12)" font-family="Fira Mono, monospace" font-size="14" fill="currentColor" text-anchor="middle">
+<path d="M150 58L238 16L326 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="150" y="58" width="176" height="122" rx="3" fill="var(--soft)" fill-opacity=".1" stroke="currentColor" stroke-width="1.8"/>
+<text x="238" y="48">boat</text>
+<rect x="138" y="72" width="94" height="36" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.2"/><text x="185" y="95">change/3</text>
+<rect x="226" y="132" width="84" height="32" rx="4" fill="var(--bg)" stroke="var(--soft)"/><text x="268" y="153">fits/1</text>
+<path d="M232 104C262 106 268 112 268 124" fill="none" stroke="var(--soft)" stroke-width="1.6"/><path d="M268 131l-5-9h10z" fill="var(--soft)"/>
+<text x="2" y="95" text-anchor="start">change</text><path d="M60 90H128" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M137 90l-11-6v12z" fill="var(--accent)"/>
+<text x="2" y="153" text-anchor="start">boat:fits</text><path d="M86 148H216" fill="none" stroke="var(--care)" stroke-width="2.4" stroke-dasharray="6 5"/><path d="M225 148l-11-6v12z" fill="var(--care)"/>
+<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="2" y="113" text-anchor="start">обычный вопрос</text><text x="2" y="172" text-anchor="start">по полному имени</text></g>
+</svg>
