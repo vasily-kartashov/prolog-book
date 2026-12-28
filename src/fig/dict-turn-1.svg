@@ -1,0 +1,12 @@
+<svg viewBox="0 0 216 198" role="img" aria-label="Наверху 2; уровней слева 1, справа 2" font-family="Fira Mono, monospace" font-size="11.5" fill="currentColor">
+<path d="M55.0 37.0L20.0 59.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M55.0 37.0L125.0 59.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M125.0 81.0L90.0 103.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M125.0 81.0L160.0 103.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<rect x="41.0" y="14.5" width="28" height="23" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="55.0" y="30.0" text-anchor="middle" fill="currentColor">2</text>
+<rect x="6.0" y="58.5" width="28" height="23" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="20.0" y="74.0" text-anchor="middle" fill="currentColor">1</text>
+<rect x="111.0" y="58.5" width="28" height="23" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="125.0" y="74.0" text-anchor="middle" fill="currentColor">4</text>
+<rect x="76.0" y="102.5" width="28" height="23" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="90.0" y="118.0" text-anchor="middle" fill="currentColor">3</text>
+<rect x="146.0" y="102.5" width="28" height="23" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="160.0" y="118.0" text-anchor="middle" fill="currentColor">5</text>
+<text x="2.0" y="190.0" fill="var(--soft)" text-anchor="start" font-family="PT Sans, sans-serif" font-size="12">под 2: слева 1, справа 2</text>
+</svg>

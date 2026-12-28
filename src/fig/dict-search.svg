@@ -1,0 +1,15 @@
+<svg viewBox="0 0 216 138" role="img" aria-label="Дерево из имён gleb, ida, lev, nina, timur, vera, zoya; путь к timur: nina, vera, timur" font-family="Fira Mono, monospace" font-size="11.5" fill="currentColor">
+<path d="M107.8 34.0L52.6 52.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M52.6 84.0L25.0 102.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M52.6 84.0L80.2 102.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<path d="M107.8 34.0L163.0 52.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M163.0 84.0L135.4 102.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<path d="M163.0 84.0L190.6 102.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<rect x="85.8" y="2.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.1"/><text x="107.8" y="15.5" text-anchor="middle" fill="var(--accent)">nina</text><text x="107.8" y="28.5" text-anchor="middle" fill="var(--accent)">4</text>
+<rect x="30.6" y="52.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="52.6" y="65.5" text-anchor="middle" fill="currentColor">ida</text><text x="52.6" y="78.5" text-anchor="middle" fill="currentColor">1</text>
+<rect x="3.0" y="102.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="25.0" y="115.5" text-anchor="middle" fill="currentColor">gleb</text><text x="25.0" y="128.5" text-anchor="middle" fill="currentColor">3</text>
+<rect x="58.2" y="102.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="80.2" y="115.5" text-anchor="middle" fill="currentColor">lev</text><text x="80.2" y="128.5" text-anchor="middle" fill="currentColor">1</text>
+<rect x="141.0" y="52.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.1"/><text x="163.0" y="65.5" text-anchor="middle" fill="var(--accent)">vera</text><text x="163.0" y="78.5" text-anchor="middle" fill="var(--accent)">3</text>
+<rect x="113.4" y="102.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.1"/><text x="135.4" y="115.5" text-anchor="middle" fill="var(--accent)">timur</text><text x="135.4" y="128.5" text-anchor="middle" fill="var(--accent)">2</text>
+<rect x="168.6" y="102.0" width="44" height="32" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><text x="190.6" y="115.5" text-anchor="middle" fill="currentColor">zoya</text><text x="190.6" y="128.5" text-anchor="middle" fill="currentColor">1</text>
+</svg>
