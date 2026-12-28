@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 172" role="img" aria-label="Терм s(s(s(zero))) как вложенные коробки: снаружи s, в ней s, в ней ещё s, а в самой глубине zero. Рядом стопка из трёх жетонов" font-family="Fira Mono, monospace" font-size="14" fill="currentColor">
+<g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="6" y="14" width="206" height="124" rx="6"/><rect x="42" y="30" width="160" height="92" rx="6"/><rect x="78" y="46" width="114" height="60" rx="6"/></g>
+<g font-weight="700"><text x="19" y="81">s</text><text x="55" y="81">s</text><text x="91" y="81">s</text></g><text x="124" y="81">zero</text>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="1.8"><path d="M248 106v14c0 6 14 11 32 11s32-5 32-11v-14"/><ellipse cx="280" cy="106" rx="32" ry="11"/><path d="M248 84v14c0 6 14 11 32 11s32-5 32-11V84"/><ellipse cx="280" cy="84" rx="32" ry="11"/><path d="M248 62v14c0 6 14 11 32 11s32-5 32-11V62"/><ellipse cx="280" cy="62" rx="32" ry="11"/></g>
+<text x="109" y="162" text-anchor="middle">s(s(s(zero)))</text><text x="280" y="162" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)">три жетона</text></svg>

@@ -1,0 +1,8 @@
+<svg viewBox="0 0 340 176" role="img" aria-label="Слева вопрос о предках Миши. От него три ветви с ответами Галина, Анна, Роза и пунктир к остальным. Каждая ветвь упирается в стену с надписью false и поворачивает назад" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor">
+<text x="6" y="80">предок</text><text x="6" y="97">Миши?</text>
+<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M56 84C80 84 80 26 104 26M56 84C80 84 80 66 104 66M56 90C80 90 80 106 104 106"/><path d="M56 92C80 92 80 146 104 146" stroke="var(--soft)" stroke-dasharray="3 5"/></g>
+<g font-family="Fira Mono, monospace"><text x="110" y="30">galina</text><text x="110" y="70">anna</text><text x="110" y="110">roza</text><text x="110" y="150" fill="var(--soft)">…</text></g>
+<rect x="238" y="8" width="18" height="156" rx="2" fill="var(--care)" fill-opacity=".14" stroke="var(--care)" stroke-width="2"/>
+<text x="266" y="91" font-family="Fira Mono, monospace" font-size="14" font-weight="700" fill="var(--care)">false</text>
+<g fill="none" stroke="var(--care)" stroke-width="1.8"><path d="M172 21H224C234 21 234 33 224 33H180M172 61H224C234 61 234 73 224 73H180M172 101H224C234 101 234 113 224 113H180M172 141H224C234 141 234 153 224 153H180"/></g>
+<g fill="var(--care)"><path d="M174 33l9-5v10zM174 73l9-5v10zM174 113l9-5v10zM174 153l9-5v10z"/></g></svg>

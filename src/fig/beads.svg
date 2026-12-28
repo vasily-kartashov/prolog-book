@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 132" role="img" aria-label="Текст «зонт» как четыре бусины на нитке. Первая бусина отделена, остальные три составляют текст «онт»" font-family="PT Sans, sans-serif" font-size="20" fill="currentColor">
+<path d="M8 46H70M98 46H308" stroke="currentColor" stroke-width="1.4"/><path d="M84 12V80" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="1.8"><circle cx="44" cy="46" r="20"/><circle cx="128" cy="46" r="20"/><circle cx="188" cy="46" r="20"/><circle cx="248" cy="46" r="20"/></g>
+<g text-anchor="middle"><text x="44" y="52">з</text><text x="128" y="52">о</text><text x="188" y="52">н</text><text x="248" y="52">т</text></g>
+<text x="322" y="52" text-anchor="middle" font-family="Fira Mono, monospace" font-size="15">[]</text>
+<g font-size="13"><text x="44" y="100" text-anchor="middle" font-family="Fira Mono, monospace" fill="var(--accent)">First</text><path d="M108 82V88H330V82" fill="none" stroke="var(--accent)" stroke-width="1.4"/><text x="219" y="106" text-anchor="middle" font-family="Fira Mono, monospace" fill="var(--accent)">Others</text><text x="219" y="125" text-anchor="middle" fill="var(--soft)">тоже текст</text></g>
+</svg>

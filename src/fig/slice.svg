@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 190" role="img" aria-label="Программа Миши, в которой зачёркнуто всё, до чего срез не доходит: первая запись целиком, цель parent во второй и все факты альбома. Остались голова второй записи и цель ancestor(Old, Middle)" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<rect x="4" y="66" width="246" height="48" rx="4" fill="var(--accent)" fill-opacity=".13" stroke="var(--accent)" stroke-width="2"/>
+<g fill="var(--soft)"><text x="12" y="22">ancestor(Old, Young) :-</text><text x="36" y="44">parent(Old, Young).</text><text x="36" y="134">parent(Middle, Young).</text><text x="12" y="164">parent(naum, mark).</text><text x="12" y="182">parent(dora, mark).  …</text></g>
+<g font-weight="700"><text x="12" y="84">ancestor(Old, Young) :-</text><text x="36" y="105">ancestor(Old, Middle),</text></g>
+<g stroke="var(--care)" stroke-width="1.6"><path d="M10 18H194M34 40H186M34 130H210M10 160H164M10 178H186"/></g></svg>
