@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 176" role="img" aria-label="Вопрос suspect(timur) распадается на два: was_in(timur, hall) верно, has_key(timur, cabinet) не найдено" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<text x="170" y="22" text-anchor="middle" font-size="15">suspect(timur)</text>
+<path d="M150 32L90 76M190 32L250 76" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="170" y="62" text-anchor="middle" font-family="PT Sans, sans-serif" fill="var(--soft)">и</text>
+<text x="4" y="96">was_in(timur,</text><text x="4" y="114">       hall)</text><text x="196" y="96">has_key(timur,</text><text x="196" y="114">     cabinet)</text>
+<g font-family="PT Sans, sans-serif" font-size="14"><path d="M8 144l6 7 11-14" stroke="var(--accent)" stroke-width="2.4" fill="none"/><text x="34" y="150">есть такой факт</text>
+<path d="M200 138l12 12M212 138l-12 12" stroke="var(--care)" stroke-width="2.4"/><text x="222" y="150">не найдено</text></g></svg>

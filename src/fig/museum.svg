@@ -1,0 +1,8 @@
+<svg viewBox="0 0 340 250" role="img" aria-label="План музея: зал, мастерская, архив" font-family="PT Sans, sans-serif" font-size="14" fill="currentColor">
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M8 8H332V200H8Z"/><path d="M212 8V70M212 100V200M212 104H262M294 104H332"/></g>
+<path d="M88 200H128" stroke="var(--bg)" stroke-width="5"/><path d="M88 200A40 40 0 0 1 128 160" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+<g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="84" y="60" width="52" height="52"/></g>
+<path d="M97 101H123L120 94H100ZM101 91 96 73 104 82 110 69 116 82 124 73 119 91Z" fill="var(--accent)"/>
+<text x="110" y="34" text-anchor="middle" font-weight="700">Зал</text><text x="272" y="34" text-anchor="middle" font-weight="700">Мастерская</text><text x="272" y="130" text-anchor="middle" font-weight="700">Архив</text>
+<text x="48" y="92" text-anchor="middle">Вера</text><text x="174" y="92" text-anchor="middle">Зоя</text><text x="48" y="178" text-anchor="middle">Тимур</text><text x="272" y="66" text-anchor="middle">Глеб</text><text x="272" y="166" text-anchor="middle">Лев</text>
+<text x="108" y="224" text-anchor="middle" font-size="12">вход, заперт изнутри</text></svg>

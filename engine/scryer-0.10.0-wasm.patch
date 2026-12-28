@@ -1,0 +1,760 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 598110ad..54b95755 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -34,6 +34,15 @@ pub(crate) mod instructions {
+     include!(concat!(env!("OUT_DIR"), "/instructions.rs"));
+ }
+ mod iterators;
++/// EMBED: report an engine diagnostic (one line, no newline). Goes to stdout,
++/// or on wasm to the function given to `MachineBuilder.withOutput`.
++pub(crate) fn diagnostic(text: String) {
++    #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
++    wasm::emit(&format!("{text}\n"), "warn");
++    #[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
++    println!("{text}");
++}
++
+ pub(crate) mod machine;
+ mod raw_block;
+ pub(crate) mod read;
+diff --git a/src/lib/tabling.pl b/src/lib/tabling.pl
+index e13af6ad..2fc03216 100644
+--- a/src/lib/tabling.pl
++++ b/src/lib/tabling.pl
+@@ -165,8 +165,9 @@ activate(Wrapper,Worker,T) :-
+ delim(Wrapper,Worker,Table) :-
+ %   debug(tabling, 'ACT: ~p on ~p', [Wrapper, Table]),
+     catch(reset(Worker,SourceCall,Continuation),
+-          _,
+-          fail),
++          E,
++          % EMBED: failing for lack of memory would give wrong answers.
++          (  E = resource_error(_) -> throw(E) ; fail  )),
+    ( Continuation = none ->
+      (	 add_answer(Table,Wrapper)
+      ->	 true %debug(tabling, 'ADD: ~p', [Wrapper])
+diff --git a/src/loader.pl b/src/loader.pl
+index 445cb81a..ae5c16ac 100644
+--- a/src/loader.pl
++++ b/src/loader.pl
+@@ -232,7 +232,8 @@ devour_answer_descriptions(Stream, Evacuable) :-
+        devour_answer_descriptions(Stream, Evacuable)
+     ;  answer_description(Term) ->
+        devour_answer_descriptions(Stream, Evacuable)
+-    ;  warn_about_singletons(Singletons, LinesRead),
++    ;  LineNum is LinesRead + 1,
++       warn_about_singletons(Singletons, LineNum),
+        compile_term(Term, Evacuable),
+        load_loop(Stream, Evacuable)
+     ).
+@@ -672,7 +673,7 @@ use_module(Module, Exports, Evacuable) :-
+ consult_stream(Stream, PathFileName) :-
+    '$push_load_state_payload'(Evacuable),
+     file_load(Stream, PathFileName, Subevacuable),
+-    '$use_module'(Evacuable, Subevacuable, _).
++    '$use_module'(Evacuable, Subevacuable, []).
+ 
+ :- non_counted_backtracking check_predicate_property/5.
+ 
+diff --git a/src/machine/compile.rs b/src/machine/compile.rs
+index 61243bc6..37de0bcc 100644
+--- a/src/machine/compile.rs
++++ b/src/machine/compile.rs
+@@ -1182,11 +1182,33 @@ fn mergeable_indexed_subsequences(
+     false
+ }
+ 
++/// EMBED: copy a term with its own variables. Compiling a clause renames the
++/// variables of its term in place, so a plain clone could not be compiled again.
++fn fresh_term(term: &Term) -> Term {
++    match term {
++        Term::AnonVar => Term::AnonVar,
++        Term::Clause(r, name, args) => {
++            Term::Clause(r.clone(), *name, args.iter().map(fresh_term).collect())
++        }
++        Term::Cons(r, head, tail) => Term::Cons(
++            r.clone(),
++            Box::new(fresh_term(head)),
++            Box::new(fresh_term(tail)),
++        ),
++        Term::PartialString(r, string, tail) => {
++            Term::PartialString(r.clone(), string.clone(), Box::new(fresh_term(tail)))
++        }
++        Term::Var(r, var) => Term::Var(r.clone(), VarPtr::from(var.borrow().clone())),
++        Term::Literal(..) | Term::CompleteString(..) => term.clone(),
++    }
++}
++
+ fn print_overwrite_warning(
+     compilation_target: &CompilationTarget,
+     code_ptr: IndexPtr,
+     key: PredicateKey,
+     is_dynamic: bool,
++    source_line: Option<usize>,
+ ) {
+     if let CompilationTarget::Module(atom!("builtins") | atom!("loader")) = compilation_target {
+         return;
+@@ -1198,17 +1220,109 @@ fn print_overwrite_warning(
+         _ => {}
+     }
+ 
+-    println!(
+-        "% Warning: overwriting {}/{} because the clauses are discontiguous",
+-        key.0.as_str(),
+-        key.1
+-    );
++    // EMBED: within one source text nothing is overwritten (see
++    // `continues_predicate`), so the old definition came from elsewhere.
++    crate::diagnostic(match source_line {
++        Some(line) => format!(
++            "% Warning: overwriting {}/{} at line {} because it was already defined or imported",
++            key.0.as_str(),
++            key.1,
++            line
++        ),
++        None => format!(
++            "% Warning: overwriting {}/{} because the clauses are discontiguous",
++            key.0.as_str(),
++            key.1
++        ),
++    });
+ }
+ 
+ impl<'a, LS: LoadState<'a>> Loader<'a, LS> {
++    fn in_source_text(&self) -> bool {
++        self.wam_prelude
++            .load_contexts
++            .last()
++            .is_some_and(|context| context.is_source_text())
++    }
++
++    /// EMBED: true if the queued clauses continue a predicate that this source
++    /// text has already left once. Warns the first time.
++    fn continues_predicate(&mut self, key: PredicateKey) -> bool {
++        if !self.in_source_text() {
++            return false;
++        }
++
++        let line = self.payload.predicates_line;
++        let target = self.payload.predicates.compilation_target;
++
++        match self.payload.source_clauses.entry((target, key)) {
++            indexmap::map::Entry::Vacant(entry) => {
++                entry.insert(SourceClauses {
++                    first_line: line,
++                    last_line: line,
++                    is_split: false,
++                    terms: vec![],
++                });
++                false
++            }
++            indexmap::map::Entry::Occupied(mut entry) => {
++                let seen = entry.get_mut();
++                seen.last_line = line;
++
++                if !std::mem::replace(&mut seen.is_split, true) {
++                    crate::diagnostic(format!(
++                        "% Warning: clauses of {}/{} are not together: \
++                         more at line {}, first at line {}",
++                        key.0.as_str().trim_end_matches(" tabled"),
++                        key.1,
++                        line,
++                        seen.first_line
++                    ));
++                }
++                true
++            }
++        }
++    }
++
++    /// EMBED: keep a copy of the static clauses of a source text. If they
++    /// continue a predicate, keep them only: `compile_split_predicates` compiles
++    /// the whole predicate at the end. True if that is so.
++    fn defer_clauses(&mut self, key: PredicateKey, continues: bool) -> bool {
++        let queue = &mut self.payload.predicates;
++        let target = queue.compilation_target;
++        let terms: Vec<_> = queue.predicates.iter().map(fresh_term).collect();
++
++        if continues {
++            queue.predicates.clear();
++        }
++
++        if let Some(seen) = self.payload.source_clauses.get_mut(&(target, key)) {
++            seen.terms.extend(terms);
++        }
++
++        continues
++    }
++
++    /// EMBED: at the end of a source text, compile the static predicates whose
++    /// clauses are not together, each with all its clauses.
++    pub(super) fn compile_split_predicates(&mut self) -> Result<(), SessionError> {
++        self.payload.is_concluding = true;
++
++        for ((target, _), seen) in std::mem::take(&mut self.payload.source_clauses) {
++            if seen.is_split && !seen.terms.is_empty() {
++                self.payload.predicates.compilation_target = target;
++                self.payload.predicates.predicates = seen.terms;
++                self.payload.predicates_line = seen.last_line;
++                self.compile_and_submit()?;
++            }
++        }
++
++        Ok(())
++    }
++
+     pub(super) fn listing_src_file_name(&mut self) -> Option<Atom> {
+         if let Some(load_context) = self.wam_prelude.load_contexts.last() {
+-            if !load_context.path.is_file() {
++            if !load_context.has_source_name() {
+                 return None;
+             }
+ 
+@@ -1326,12 +1440,15 @@ fn compile(
+             .code_index_tbl
+             .get_entry(code_idx.into());
+ 
+-        print_overwrite_warning(
+-            &predicates.compilation_target,
+-            index_ptr,
+-            key,
+-            settings.is_dynamic(),
+-        );
++        if !self.payload.is_concluding {
++            print_overwrite_warning(
++                &predicates.compilation_target,
++                index_ptr,
++                key,
++                settings.is_dynamic(),
++                self.in_source_text().then_some(self.payload.predicates_line),
++            );
++        }
+ 
+         let index_ptr = if settings.is_dynamic() {
+             IndexPtr::dynamic_index(code_ptr)
+@@ -2101,6 +2218,19 @@ pub(super) fn compile_clause_clauses<ClauseIter: Iterator<Item = (Term, Term)>>(
+     }
+ 
+     pub(super) fn compile_and_submit(&mut self) -> Result<(), SessionError> {
++        // EMBED: if this fails, the error is in the queued clauses and not in
++        // the clause read last.
++        let queue_line = self.payload.predicates_line;
++        let clause_line = &mut LS::machine_st(&mut self.payload).clause_line;
++        let read_line = std::mem::replace(clause_line, queue_line);
++
++        self.compile_queue()?;
++
++        LS::machine_st(&mut self.payload).clause_line = read_line;
++        Ok(())
++    }
++
++    fn compile_queue(&mut self) -> Result<(), SessionError> {
+         let key = self
+             .payload
+             .predicates
+@@ -2136,7 +2266,7 @@ pub(super) fn compile_and_submit(&mut self) -> Result<(), SessionError> {
+             .map(|skeleton| skeleton.predicate_info())
+             .unwrap_or_default();
+ 
+-        let predicate_info = self
++        let mut predicate_info = self
+             .wam_prelude
+             .indices
+             .get_predicate_skeleton(&self.payload.predicates.compilation_target, &key)
+@@ -2146,6 +2276,13 @@ pub(super) fn compile_and_submit(&mut self) -> Result<(), SessionError> {
+         let is_cross_module_clause =
+             payload_compilation_target != self.payload.predicates.compilation_target;
+ 
++        // EMBED: a source text needs no discontiguous declarations.
++        let continues = !predicate_info.is_discontiguous
++            && !(predicate_info.is_multifile && is_cross_module_clause)
++            && !self.payload.is_concluding
++            && self.continues_predicate(key);
++        predicate_info.is_discontiguous |= continues;
++
+         local_predicate_info.is_discontiguous = predicate_info.is_discontiguous;
+ 
+         if local_predicate_info.must_retract_local_clauses(is_cross_module_clause) {
+@@ -2170,13 +2307,13 @@ pub(super) fn compile_and_submit(&mut self) -> Result<(), SessionError> {
+         } else {
+             if is_cross_module_clause && !local_predicate_info.is_extensible {
+                 if predicate_info.is_multifile {
+-                    println!(
++                    crate::diagnostic(format!(
+                         "% Warning: overwriting multifile predicate {}:{}/{} because \
+                               it was not locally declared multifile.",
+                         self.payload.predicates.compilation_target,
+                         key.0.as_str(),
+                         key.1
+-                    );
++                    ));
+                 }
+ 
+                 if let Some(skeleton) = self
+@@ -2220,6 +2357,13 @@ pub(super) fn compile_and_submit(&mut self) -> Result<(), SessionError> {
+                 non_counted_bt,
+             };
+ 
++            if !settings.is_extensible
++                && !self.payload.is_concluding
++                && self.defer_clauses(key, continues)
++            {
++                return Ok(());
++            }
++
+             let predicates = self.payload.predicates.take();
+             let offset = self.compile(key, predicates, settings)?;
+ 
+diff --git a/src/machine/heap.rs b/src/machine/heap.rs
+index c6ca9871..c03b59b4 100644
+--- a/src/machine/heap.rs
++++ b/src/machine/heap.rs
+@@ -7,7 +7,6 @@
+ use std::convert::TryFrom;
+ use std::ops::{Bound, Index, IndexMut, Range, RangeBounds};
+ use std::ptr;
+-use std::sync::Once;
+ 
+ const ALIGN: usize = Heap::heap_cell_alignment();
+ 
+@@ -49,12 +48,19 @@ struct InnerHeap {
+ 
+ impl InnerHeap {
+     unsafe fn grow(&mut self) -> bool {
+-        let new_cap = if self.byte_cap == 0 {
+-            256 * 256 * 8
+-        } else {
+-            2 * self.byte_cap
+-        };
++        // EMBED: start small. Every value kept by bb_put/2 has a heap of its own,
++        // and half a megabyte for each fills a 32-bit memory at once.
++        if self.byte_cap == 0 {
++            return self.grow_to(64 * size_of::<HeapCellValue>());
++        }
++
++        // EMBED: near the memory limit there may be no room to double.
++        [self.byte_cap, self.byte_cap / 2, self.byte_cap / 8]
++            .into_iter()
++            .any(|more| self.grow_to(self.byte_cap + more.next_multiple_of(ALIGN_CELL)))
++    }
+ 
++    unsafe fn grow_to(&mut self, new_cap: usize) -> bool {
+         let new_layout =
+             alloc::Layout::from_size_align(new_cap, size_of::<HeapCellValue>()).unwrap();
+ 
+@@ -85,7 +91,7 @@ unsafe fn grow(&mut self) -> bool {
+ unsafe impl Send for Heap {}
+ unsafe impl Sync for Heap {}
+ 
+-static RESOURCE_ERROR_OFFSET_INIT: Once = Once::new();
++const ALIGN_CELL: usize = size_of::<HeapCellValue>();
+ 
+ #[derive(Debug)]
+ pub struct HeapStringScan<'a> {
+@@ -583,7 +589,7 @@ unsafe fn grow(&mut self) -> bool {
+     }
+ 
+     #[inline]
+-    fn resource_error_offset(&self) -> usize {
++    pub(crate) fn resource_error_offset(&self) -> usize {
+         self.resource_err_loc
+     }
+ 
+@@ -678,6 +684,11 @@ pub(crate) fn is_empty(&self) -> bool {
+     }
+ 
+     pub(crate) fn clear(&mut self) {
++        // EMBED: dealloc(null) is undefined behaviour and traps on wasm32.
++        if self.inner.ptr.is_null() {
++            return;
++        }
++
+         unsafe {
+             let layout =
+                 alloc::Layout::from_size_align(self.inner.byte_cap, size_of::<HeapCellValue>())
+@@ -690,14 +701,13 @@ pub(crate) fn clear(&mut self) {
+         self.inner.byte_cap = 0;
+     }
+ 
++    // EMBED: done for every machine, not only for the first in the process.
+     pub(crate) fn store_resource_error(&mut self) {
+-        RESOURCE_ERROR_OFFSET_INIT.call_once(move || {
+-            let stub = functor!(atom!("resource_error"), [atom_as_cell((atom!("memory")))]);
+-            self.resource_err_loc = cell_index!(self.inner.byte_len);
++        let stub = functor!(atom!("resource_error"), [atom_as_cell((atom!("memory")))]);
++        self.resource_err_loc = cell_index!(self.inner.byte_len);
+ 
+-            let mut writer = Heap::functor_writer(stub);
+-            writer(self).unwrap();
+-        });
++        let mut writer = Heap::functor_writer(stub);
++        writer(self).unwrap();
+     }
+ 
+     #[inline]
+diff --git a/src/machine/lib_machine/mod.rs b/src/machine/lib_machine/mod.rs
+index fc036940..1914cc55 100644
+--- a/src/machine/lib_machine/mod.rs
++++ b/src/machine/lib_machine/mod.rs
+@@ -397,9 +397,11 @@ pub struct QueryState<'a> {
+ 
+ impl Drop for QueryState<'_> {
+     fn drop(&mut self) {
+-        // FIXME: This may be wrong if the iterator is not fully consumend, but from testing it
+-        // seems fine. Is this really ok?
+-        self.machine.trust_me();
++        // EMBED: drop every choice point of the query, then the stub itself.
++        if self.machine.machine_st.b >= self.stub_b {
++            self.machine.machine_st.b = self.stub_b;
++            self.machine.trust_me();
++        }
+     }
+ }
+ 
+@@ -524,6 +526,18 @@ pub fn load_module_string(&mut self, module_name: &str, program: impl Into<Strin
+         self.load_file(module_name, stream);
+     }
+ 
++    /// EMBED: make program text readable as stream alias `cell_source`.
++    pub fn set_cell_source(&mut self, program: impl Into<String>) {
++        let mut stream = Stream::from_owned_string(program.into(), &mut self.machine_st.arena);
++        stream.options_mut().set_alias_to_atom_opt(Some(atom!("cell_source")));
++        self.indices.set_stream(atom!("cell_source"), stream);
++    }
++
++    /// EMBED: line of the clause of the cell source that was handled last.
++    pub fn clause_line(&self) -> usize {
++        self.machine_st.clause_line
++    }
++
+     /// Consults a module into the [`Machine`] from a string.
+     pub fn consult_module_string(&mut self, module_name: &str, program: impl Into<String>) {
+         let stream = Stream::from_owned_string(program.into(), &mut self.machine_st.arena);
+@@ -551,7 +565,8 @@ pub(crate) fn allocate_stub_choice_point(&mut self) {
+         or_frame.prelude.boip = 0;
+         or_frame.prelude.biip = 0;
+         or_frame.prelude.tr = 0;
+-        or_frame.prelude.h = 0;
++        // EMBED: the first cells are reserved (scratch cell, resource error).
++        or_frame.prelude.h = self.machine_st.heap.cell_len();
+         or_frame.prelude.b0 = 0;
+         or_frame.prelude.attr_var_queue_len = 0;
+ 
+diff --git a/src/machine/loader.rs b/src/machine/loader.rs
+index 763fa447..8e70ed27 100644
+--- a/src/machine/loader.rs
++++ b/src/machine/loader.rs
+@@ -1891,6 +1891,8 @@ pub(crate) fn conclude_load(&mut self) -> CallResult {
+                 loader.compile_and_submit()?;
+             }
+ 
++            loader.compile_split_predicates()?;
++
+             loader.remove_module_op_exports();
+             LiveLoadAndMachineState::evacuate(loader)
+         };
+@@ -1914,7 +1916,7 @@ pub(crate) fn load_context_source(&mut self) {
+     pub(crate) fn load_context_file(&mut self) {
+         if let Some(load_context) = self.load_contexts.last() {
+             match load_context.path.file_name() {
+-                Some(file_name) if load_context.path.is_file() => {
++                Some(file_name) if load_context.has_source_name() => {
+                     let file_name_str = file_name.to_str().unwrap();
+                     let file_name_atom =
+                         AtomTable::build_with(&self.machine_st.atom_tbl, file_name_str);
+@@ -2501,6 +2503,12 @@ fn read_and_enqueue_term(
+         let term = self.read_term_from_heap(term_reg);
+ 
+         self.add_clause_clause_if_dynamic(&term)?;
++
++        if self.payload.predicates.is_empty() {
++            self.payload.predicates_line = LiveLoadAndMachineState::machine_st(&mut self.payload)
++                .clause_line;
++        }
++
+         self.payload.term_stream.term_queue.push_back(term);
+ 
+         self.load()
+diff --git a/src/machine/machine_errors.rs b/src/machine/machine_errors.rs
+index d43a8cfa..3134ee14 100644
+--- a/src/machine/machine_errors.rs
++++ b/src/machine/machine_errors.rs
+@@ -735,8 +735,9 @@ pub(super) fn error_form(&mut self, err: MachineError, src: MachineStub) -> Mach
+     }
+ 
+     // throw an error pre-allocated in the heap
+-    pub(super) fn throw_resource_error(&mut self, err_loc: usize) {
+-        self.registers[1] = str_loc_as_cell!(err_loc);
++    pub(super) fn throw_resource_error(&mut self, _err_loc: usize) {
++        // EMBED: the location may come from a heap other than the main one.
++        self.registers[1] = str_loc_as_cell!(self.heap.resource_error_offset());
+         self.set_ball();
+         self.unwind_stack();
+     }
+diff --git a/src/machine/machine_state.rs b/src/machine/machine_state.rs
+index ca88a6ea..f0d722e7 100644
+--- a/src/machine/machine_state.rs
++++ b/src/machine/machine_state.rs
+@@ -92,6 +92,7 @@ pub struct MachineState {
+     pub(crate) flags: MachineFlags,
+     pub(crate) cc: usize,
+     pub(crate) global_clock: usize,
++    pub(crate) clause_line: usize, // EMBED: where the clause being loaded starts
+     pub(crate) dynamic_mode: FirstOrNext,
+     pub(crate) unify_fn: fn(&mut MachineState),
+     pub(crate) bind_fn: fn(&mut MachineState, Ref, HeapCellValue),
+@@ -254,7 +255,7 @@ pub(super) fn new() -> Self {
+     pub(super) fn reset(&mut self) {
+         self.boundary = 0;
+         self.pstr_boundary = 0;
+-        self.stub.clear();
++        self.stub.truncate(0); // EMBED: keep room to report that memory is full
+     }
+ 
+     pub(super) fn copy_and_align_to(&self, dest: &mut Heap) -> Result<usize, usize> {
+diff --git a/src/machine/machine_state_impl.rs b/src/machine/machine_state_impl.rs
+index 04fd143f..1bcd8d7c 100644
+--- a/src/machine/machine_state_impl.rs
++++ b/src/machine/machine_state_impl.rs
+@@ -63,6 +63,7 @@ pub(crate) fn new() -> Self {
+             flags: MachineFlags::default(),
+             cc: 0,
+             global_clock: 0,
++            clause_line: 0,
+             dynamic_mode: FirstOrNext::First,
+             unify_fn: MachineState::unify,
+             bind_fn: MachineState::bind,
+diff --git a/src/machine/mod.rs b/src/machine/mod.rs
+index db6dae7e..2d37e543 100644
+--- a/src/machine/mod.rs
++++ b/src/machine/mod.rs
+@@ -92,11 +92,20 @@ pub struct LoadContext {
+ }
+ 
+ impl LoadContext {
++    /// EMBED: true if this is text given by `Machine::set_cell_source`.
++    pub(super) fn is_source_text(&self) -> bool {
++        self.stream.options().get_alias() == Some(atom!("cell_source"))
++    }
++
++    pub(super) fn has_source_name(&self) -> bool {
++        self.is_source_text() || self.path.is_file()
++    }
++
+     #[inline]
+     fn new(path: &str, stream: Stream) -> Self {
+         let mut path_buf = PathBuf::from(path);
+ 
+-        if path_buf.is_relative() {
++        if path_buf.is_relative() && stream.options().get_alias() != Some(atom!("cell_source")) {
+             let mut current_dir = current_dir();
+             current_dir.push(path_buf);
+             path_buf = current_dir;
+@@ -992,11 +1001,11 @@ fn undefined_procedure(&mut self, name: Atom, arity: usize) -> CallResult {
+                 Ok(())
+             }
+             Unknown::Warn => {
+-                println!(
++                crate::diagnostic(format!(
+                     "% Warning: predicate {}/{} is undefined",
+                     name.as_str(),
+                     arity
+-                );
++                ));
+                 self.machine_st.fail = true;
+                 Ok(())
+             }
+@@ -1224,7 +1233,7 @@ pub(super) fn unwind_trail(&mut self, a1: usize, a2: usize) {
+                     }
+                 }
+                 TrailEntryTag::TrailedBlackboardEntry => {
+-                    let key = Atom::from(h as u64);
++                    let key = Atom::from(self.machine_st.trail[i].get_value()); // EMBED: usize truncates on wasm32
+ 
+                     match self.indices.global_variables.get_mut(&key) {
+                         Some((_, ref mut loc)) => *loc = None,
+@@ -1232,7 +1241,7 @@ pub(super) fn unwind_trail(&mut self, a1: usize, a2: usize) {
+                     }
+                 }
+                 TrailEntryTag::TrailedBlackboardOffset => {
+-                    let key = Atom::from(h as u64);
++                    let key = Atom::from(self.machine_st.trail[i].get_value()); // EMBED: usize truncates on wasm32
+                     let value_cell = HeapCellValue::from(u64::from(self.machine_st.trail[i + 1]));
+ 
+                     match self.indices.global_variables.get_mut(&key) {
+diff --git a/src/machine/system_calls.rs b/src/machine/system_calls.rs
+index 5fc4088b..5a24cb1f 100644
+--- a/src/machine/system_calls.rs
++++ b/src/machine/system_calls.rs
+@@ -4351,11 +4351,7 @@ pub(crate) fn cpu_now(&mut self) {
+     #[cfg(target_arch = "wasm32")]
+     #[inline(always)]
+     pub(crate) fn cpu_now(&mut self) {
+-        let millisecs = web_sys::window()
+-            .expect("window global object should be available")
+-            .performance()
+-            .expect("performance property in window should be available")
+-            .now();
++        let millisecs = js_sys::Date::now(); // EMBED: window does not exist in a worker
+         let secs = float_alloc!(millisecs / 1000.0, self.machine_st.arena);
+ 
+         self.machine_st.unify_f64(secs, self.deref_register(1));
+@@ -9181,6 +9177,10 @@ pub(crate) fn devour_whitespace(&mut self) -> CallResult {
+             Ok(false) => {
+                 // not at EOF.
+                 stream.add_lines_read(parser.lines_read());
++
++                if stream.options().get_alias() == Some(atom!("cell_source")) {
++                    self.machine_st.clause_line = stream.lines_read() + 1;
++                }
+             }
+             Ok(true) => {
+                 stream.add_lines_read(parser.lexer.line_num);
+diff --git a/src/machine/term_stream.rs b/src/machine/term_stream.rs
+index a0f5ae22..3f3c0f31 100644
+--- a/src/machine/term_stream.rs
++++ b/src/machine/term_stream.rs
+@@ -9,7 +9,7 @@
+ use crate::read::devour_whitespace;
+ 
+ use fxhash::FxBuildHasher;
+-use indexmap::IndexSet;
++use indexmap::{IndexMap, IndexSet};
+ 
+ use std::collections::VecDeque;
+ use std::fmt;
+@@ -22,6 +22,20 @@ pub struct LoadStatePayload<TS> {
+     pub(super) non_counted_bt_preds: IndexSet<PredicateKey, FxBuildHasher>,
+     pub(super) predicates: PredicateQueue,
+     pub(super) clause_clauses: Vec<(Term, Term)>,
++    /// EMBED: line of the first clause in `predicates`.
++    pub(super) predicates_line: usize,
++    /// EMBED: the predicates of a source text so far.
++    pub(super) source_clauses:
++        IndexMap<(CompilationTarget, PredicateKey), SourceClauses, FxBuildHasher>,
++    /// EMBED: see `Loader::compile_split_predicates`.
++    pub(super) is_concluding: bool,
++}
++
++pub(super) struct SourceClauses {
++    pub(super) first_line: usize,
++    pub(super) last_line: usize,
++    pub(super) is_split: bool,
++    pub(super) terms: Vec<Term>, // only for static predicates
+ }
+ 
+ pub trait TermStream: Sized {
+@@ -103,6 +117,9 @@ pub(super) fn new(code_repo_len: usize, term_stream: TS) -> Self {
+             non_counted_bt_preds: IndexSet::with_hasher(FxBuildHasher::default()),
+             predicates: predicate_queue![],
+             clause_clauses: vec![],
++            predicates_line: 0,
++            is_concluding: false,
++            source_clauses: IndexMap::with_hasher(FxBuildHasher::default()),
+         }
+     }
+ }
+diff --git a/src/toplevel.pl b/src/toplevel.pl
+index 0727aee0..60717554 100644
+--- a/src/toplevel.pl
++++ b/src/toplevel.pl
+@@ -558,3 +558,26 @@ print_exception_with_check(E) :-
+     % is expected to be printed instead.
+     ;  print_exception(E)
+     ).
++
++% EMBED: driver for a host program such as a web worker. '$ask'/1 takes the
++% query text as an atom, so its meaning does not depend on double_quotes.
++'$ask'(Q) :-
++    atom_chars(Q, Cs),
++    catch(read_term_from_chars(Cs, G, [variable_names(Vs)]), E, true),
++    (   nonvar(E) -> '$show'(final(exception(E)), [], _)
++    ;   '$toplevel':run_query_goal(G, Vs, '$toplevel':'$show', [])
++    ).
++% Writes \x1\Kind|Answer\x2\. Kind is final or pending, with ! for an exception.
++'$show'(A, _, continue) :-
++    arg(1, A, L), functor(A, K, _),
++    write('\x1\'), write(K),
++    (   L = exception(E) -> write('!|'), '$toplevel':print_exception(E)
++    ;   write('|'), '$toplevel':write_leaf_answer(L, [])
++    ),
++    write('\x2\'), flush_output.
++% Loads the text given by the host. Writes \x1\error|Error\x2\ if it fails.
++'$load'(Path) :-
++    ( clause('$toplevel':started, true) -> true ; asserta('$toplevel':started) ),
++    catch(loader:consult_stream(cell_source, Path), E,
++          ( write('\x1\error|'), '$toplevel':print_exception(E), write('\x2\') )),
++    flush_output.
+diff --git a/src/wasm.rs b/src/wasm.rs
+index 22234e16..e22b17e1 100644
+--- a/src/wasm.rs
++++ b/src/wasm.rs
+@@ -9,6 +9,18 @@
+ 
+ use crate::*;
+ 
++thread_local! {
++    static OUTPUT: std::cell::RefCell<Option<js_sys::Function>> = const { std::cell::RefCell::new(None) };
++}
++
++/// EMBED: send text to the output function. Kinds: out, err, warn, panic.
++pub(crate) fn emit(text: &str, kind: &str) {
++    let f = OUTPUT.with(|f| f.borrow().clone());
++    if let Some(f) = f {
++        let _ = f.call2(&JsValue::NULL, &text.into(), &kind.into());
++    }
++}
++
+ /// A builder for a `Machine`.
+ #[wasm_bindgen(js_name = MachineBuilder)]
+ #[derive(Default)]
+@@ -24,6 +36,26 @@ pub fn new() -> Self {
+         Default::default()
+     }
+ 
++    /// EMBED: send all output to a JS function `(text, kind)`. Kinds: `out`
++    /// (user_output), `err` (user_error), `warn` (engine warnings), `panic`.
++    #[wasm_bindgen(js_name = withOutput)]
++    pub fn with_output(&mut self, f: js_sys::Function) {
++        OUTPUT.with(|o| *o.borrow_mut() = Some(f));
++        std::panic::set_hook(Box::new(|info| emit(&info.to_string(), "panic")));
++
++        let mk = |kind: &'static str| {
++            Box::new(move |c: &mut std::io::Cursor<Vec<u8>>| {
++                let pos = c.position() as usize;
++                let text = String::from_utf8_lossy(&c.get_ref()[pos..]).into_owned();
++                c.get_mut().clear();
++                c.set_position(0);
++                emit(&text, kind);
++            }) as Box<dyn FnMut(&mut std::io::Cursor<Vec<u8>>)>
++        };
++        let streams = StreamConfig::from_callbacks(Some(mk("out")), Some(mk("err"))).1;
++        self.inner = std::mem::take(&mut self.inner).with_streams(streams);
++    }
++
+     /// Creates a new `Machine`.
+     pub fn build(&mut self) -> WasmMachine {
+         WasmMachine {
+@@ -83,6 +115,21 @@ pub fn run_query(&mut self, query: String) -> Result<JsValue, JsValue> {
+         Ok(query_state)
+     }
+ 
++    /// EMBED: make program text readable as stream alias `cell_source`.
++    #[wasm_bindgen(js_name = setCellSource)]
++    pub fn set_cell_source(&mut self, program: String) -> Result<(), JsValue> {
++        self.ensure_machine_ownership()?;
++        self.inner.as_mut().unwrap().set_cell_source(program);
++        Ok(())
++    }
++
++    /// EMBED: line of the clause of the cell source that was handled last.
++    #[wasm_bindgen(js_name = clauseLine)]
++    pub fn clause_line(&mut self) -> Result<usize, JsValue> {
++        self.ensure_machine_ownership()?;
++        Ok(self.inner.as_ref().unwrap().clause_line())
++    }
++
+     /// Consults a module.
+     #[wasm_bindgen(js_name = consultModuleString)]
+     pub fn consult_module_string(

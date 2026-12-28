@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 262" role="img" aria-label="Роза — родитель Анны. Анна — родитель Веры, Галины и Бориса. Галина — родитель Миши, Борис — родитель Лиды" font-family="Fira Mono, monospace" font-size="15" fill="currentColor" text-anchor="middle">
+<g stroke="currentColor" stroke-width="1.2" fill="none"><path d="M170 28V58M156 88L70 124M170 88V124M184 88L270 124M170 154V202M270 154V202"/></g>
+<g><path d="M170 66l-4-9h8zM62 128l7-8 3 8zM170 132l-4-9h8zM278 128l-7-8-3 8zM170 210l-4-9h8zM270 210l-4-9h8z"/></g>
+<text x="170" y="20">roza</text><text x="170" y="82">anna</text><text x="60" y="148">vera</text><text x="170" y="148">galina</text><text x="270" y="148">boris</text><text x="170" y="228">misha</text><text x="270" y="228">lida</text>
+<text x="170" y="256" font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)">стрелка: parent(старший, младший)</text></svg>

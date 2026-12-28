@@ -1,0 +1,4 @@
+<svg viewBox="0 0 340 216" role="img" aria-label="Поиск по фактам: подходят vera, timur и zoya" font-family="Fira Mono, monospace" font-size="14" fill="currentColor">
+<text x="26" y="20" fill="var(--accent)">was_in(Who, hall)</text><path d="M10 32V204M5 197 10 206 15 197" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="26" y="56">was_in(vera, hall)</text><text x="26" y="92">was_in(timur, hall)</text><text x="26" y="128" opacity=".5">was_in(gleb, workshop)</text><text x="26" y="164">was_in(zoya, hall)</text><text x="26" y="200" opacity=".5">was_in(lev, archive)</text>
+<g font-family="PT Sans, sans-serif" font-size="13"><g fill="var(--accent)" font-weight="700"><text x="250" y="56">подходит</text><text x="250" y="92">подходит</text><text x="250" y="164">подходит</text></g><g fill="var(--soft)"><text x="250" y="128">мимо</text><text x="250" y="200">мимо</text></g></g></svg>

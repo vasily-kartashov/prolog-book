@@ -1,0 +1,6 @@
+<svg viewBox="0 0 340 190" role="img" aria-label="Слева рамка правила меньше круга правды: Лев потерян. Справа рамка больше круга: внутри лишние Вера, Тимур и Зоя" font-family="Fira Mono, monospace" font-size="13" fill="currentColor" text-anchor="middle">
+<circle cx="80" cy="84" r="52" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/><rect x="44" y="50" width="72" height="34" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="80" y="72">gleb</text><text x="80" y="112">lev</text>
+<circle cx="256" cy="84" r="42" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/><rect x="178" y="12" width="156" height="144" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<text x="256" y="78">gleb</text><text x="256" y="100">lev</text><text x="204" y="34">vera</text><text x="306" y="34">timur</text><text x="204" y="146">zoya</text>
+<g font-family="PT Sans, sans-serif" font-size="14"><text x="80" y="180">слишком узкое</text><text x="256" y="180">слишком широкое</text></g></svg>

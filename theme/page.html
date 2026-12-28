@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$ · Пролог. Большая интерактивная книга</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<header class="top"><a href="index.html">Пролог. Большая интерактивная книга</a><span>$part$</span></header>
+<main id="main">
+<div class="opening">$if(number)$<span class="square">$number$</span>$endif$<h1>$title$</h1></div>
+<div class="text">
+$body$
+<nav class="turn">$if(prev)$<a href="$prev$.html" rel="prev">Предыдущая глава</a>$endif$$if(next)$<a class="next" href="$next$.html" rel="next">Следующая глава</a>$endif$</nav>
+</div>
+</main>
+<footer>Текст и рисунки: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ru" rel="license">CC BY-NC-SA 4.0</a>. Программы выполняются прямо в вашем браузере, на движке <a href="https://github.com/mthom/scryer-prolog">Scryer Prolog</a>.</footer>
+$if(number)$<script src="engine.js"></script>
+<script src="book.js"></script>$endif$
+</body>
+</html>

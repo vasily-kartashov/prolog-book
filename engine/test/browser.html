@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>running</title>
+<!-- Open this file in a browser, also straight from disk. The title becomes "passed" or "failed". -->
+<pre id="log"></pre>
+<script src="../dist/engine-embedded.js"></script>
+<script src="cases.js"></script>
+<script>
+(async () => {
+  const log = document.getElementById('log');
+  let failed = 0;
+  const url = URL.createObjectURL(new Blob([ENGINE.worker], {type: 'text/javascript'}));
+  const module = await WebAssembly.compile(Uint8Array.from(atob(ENGINE.wasm), c => c.charCodeAt(0)));
+  const spawn = f => { const w = new Worker(url); w.onmessage = m => f(m.data); return w; };
+  const e = await makeClient(spawn, module);
+  await runCases(e, (name, got, want, ms) => {
+    const ok = got === want;
+    if (!ok) failed++;
+    log.textContent += `${ok ? 'ok  ' : 'FAIL'} ${name}${ms ? ` ${ms.toFixed(0)} ms` : ''}${ok ? '' : `\n     got  ${got}\n     want ${want}`}\n`;
+  });
+  e.stop();
+  document.title = failed ? 'failed' : 'passed';
+})();
+</script>
+</html>

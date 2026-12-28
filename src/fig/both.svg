@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 190" role="img" aria-label="Два пересекающихся круга: в зале Тимур и Зоя, с ключом Глеб и Лев, в обоих Вера" font-family="PT Sans, sans-serif" font-size="15" fill="currentColor" text-anchor="middle">
+<g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="122" cy="106" r="78"/><circle cx="218" cy="106" r="78"/></g>
+<path d="M170 44.5A78 78 0 0 1 170 167.5A78 78 0 0 1 170 44.5Z" fill="var(--accent)" opacity=".18"/>
+<text x="92" y="16" font-size="13" fill="var(--soft)">был в зале</text><text x="250" y="16" font-size="13" fill="var(--soft)">есть ключ от витрины</text>
+<text x="88" y="98">Тимур</text><text x="88" y="124">Зоя</text><text x="252" y="98">Глеб</text><text x="252" y="124">Лев</text><text x="170" y="111" font-weight="700">Вера</text></svg>

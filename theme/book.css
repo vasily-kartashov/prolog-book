@@ -1,0 +1,71 @@
+@font-face{font-family:"PT Serif";src:url(fonts/PT_Serif-Web-Regular.ttf)}
+@font-face{font-family:"PT Serif";font-style:italic;src:url(fonts/PT_Serif-Web-Italic.ttf)}
+@font-face{font-family:"PT Serif";font-weight:700;src:url(fonts/PT_Serif-Web-Bold.ttf)}
+@font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Regular.ttf)}
+@font-face{font-family:"PT Sans";font-style:italic;src:url(fonts/PT_Sans-Web-Italic.ttf)}
+@font-face{font-family:"PT Sans";font-weight:700;src:url(fonts/PT_Sans-Web-Bold.ttf)}
+@font-face{font-family:"Fira Mono";src:url(fonts/FiraMono-Regular.ttf)}
+:root{color-scheme:light dark;
+--bg:#fcfdfd;--ink:#1b2326;--soft:#586569;--line:#d5dddf;--code:#eff3f4;--accent:#14655a;--on-accent:#fff;--care:#a3401f;--good:#1f6b34}
+@media(prefers-color-scheme:dark){:root{--bg:#14191b;--ink:#dde4e5;--soft:#9aa8ab;--line:#354044;--code:#1e2629;--accent:#74c9b9;--on-accent:#0d1f1c;--care:#f0a182;--good:#8bd19c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1875rem/1.68 "PT Serif",Georgia,serif}
+a{color:var(--accent);text-underline-offset:.15em}
+.top,main,footer{width:min(74rem,100% - 3rem);margin-inline:auto}
+.top{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);font:.9rem/1.4 "PT Sans",sans-serif;color:var(--soft)}
+.top a{color:inherit;text-decoration:none}
+/* 65 % text, 35 % margin. Notes float out of the text column and stack by themselves. */
+main{padding-bottom:5rem;display:flow-root}
+.text{width:65%}
+.opening{display:flex;align-items:center;gap:1.4rem;margin:4.5rem 0 2.8rem}
+.square{flex:none;display:grid;place-items:center;width:4.6rem;height:4.6rem;background:var(--ink);color:var(--bg);font:700 2.5rem/1 "PT Serif",serif}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.25;margin:4rem 0 1.2rem;text-wrap:balance}
+p{margin:0 0 1.15em;text-wrap:pretty;hyphens:auto}
+blockquote{margin:1.4em 0;padding:0;text-align:center;font-size:1.3rem}
+code{font:.86em/1.5 "Fira Mono",monospace;background:var(--code);padding:.08em .3em;border-radius:3px;hyphens:none}
+.note{float:right;clear:right;width:47%;margin:.3rem -53.8% 1.6rem 0;font:.95rem/1.5 "PT Sans",sans-serif;color:var(--soft)}
+.note p{margin:0 0 .5em;hyphens:none}
+.note .note-kind{margin:0;font-size:.82rem;color:var(--accent)}
+.note .note-title{font-weight:700;color:var(--ink);font-size:1.02rem;line-height:1.35}
+.note.care .note-kind{color:var(--care)}
+.note strong{color:var(--ink)}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;color:var(--ink)}
+figcaption{margin-top:.5rem;font-size:.88rem;line-height:1.45}
+pre{margin:1.4em 0 1.7em;padding:.9rem 1.1rem;background:var(--code);border-radius:5px;overflow-x:auto}
+pre code{background:none;padding:0;font-size:.95rem;line-height:1.65}
+.cell{margin:1.4em 0 1.7em;background:var(--code);border-radius:5px}
+.cell textarea{display:block;width:100%;border:0;resize:none;background:none;color:inherit;padding:.9rem 1.1rem;font:.95rem/1.65 "Fira Mono",monospace;overflow-x:auto;white-space:pre;border-radius:5px}
+.cell .ask{display:flex;align-items:flex-start}
+.cell .ask::before{content:"?-";flex:none;padding:.9rem 0 0 1.1rem;font:.95rem/1.65 "Fira Mono",monospace;color:var(--accent)}
+.cell .ask textarea{white-space:pre-wrap;padding-left:.7rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:0 1.1rem .9rem;font:.9rem/1.4 "PT Sans",sans-serif;color:var(--soft)}
+button{font:700 .95rem/1.2 "PT Sans",sans-serif;padding:.55rem 1.05rem;border-radius:4px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
+button.main{background:var(--accent);color:var(--on-accent)}
+button[hidden]{display:none}
+.out{margin:0;padding:0 1.1rem .8rem;background:none;white-space:pre-wrap;overflow-wrap:anywhere;font:.95rem/1.65 "Fira Mono",monospace}
+.out:empty{display:none}
+.say{padding:0 1.1rem .9rem;margin:0;font:.98rem/1.5 "PT Sans",sans-serif}.say:empty{display:none}
+.say.good{color:var(--good)}.say.bad{color:var(--care)}
+.exercise{margin:2.6rem 0}.exercise>p:first-child{margin-bottom:.6em}
+details{margin:.3rem 0;font:1rem/1.55 "PT Sans",sans-serif}
+summary{cursor:pointer;color:var(--accent);padding:.25rem 0}
+details>p{margin:.2rem 0 .8rem 1.1rem}
+.recall{margin:0 0 1.5rem}.recall>p{margin-bottom:.1em}
+.turn{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;font:1.05rem/1.4 "PT Sans",sans-serif}.turn .next{margin-left:auto}.turn:empty{display:none}
+.text>ol{font-size:1.1rem;padding-left:2.2rem;color:var(--soft)}.text>ol li{margin:.35rem 0}
+.warn{padding:0 1.1rem .9rem;margin:0;font:.98rem/1.5 "PT Sans",sans-serif;color:var(--care)}.warn:empty{display:none}
+.rule-cell{margin-bottom:1.2rem}.rule-cell+.query-cell{margin-top:0}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 3rem;color:var(--soft);font:.9rem/1.5 "PT Sans",sans-serif}
+@media(max-width:60rem){
+main{max-width:42rem}
+.text{width:auto}
+.beside{display:flex;flex-direction:column}
+.note{order:2;float:none;width:auto;margin:0 0 1.6rem;padding-left:1.1rem;border-left:1px solid var(--line)}
+.note figure{max-width:22rem}
+.opening{margin-top:2.6rem}}
+@media(max-width:36rem){body{font-size:1.0625rem}.top,main,footer{width:calc(100% - 2rem)}.square{width:3.4rem;height:3.4rem;font-size:1.8rem}.top span{display:none}}
+@media print{.bar,.top{display:none}}
