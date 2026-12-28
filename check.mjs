@@ -9,7 +9,7 @@ async function chapter(ch) {
   const src = fs.readFileSync(here(`src/${ch}.md`), 'utf8'), log = [`== ${name} ${ch}`]; let bad = 0;
   const fail = (...x) => { bad++; log.push('FAIL ' + x.join(' ')); };
   const want = [...src.matchAll(/```\{\.prolog \.query[^}]*\}\n\?- ([\s\S]*?\.)\n([\s\S]*?)```/g)].map(m => [m[1], norm(m[2])]);
-  const blocks = [...src.matchAll(/::: \{\.exercise #(\S+?)[ }][\s\S]*?(?=\n::: \{\.(?:exercise|recall)|\n## )/g)].map(m => ({id: m[1], part: k => m[0].match(new RegExp('```\\{\\.prolog \\.' + k + '\\}\\n([\\s\\S]*?)```'))?.[1]}));
+  const blocks = [...src.matchAll(/::: \{\.exercise #(\S+?)[ }][\s\S]*?(?=\n::: \{\.(?:exercise|recall)|\n## )/g)].map(m => ({id: m[1], all: k => [...m[0].matchAll(new RegExp('```\\{\\.prolog \\.' + k + '\\}\\n([\\s\\S]*?)```', 'g'))].map(w => w[1]), part: k => m[0].match(new RegExp('```\\{\\.prolog \\.' + k + '\\}\\n([\\s\\S]*?)```'))?.[1]}));
   const p = await b.newPage({viewport: {width: 1360, height: 900}}); p.setDefaultTimeout(20000);
   p.on('pageerror', e => fail('page error', String(e)));
   await p.goto(here(`${site}/${ch}.html`).href);
@@ -46,9 +46,10 @@ async function chapter(ch) {
       const no = await question(x.id, d.wrong); if (no === 'Верно.') fail(x.id, 'wrong accepted'); log.push(`${x.id} | ${no}`); await prog.fill(original);
     } else {
       const ok = await rule(x.id, x.part('solution')); if (ok !== 'Верно.') fail(x.id, 'solution rejected:', ok);
-      const no = await rule(x.id, x.part('wrong')); if (no === 'Верно.') fail(x.id, 'wrong accepted');
+      const wrongs = x.all('wrong'), no = []; if (!wrongs.length) fail(x.id, 'no wrong program');
+      for (const w of wrongs) { const t = await rule(x.id, w); no.push(t); if (t === 'Верно.') fail(x.id, 'wrong accepted:', w); }
       const blank = await rule(x.id, x.part('answer-cell')); if (blank === 'Верно.') fail(x.id, 'starting text accepted');
-      log.push(`${x.id} | wrong: ${no} | untouched: ${blank}`);
+      log.push(`${x.id} | wrong: ${no.join(' / ')} | untouched: ${blank}`);
     }
   }
   // An endless query can be stopped and the page keeps working.

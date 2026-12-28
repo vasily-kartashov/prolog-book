@@ -9,7 +9,9 @@ function call(msg) {
 async function start() {
   if (worker) return;
   worker = new Worker(url); loaded = null; tooled = false;
-  worker.onmessage = e => { const f = waiting.get(e.data.id); waiting.delete(e.data.id); f?.(e.data); };
+  worker.onmessage = e => { const f = waiting.get(e.data.id); waiting.delete(e.data.id);
+    // Memory can also run out as a Prolog error; the reader sees one message for both.
+    f?.(e.data.type === 'answer' && /resource_error\(memory/.test(e.data.text) ? {type: 'crash', reason: 'memory'} : e.data); };
   await call({type: 'boot', wasm: await wasm});
 }
 function stop() {
