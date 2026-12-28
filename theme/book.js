@@ -219,13 +219,14 @@ const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n %
 function row(cls, ...cells) { const li = el('li', cls); for (const [c, t] of cells) if (t) li.append(el(c === 'code' ? 'code' : 'span', c === 'code' ? '' : c, t)); return li; }
 const kept = s => s ? 'отложено: ' + s.split(' ').map(x => { const [k, n] = x.split(':'); return `шаг ${k} (ещё ${n})`; }).join(', ') : '';
 function logRow(f) {
-  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»', called: 'дописываем места в конец цели', cut: 'выбрасываем закладки', nocut: 'выбрасывать нечего'};
+  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»', called: 'дописываем места в конец цели', inside: 'выполняем цель в скобках', cut: 'выбрасываем закладки', nocut: 'выбрасывать нечего'};
   switch (f[0]) {
     case 'step': return row('', ['no', f[1]], ['code', t[3]], ['how', used[f[4]] || (f[4].includes(' :- ') ? 'по правилу ' : 'подошёл факт ')], ['code', used[f[4]] ? '' : t[4]], ['got', t[5]], ['rest', t[6] && 'осталось: ' + t[6]], ['kept', kept(f[7])]);
     case 'fail': return row('dead', ['no', f[1]], ['code', t[3]], ['how', f[4] ? 'не выполнено' : 'ничего не подходит'], ['kept', kept(f[6])]);
     case 'back': return row('back', ['how', `Возвращаемся к шагу ${f[1]} и забываем всё, что узнали начиная с него.`]);
     case 'answer': return row('answer', ['how', 'Ответ: '], ['code', t[2] || 'true'], ['kept', kept(f[3])]);
     case 'unknown': return row('dead', ['no', f[1]], ['code', t[3]], ['how', 'такого отношения в программе нет']);
+    case 'cannot': return row('dead', ['no', f[1]], ['code', t[3]], ['how', 'этого журнал показывать не умеет, задайте вопрос в поле под программой']);
     case 'limit': return row('back', ['how', 'Дальше журнал не ведётся: шагов слишком много.']);
   }
 }
@@ -248,7 +249,7 @@ function logTree(events) {
     if (f[0] === 'step') {
       const li = el('li'), sub = el('ul'); li.append(el('span', 'no', f[1]), el('code', '', spaced(f[3])));
       if (f[5]) li.append(el('span', 'got', spaced(f[5]))); li.append(sub); nodes.get(f[2]).append(li); nodes.set(f[8], sub);
-    } else if (f[0] === 'fail' || f[0] === 'unknown') { const li = el('li', 'dead'); li.append(el('span', 'no', f[1]), el('code', '', spaced(f[3])), el('span', 'how', 'тупик')); nodes.get(f[2]).append(li); }
+    } else if (['fail', 'unknown', 'cannot'].includes(f[0])) { const li = el('li', 'dead'); li.append(el('span', 'no', f[1]), el('code', '', spaced(f[3])), el('span', 'how', f[0] === 'cannot' ? 'этого журнал не умеет' : 'тупик')); nodes.get(f[2]).append(li); }
     else if (f[0] === 'answer') { const li = el('li', 'answer'); li.append(el('span', 'how', 'Ответ: '), el('code', '', spaced(f[2]) || 'true')); nodes.get(f[1]).append(li); }
   }
   return top;
@@ -260,7 +261,7 @@ function stepsCell(initial, goal, toRow, {tree = false, label}) {
   area.rows = 1; area.value = initial; area.spellcheck = false; area.autocapitalize = 'off'; area.setAttribute('aria-label', label);
   say.setAttribute('role', 'status'); turn.hidden = again.hidden = true; ask.append(area); view.append(list); bar.append(next, all, again); if (tree) bar.append(turn); cell.append(ask, bar, view, say);
   let events = null, shown = 0, asTree = false;
-  const last = f => ['end', 'done', 'limit', 'unknown', 'name', 'arity', 'loop'].includes(f[0]);
+  const last = f => ['end', 'done', 'limit', 'unknown', 'cannot', 'name', 'arity', 'loop'].includes(f[0]);
   function draw() {
     const part = events ? events.slice(0, shown) : [];
     if (asTree) view.replaceChildren(logTree(part));

@@ -95,6 +95,7 @@ log_run(s([G|Gs],Names), Asked, Clauses, Stack, N) :-
     log_alternatives(G, Clauses, Alts),
     log_try(Alts, G, Gs, Names, Asked, Clauses, Stack, N).
 
+log_alternatives(G, _, [cannot]) :- ( G = (_->_) ; G = (A;_), nonvar(A), A = (_->_) ), !.
 log_alternatives((A;B), _, [either(A),either(B)]) :- !.
 log_alternatives(G, _, [called(G1)]) :- log_called(G, G1), !.
 log_alternatives(G, Clauses, Alts) :-
@@ -129,17 +130,21 @@ log_try([Alt|Alts], G, Gs, Names, Asked, Clauses, Stack0, n(K,M,At,L)) :-
         log_line([step, K, At, GT, How, Ch, RT, Open, M]),
         M1 is M+1,
         log_run(s(Goals,Names1), Asked, Clauses, Stack, n(K1,M1,M,L))
-    ;   log_unknown(Alt, G) ->
-        log_line([unknown, K, At, GT])
+    ;   ( Alt == cannot ; log_unknown(Alt, G) ) ->
+        ( ( Alt == cannot ; log_opaque(G) ) -> Why = cannot ; Why = unknown ),
+        log_line([Why, K, At, GT])
     ;   log_rest(Gs, Names, RT), log_stack(Stack, Open),
         log_line([fail, K, At, GT, "builtin", RT, Open]),
         log_back(Asked, Clauses, Stack, n(K1,M,At,L))
     ).
 
+% Goals with goals inside, which this log cannot follow into the program.
+log_opaque(G) :- functor(G, F, A), member(F/A, [(\+)/1, once/1, findall/3, findall/4, forall/2, setof/3, bagof/3, if_/3, tfilter/3, tpartition/4]), !.
 log_unknown(builtin, G) :- catch((\+ \+ call(G), fail ; fail), error(existence_error(_,_),_), true).
 
+log_use(cannot, _, _, _, _, _, _, _) :- !, fail.
 log_use(either(A), _, _, Gs, Names, Goals, Names, "either") :- log_goals(A, Gs, Goals).
-log_use(called(A), D, _, Gs, Names, Goals, Names, "called") :- log_mark(A, D, A1), log_goals(A1, Gs, Goals).
+log_use(called(A), D, G, Gs, Names, Goals, Names, How) :- ( functor(G, call, 1) -> How = "inside" ; How = "called" ), log_mark(A, D, A1), log_goals(A1, Gs, Goals).
 log_use(builtin, _, G, Gs, Names, Gs, Names, "builtin") :- catch(call(G), error(existence_error(_,_),_), fail), !.
 log_use(C, D, G, Gs, Names, Goals, Names1, How) :-
     C = c(H0,B0,_),
