@@ -12,11 +12,25 @@ window.TOOLS = String.raw`
 % Choice points are kept in an explicit stack of p(Step, Node, Goal, Clauses, State).
 
 log_show(Program, Query, Limit) :-
-    log_clauses(Program, Clauses),
+    log_clauses(Program, Clauses0),
+    log_tools(Tools), log_add(Tools, Clauses0, Clauses1), append(Clauses0, Clauses1, Clauses),
     read_term_from_chars(Query, Goal, [variable_names(Names)]),
     log_goals(Goal, [], Goals),
     log_names(Names, Asked),
     log_run(s(Goals, Names), Asked, Clauses, [], n(1,1,0,Limit)).
+
+% maplist and foldl are shown step by step, unless the program has its own.
+log_tools(Cs) :- log_clauses("maplist(_, []).\n\
+maplist(Goal, [X|Xs]) :- call(Goal, X), maplist(Goal, Xs).\n\
+maplist(_, [], []).\n\
+maplist(Goal, [X|Xs], [Y|Ys]) :- call(Goal, X, Y), maplist(Goal, Xs, Ys).\n\
+maplist(_, [], [], []).\n\
+maplist(Goal, [X|Xs], [Y|Ys], [Z|Zs]) :- call(Goal, X, Y, Z), maplist(Goal, Xs, Ys, Zs).\n\
+foldl(_, [], State, State).\n\
+foldl(Goal, [X|Xs], Before, After) :- call(Goal, X, Before, Middle), foldl(Goal, Xs, Middle, After).\n\
+", Cs).
+log_add([], _, []).
+log_add([C|Cs], Own, As) :- C = c(H,_,_), ( log_defined(Own, H) -> As = As0 ; As = [C|As0] ), log_add(Cs, Own, As0).
 
 log_names([], []).
 log_names([N=_|Ns], [N|As]) :- log_names(Ns, As).
@@ -61,10 +75,13 @@ log_run(s([G|Gs],Names), Asked, Clauses, Stack, N) :-
     log_try(Alts, G, Gs, Names, Asked, Clauses, Stack, N).
 
 log_alternatives((A;B), _, [either(A),either(B)]) :- !.
+log_alternatives(G, _, [called(G1)]) :- log_called(G, G1), !.
 log_alternatives(G, Clauses, Alts) :-
     (   log_defined(Clauses, G) -> log_matching(Clauses, G, Alts)
     ;   Alts = [builtin]
     ).
+% call(Goal, A, B): A and B go to the end of Goal.
+log_called(G, G1) :- nonvar(G), G =.. [call,P|As], nonvar(P), P =.. [F|Xs], atom(F), append(Xs, As, Ys), G1 =.. [F|Ys].
 log_defined(Cs, G) :- functor(G, F, A), member(c(H,_,_), Cs), functor(H, F, A), !.
 log_matching([], _, []).
 log_matching([C|Cs], G, Alts) :-
@@ -101,6 +118,7 @@ log_try([Alt|Alts], G, Gs, Names, Asked, Clauses, Stack0, n(K,M,At,L)) :-
 log_unknown(builtin, G) :- catch((\+ \+ call(G), fail ; fail), error(existence_error(_,_),_), true).
 
 log_use(either(A), _, Gs, Names, Goals, Names, "either") :- log_goals(A, Gs, Goals).
+log_use(called(A), _, Gs, Names, Goals, Names, "called") :- log_goals(A, Gs, Goals).
 log_use(builtin, G, Gs, Names, Gs, Names, "builtin") :- catch(call(G), error(existence_error(_,_),_), fail), !.
 log_use(C, G, Gs, Names, Goals, Names1, How) :-
     C = c(H0,B0,_),

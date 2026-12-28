@@ -70,7 +70,7 @@ const spaced = s => s.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/).map((x, i) 
 const clean = s => s.trim().replace(/\.$/, '');
 function explain(t) {
   let m;
-  if (m = t.match(/existence_error\(procedure,([^)]*?)\/(\d+)\)/)) return `Связь ${m[1]} с числом мест ${m[2]} в программе не встречается. Проверьте, нет ли опечатки.`;
+  if (m = t.match(/existence_error\(procedure,([^)]*?)\/(\d+)\)/)) return `Связь ${m[1]} с числом мест ${m[2]} в программе не встречается. Проверьте, нет ли опечатки и столько ли в скобках мест.`;
   if (/syntax_error/.test(t)) return 'Пролог не смог прочитать запись. Проверьте скобки, запятые и точку в конце.';
   return '';
 }
@@ -208,7 +208,7 @@ const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n %
 function row(cls, ...cells) { const li = el('li', cls); for (const [c, t] of cells) if (t) li.append(el(c === 'code' ? 'code' : 'span', c === 'code' ? '' : c, t)); return li; }
 const kept = s => s ? 'отложено: ' + s.split(' ').map(x => { const [k, n] = x.split(':'); return `шаг ${k} (ещё ${n})`; }).join(', ') : '';
 function logRow(f) {
-  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»'};
+  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»', called: 'дописываем места в конец цели'};
   switch (f[0]) {
     case 'step': return row('', ['no', f[1]], ['code', t[3]], ['how', used[f[4]] || (f[4].includes(' :- ') ? 'по правилу ' : 'подошёл факт ')], ['code', used[f[4]] ? '' : t[4]], ['got', t[5]], ['rest', t[6] && 'осталось: ' + t[6]], ['kept', kept(f[7])]);
     case 'fail': return row('dead', ['no', f[1]], ['code', t[3]], ['how', f[4] ? 'не выполнено' : 'ничего не подходит'], ['kept', kept(f[6])]);
