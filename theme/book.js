@@ -219,7 +219,7 @@ const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n %
 function row(cls, ...cells) { const li = el('li', cls); for (const [c, t] of cells) if (t) li.append(el(c === 'code' ? 'code' : 'span', c === 'code' ? '' : c, t)); return li; }
 const kept = s => s ? 'отложено: ' + s.split(' ').map(x => { const [k, n] = x.split(':'); return `шаг ${k} (ещё ${n})`; }).join(', ') : '';
 function logRow(f) {
-  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»', called: 'дописываем места в конец цели'};
+  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»', called: 'дописываем места в конец цели', cut: 'выбрасываем закладки', nocut: 'выбрасывать нечего'};
   switch (f[0]) {
     case 'step': return row('', ['no', f[1]], ['code', t[3]], ['how', used[f[4]] || (f[4].includes(' :- ') ? 'по правилу ' : 'подошёл факт ')], ['code', used[f[4]] ? '' : t[4]], ['got', t[5]], ['rest', t[6] && 'осталось: ' + t[6]], ['kept', kept(f[7])]);
     case 'fail': return row('dead', ['no', f[1]], ['code', t[3]], ['how', f[4] ? 'не выполнено' : 'ничего не подходит'], ['kept', kept(f[6])]);

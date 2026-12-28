@@ -15,7 +15,7 @@ log_show(Program, Query, Limit) :-
     log_clauses(Program, Clauses0),
     log_tools(Tools), log_add(Tools, Clauses0, Clauses1), append(Clauses0, Clauses1, Clauses),
     read_term_from_chars(Query, Goal, [variable_names(Names)]),
-    log_goals(Goal, [], Goals),
+    log_mark(Goal, 0, Goal1), log_goals(Goal1, [], Goals),
     log_names(Names, Asked),
     log_run(s(Goals, Names), Asked, Clauses, [], n(1,1,0,Limit)).
 
@@ -62,6 +62,21 @@ log_goals((A,B), Rest, Goals) :- !, log_goals(B, Rest, Bs), log_goals(A, Bs, Goa
 log_goals(true, Rest, Rest) :- !.
 log_goals(G, Rest, [G|Rest]).
 
+% A cut remembers how many choice points were there when its clause was called: '$cut'(Depth).
+log_mark(B, _, B) :- var(B), !.
+log_mark(!, D, '$cut'(D)) :- !.
+log_mark((A,B), D, (A1,B1)) :- !, log_mark(A, D, A1), log_mark(B, D, B1).
+log_mark((A;B), D, (A1;B1)) :- !, log_mark(A, D, A1), log_mark(B, D, B1).
+log_mark(B, _, B).
+log_unmark(T, T) :- var(T), !.
+log_unmark('$cut'(_), !) :- !.
+log_unmark((A,B), (A1,B1)) :- !, log_unmark(A, A1), log_unmark(B, B1).
+log_unmark((A;B), (A1;B1)) :- !, log_unmark(A, A1), log_unmark(B, B1).
+log_unmark(T, T).
+log_cut(D, Stack, Kept, How) :-
+    length(Stack, N),
+    (   N > D -> M is N-D, length(Gone, M), append(Gone, Kept, Stack), How = "cut" ; Kept = Stack, How = "nocut" ).
+
 % n(NextStep, NextNode, CurrentNode, Limit)
 log_run(_, _, _, _, n(K,_,_,Limit)) :- K > Limit, !, log_line([limit]).
 log_run(s([],Names), Asked, Clauses, Stack, n(K,M,At,L)) :- !,
@@ -70,6 +85,12 @@ log_run(s([],Names), Asked, Clauses, Stack, n(K,M,At,L)) :- !,
     log_stack(Stack, Open),
     log_line([answer, At, Bs, Open]),
     log_back(Asked, Clauses, Stack, n(K,M,At,L)).
+log_run(s([G|Gs],Names), Asked, Clauses, Stack0, n(K,M,At,L)) :- nonvar(G), G = '$cut'(D), !,
+    log_cut(D, Stack0, Stack, How),
+    log_rest(Gs, Names, RT), log_stack(Stack, Open),
+    log_line([step, K, At, "!", How, [], RT, Open, M]),
+    K1 is K+1, M1 is M+1,
+    log_run(s(Gs,Names), Asked, Clauses, Stack, n(K1,M1,M,L)).
 log_run(s([G|Gs],Names), Asked, Clauses, Stack, N) :-
     log_alternatives(G, Clauses, Alts),
     log_try(Alts, G, Gs, Names, Asked, Clauses, Stack, N).
@@ -100,8 +121,8 @@ log_try([Alt|Alts], G, Gs, Names, Asked, Clauses, Stack0, n(K,M,At,L)) :-
     ),
     log_text(G, Names, GT),
     log_before(Names, Names, Before),
-    K1 is K+1,
-    (   log_use(Alt, G, Gs, Names, Goals, Names1, How) ->
+    K1 is K+1, length(Stack0, D),
+    (   log_use(Alt, D, G, Gs, Names, Goals, Names1, How) ->
         log_changed(Before, Names1, Ch),
         log_rest(Goals, Names1, RT),
         log_stack(Stack, Open),
@@ -117,15 +138,15 @@ log_try([Alt|Alts], G, Gs, Names, Asked, Clauses, Stack0, n(K,M,At,L)) :-
 
 log_unknown(builtin, G) :- catch((\+ \+ call(G), fail ; fail), error(existence_error(_,_),_), true).
 
-log_use(either(A), _, Gs, Names, Goals, Names, "either") :- log_goals(A, Gs, Goals).
-log_use(called(A), _, Gs, Names, Goals, Names, "called") :- log_goals(A, Gs, Goals).
-log_use(builtin, G, Gs, Names, Gs, Names, "builtin") :- catch(call(G), error(existence_error(_,_),_), fail), !.
-log_use(C, G, Gs, Names, Goals, Names1, How) :-
+log_use(either(A), _, _, Gs, Names, Goals, Names, "either") :- log_goals(A, Gs, Goals).
+log_use(called(A), D, _, Gs, Names, Goals, Names, "called") :- log_mark(A, D, A1), log_goals(A1, Gs, Goals).
+log_use(builtin, _, G, Gs, Names, Gs, Names, "builtin") :- catch(call(G), error(existence_error(_,_),_), fail), !.
+log_use(C, D, G, Gs, Names, Goals, Names1, How) :-
     C = c(H0,B0,_),
     log_clause_text(C, How),
     copy_term(C, c(H,B,Ns)), H0 = H0, B0 = B0,
     G = H,
-    log_goals(B, Gs, Goals),
+    log_mark(B, D, B1), log_goals(B1, Gs, Goals),
     log_fresh(Ns, Names, Fresh),
     append(Names, Fresh, Names1).
 
@@ -184,7 +205,8 @@ log_join([], []).
 log_join([T], T) :- !.
 log_join([T|Ts], Text) :- log_join(Ts, R), append(T, [' ','&',' '|R], Text).
 
-log_text(T, Names, Text) :-
+log_text(T0, Names, Text) :-
+    log_unmark(T0, T),
     \+ \+ ( term_variables(T, Vs), log_blank(Vs, Names, Blank), append(Names, Blank, All),
         write_term_to_chars(T, [quoted(true),double_quotes(true),variable_names(All)], Cs),
         assertz(log_tmp(Cs)) ),
