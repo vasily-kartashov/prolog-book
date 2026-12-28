@@ -1,0 +1,50 @@
+<svg viewBox="0 0 216 156" role="img" aria-label="Все 24 ряда из четырёх табличек построены до конца и все отвергнуты" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<text x="4" y="20" fill="var(--soft)" font-size="13">1234</text><path d="M2 15.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="41" y="15" fill="var(--care)" font-size="10">4</text>
+<text x="4" y="45" fill="var(--soft)" font-size="13">1243</text><path d="M2 40.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="41" y="40" fill="var(--care)" font-size="10">3</text>
+<text x="4" y="70" fill="var(--soft)" font-size="13">1324</text><path d="M2 65.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="41" y="65" fill="var(--care)" font-size="10">2</text>
+<text x="4" y="95" fill="var(--soft)" font-size="13">1342</text><path d="M2 90.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="41" y="90" fill="var(--care)" font-size="10">2</text>
+<text x="4" y="120" fill="var(--soft)" font-size="13">1423</text><path d="M2 115.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="41" y="115" fill="var(--care)" font-size="10">3</text>
+<text x="4" y="145" fill="var(--soft)" font-size="13">1432</text><path d="M2 140.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="41" y="140" fill="var(--care)" font-size="10">3</text>
+<text x="58" y="20" fill="var(--soft)" font-size="13">2134</text><path d="M56 15.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="95" y="15" fill="var(--care)" font-size="10">2</text>
+<text x="58" y="45" fill="var(--soft)" font-size="13">2143</text><path d="M56 40.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="95" y="40" fill="var(--care)" font-size="10">2</text>
+<text x="58" y="70" fill="var(--soft)" font-size="13">2314</text><path d="M56 65.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="95" y="65" fill="var(--care)" font-size="10">2</text>
+<text x="58" y="95" fill="var(--soft)" font-size="13">2341</text><path d="M56 90.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="95" y="90" fill="var(--care)" font-size="10">2</text>
+<text x="58" y="120" fill="var(--soft)" font-size="13">2413</text><path d="M56 115.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="95" y="115" fill="var(--care)" font-size="10">3</text>
+<text x="58" y="145" fill="var(--soft)" font-size="13">2431</text><path d="M56 140.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="95" y="140" fill="var(--care)" font-size="10">4</text>
+<text x="112" y="20" fill="var(--soft)" font-size="13">3124</text><path d="M110 15.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="149" y="15" fill="var(--care)" font-size="10">2</text>
+<text x="112" y="45" fill="var(--soft)" font-size="13">3142</text><path d="M110 40.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="149" y="40" fill="var(--care)" font-size="10">2</text>
+<text x="112" y="70" fill="var(--soft)" font-size="13">3214</text><path d="M110 65.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="149" y="65" fill="var(--care)" font-size="10">4</text>
+<text x="112" y="95" fill="var(--soft)" font-size="13">3241</text><path d="M110 90.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="149" y="90" fill="var(--care)" font-size="10">4</text>
+<text x="112" y="120" fill="var(--soft)" font-size="13">3412</text><path d="M110 115.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="149" y="115" fill="var(--care)" font-size="10">3</text>
+<text x="112" y="145" fill="var(--soft)" font-size="13">3421</text><path d="M110 140.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="149" y="140" fill="var(--care)" font-size="10">4</text>
+<text x="166" y="20" fill="var(--soft)" font-size="13">4123</text><path d="M164 15.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="203" y="15" fill="var(--care)" font-size="10">2</text>
+<text x="166" y="45" fill="var(--soft)" font-size="13">4132</text><path d="M164 40.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="203" y="40" fill="var(--care)" font-size="10">2</text>
+<text x="166" y="70" fill="var(--soft)" font-size="13">4213</text><path d="M164 65.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="203" y="65" fill="var(--care)" font-size="10">3</text>
+<text x="166" y="95" fill="var(--soft)" font-size="13">4231</text><path d="M164 90.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="203" y="90" fill="var(--care)" font-size="10">4</text>
+<text x="166" y="120" fill="var(--soft)" font-size="13">4312</text><path d="M164 115.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="203" y="115" fill="var(--care)" font-size="10">2</text>
+<text x="166" y="145" fill="var(--soft)" font-size="13">4321</text><path d="M164 140.5h35.2" stroke="var(--care)" stroke-width="1.7"/>
+<text x="203" y="140" fill="var(--care)" font-size="10">2</text>
+</svg>

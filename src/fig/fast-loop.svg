@@ -1,0 +1,15 @@
+<svg viewBox="0 0 340 212" role="img" aria-label="Круг работы: определение, измерить, одна правка, сверить ответы. Разошлись, вернуться к правке, сошлись, измерить снова. Стало достаточно быстро, остановиться" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<rect x="95" y="4" width="150" height="34" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/><text x="170.0" y="26" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">определение</text>
+<path d="M170 38v20m-5-6l5 6 5-6" fill="none" stroke="var(--soft)" stroke-width="1.7"/>
+<rect x="95" y="60" width="150" height="34" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/><text x="170.0" y="82" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">измерить</text>
+<path d="M245 77h50v35m-5-6l5 6 5-6" fill="none" stroke="var(--soft)" stroke-width="1.7"/>
+<rect x="215" y="114" width="121" height="34" rx="3" fill="var(--bg)" stroke="var(--line)" stroke-width="1.8"/><text x="275.5" y="136" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">одна правка</text>
+<path d="M275 148v24m-5-6l5 6 5-6" fill="none" stroke="var(--soft)" stroke-width="1.7"/>
+<rect x="180" y="174" width="156" height="34" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/><text x="258.0" y="196" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">сверить ответы</text>
+<path d="M140 94v20m-5-6l5 6 5-6" fill="none" stroke="var(--good)" stroke-width="1.7"/>
+<rect x="74" y="114" width="130" height="34" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/><text x="139.0" y="136" font-size="14" text-anchor="middle" font-family="PT Sans, sans-serif">быстро? стоп</text>
+<path d="M180 191H60V77h33m-6-5l6 5-6 5" fill="none" stroke="var(--soft)" stroke-width="1.7"/>
+<text x="66" y="184" fill="var(--good)" font-size="13" font-family="PT Sans, sans-serif">сошлись</text>
+<path d="M322 174v-24m-5 6l5-6 5 6" fill="none" stroke="var(--care)" stroke-width="1.7"/>
+<text x="214" y="166" fill="var(--care)" font-size="13" text-anchor="middle" font-family="PT Sans, sans-serif">разошлись</text>
+</svg>

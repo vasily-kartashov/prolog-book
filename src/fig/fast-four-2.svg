@@ -1,0 +1,14 @@
+<svg viewBox="0 0 216 156" role="img" aria-label="Двенадцать начал из двух табличек, шесть зачёркнуты, вместе с каждым пропали два ряда" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<text x="6" y="26" fill="var(--accent)" font-size="18">12</text>
+<text x="6" y="76" fill="var(--soft)" font-size="18">13</text><path d="M4 71.5h25.6" stroke="var(--care)" stroke-width="1.7"/>
+<text x="6" y="126" fill="var(--accent)" font-size="18">14</text>
+<text x="60" y="26" fill="var(--soft)" font-size="18">21</text><path d="M58 21.5h25.6" stroke="var(--care)" stroke-width="1.7"/>
+<text x="60" y="76" fill="var(--soft)" font-size="18">23</text><path d="M58 71.5h25.6" stroke="var(--care)" stroke-width="1.7"/>
+<text x="60" y="126" fill="var(--accent)" font-size="18">24</text>
+<text x="114" y="26" fill="var(--soft)" font-size="18">31</text><path d="M112 21.5h25.6" stroke="var(--care)" stroke-width="1.7"/>
+<text x="114" y="76" fill="var(--accent)" font-size="18">32</text>
+<text x="114" y="126" fill="var(--accent)" font-size="18">34</text>
+<text x="168" y="26" fill="var(--soft)" font-size="18">41</text><path d="M166 21.5h25.6" stroke="var(--care)" stroke-width="1.7"/>
+<text x="168" y="76" fill="var(--accent)" font-size="18">42</text>
+<text x="168" y="126" fill="var(--soft)" font-size="18">43</text><path d="M166 121.5h25.6" stroke="var(--care)" stroke-width="1.7"/>
+</svg>

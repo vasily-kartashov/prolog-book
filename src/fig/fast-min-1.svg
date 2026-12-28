@@ -1,0 +1,12 @@
+<svg viewBox="0 0 216 146" role="img" aria-label="Первая цена, 40, записана в Best" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<rect x="14" y="14" width="56" height="34" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="42" y="37" font-size="17" text-anchor="middle">40</text>
+<rect x="80" y="14" width="56" height="34" rx="3" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>
+<text x="108" y="37" font-size="17" text-anchor="middle">20</text>
+<rect x="146" y="14" width="56" height="34" rx="3" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>
+<text x="174" y="37" font-size="17" text-anchor="middle">25</text>
+<path d="M42 54L108 92m-1-9l1 9-9-2" fill="none" stroke="var(--accent)" stroke-width="1.7"/>
+<rect x="66" y="98" width="84" height="40" rx="3" fill="none" stroke="var(--good)" stroke-width="2"/>
+<text x="58" y="123" fill="var(--soft)" font-size="13" text-anchor="end">Best</text>
+<text x="108" y="125" fill="var(--good)" font-size="20" text-anchor="middle">40</text>
+</svg>

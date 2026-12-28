@@ -1,0 +1,37 @@
+<svg viewBox="0 0 340 80" role="img" aria-label="Девять мест: на чётных 2, 4, 6, 8, на пятом 5, на остальных 1, 3, 7, 9" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<rect x="8" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="24" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">1</text>
+<text x="24" y="49" font-size="11" text-anchor="middle">1 3</text>
+<text x="24" y="64" font-size="11" text-anchor="middle">7 9</text>
+<rect x="44" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="60" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">2</text>
+<text x="60" y="49" fill="var(--accent)" font-size="11" text-anchor="middle">2 4</text>
+<text x="60" y="64" fill="var(--accent)" font-size="11" text-anchor="middle">6 8</text>
+<rect x="80" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="96" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">3</text>
+<text x="96" y="49" font-size="11" text-anchor="middle">1 3</text>
+<text x="96" y="64" font-size="11" text-anchor="middle">7 9</text>
+<rect x="116" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="132" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">4</text>
+<text x="132" y="49" fill="var(--accent)" font-size="11" text-anchor="middle">2 4</text>
+<text x="132" y="64" fill="var(--accent)" font-size="11" text-anchor="middle">6 8</text>
+<rect x="152" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="2"/>
+<text x="168" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">5</text>
+<text x="168" y="59" fill="var(--good)" font-size="21" text-anchor="middle">5</text>
+<rect x="188" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="204" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">6</text>
+<text x="204" y="49" fill="var(--accent)" font-size="11" text-anchor="middle">2 4</text>
+<text x="204" y="64" fill="var(--accent)" font-size="11" text-anchor="middle">6 8</text>
+<rect x="224" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="240" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">7</text>
+<text x="240" y="49" font-size="11" text-anchor="middle">1 3</text>
+<text x="240" y="64" font-size="11" text-anchor="middle">7 9</text>
+<rect x="260" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="276" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">8</text>
+<text x="276" y="49" fill="var(--accent)" font-size="11" text-anchor="middle">2 4</text>
+<text x="276" y="64" fill="var(--accent)" font-size="11" text-anchor="middle">6 8</text>
+<rect x="296" y="30" width="32" height="42" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="312" y="20" fill="var(--soft)" font-size="12" text-anchor="middle">9</text>
+<text x="312" y="49" font-size="11" text-anchor="middle">1 3</text>
+<text x="312" y="64" font-size="11" text-anchor="middle">7 9</text>
+</svg>
