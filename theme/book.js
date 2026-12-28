@@ -187,7 +187,7 @@ async function collect(q, parts, asked) {
 }
 async function verify(checks, parts, say) {
   const fail = t => { say.className = 'say bad'; say.textContent = t; };
-  const added = () => extraFacts ? ` Проверка добавила к программе: ${extraFacts.trim().replace(/\n/g, ' ')}` : '';
+  const added = () => extraFacts ? extraFacts.trim().split('\n').length > 3 ? ' Для этого проверка добавила к программе несколько своих записей.' : ` Проверка добавила к программе: ${extraFacts.trim().replace(/\n/g, ' ')}` : '';
   say.className = 'say'; say.textContent = 'Проверяю…';
   let extraFacts = '';   // a line starting with + adds a fact the reader has not seen
   for (const line of checks) {
