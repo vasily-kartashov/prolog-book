@@ -73,10 +73,10 @@ async function askTools(goal) {
 const quoted = s => '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\t/g, ' ') + '"';
 const spaced = s => s.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/).map((x, i) => i % 2 ? x : x.replace(/,(?=\S)/g, ', ').replace(/;(?=\S)/g, ' ; ').replace(/([\w)\]])=(?=[\w(\["'])/g, '$1 = ').replace(/ & /g, ', ')).join('');
 const clean = s => s.trim().replace(/\.$/, '');
-function explain(t) {
+function explain(t, running) {
   let m;
   if (m = t.match(/existence_error\(procedure,\(?(.*?)\)?\/(\d+)\)/)) return `Отношение ${m[1]} с числом мест ${m[2]} в программе не встречается. Проверьте, нет ли опечатки и столько ли в скобках мест.`;
-  if (m = t.match(/permission_error\(modify,static_procedure,\(?(.*?)\)?\/(\d+)\)/)) return `Имя ${m[1]} с числом мест ${m[2]} в Прологе уже занято. Назовите своё отношение иначе.`;
+  if (m = t.match(/permission_error\(modify,static_procedure,\(?(.*?)\)?\/(\d+)\)/)) return running ? `Менять ${m[1]} с числом мест ${m[2]} во время работы не разрешено. Если это ваше отношение, предупредите о нём в программе строкой :- dynamic(${m[1]}/${m[2]}).` : `Имя ${m[1]} с числом мест ${m[2]} в Прологе уже занято. Назовите своё отношение иначе.`;
   if (/syntax_error/.test(t)) return 'Пролог не смог прочитать запись. Проверьте скобки, запятые и точку в конце.';
   return '';
 }
@@ -117,9 +117,11 @@ function queryCell(initial, parts, {check} = {}) {
       if (r.type === 'program-error') { out.textContent = r.text; say.textContent = 'Ошибка в самой программе, до запроса дело не дошло. ' + explain(r.text); return; }
       stop(); say.textContent = broken(r); return;
     }
-    out.textContent += (n ? '\n;  ' : '   ') + clean(r.text) + (r.last ? '.' : ''); n++;
+    // What the program printed stands on its own lines before the answer.
+    const printed = (r.out || '').replace(/\n$/, '');
+    out.textContent += (n ? '\n' : '') + (printed ? printed + '\n' : '') + (n ? ';  ' : '   ') + clean(r.text) + (r.last ? '.' : ''); n++;
     more.hidden = r.last;
-    const hint = explain(r.text); if (hint) { say.className = 'say bad'; say.textContent = hint; }
+    const hint = explain(r.text, true); if (hint) { say.className = 'say bad'; say.textContent = hint; }
   }
   async function run() {
     const q = area.value.trim().replace(/^\?-\s*/, '');
@@ -199,7 +201,7 @@ async function verify(checks, parts, say) {
     const r = await serial(() => collect(q, extraFacts ? [...parts, {area: {value: extraFacts}, warn: {}}] : parts, () => limit(patience * 1000))); clearTimeout(clock);
     if (late) return fail(`На вопросе «${q}» программа не остановилась за ${patience} ${plural(patience, 'секунду', 'секунды', 'секунд')}.`);
     if (r.type === 'program-error') return fail('Программу не удалось прочитать. ' + (explain(r.text) || r.text));
-    if (r.type === 'raised') return fail(`Вопрос «${q}» закончился ошибкой. ` + (explain(r.text) || r.text));
+    if (r.type === 'raised') return fail(`Вопрос «${q}» закончился ошибкой. ` + (explain(r.text, true) || r.text));
     if (!r.all) { stop(); return fail(broken(r)); }
     if (want === 'yes') { if (!r.all.includes('true')) return fail(`На вопрос «${q}» должно быть true, а получилось ${show(r.all)}.` + added()); continue; }
     if (want === 'no') { if (r.all.length) return fail(`На вопрос «${q}» должно быть false, а получилось ${show(r.all)}.` + added()); continue; }
