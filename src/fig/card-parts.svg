@@ -5,4 +5,4 @@
 <g font-family="Fira Mono, monospace"><text x="84" y="92">roza</text><text x="84" y="124">17</text><text x="84" y="152">may</text></g>
 <g stroke="var(--accent)" stroke-width="1.4"><path d="M134 87H246M116 119H246M122 147H246M150 175H246"/></g>
 <g fill="var(--accent)" font-weight="700"><text x="254" y="92">имя</text><text x="254" y="124">число</text><text x="254" y="152">имя</text><text x="254" y="180">текст</text></g>
-<text x="170" y="224" text-anchor="middle" font-size="13" fill="var(--soft)">четыре сведения, три рода</text></svg>
+<text x="170" y="224" text-anchor="middle" font-size="13" fill="var(--soft)">четыре сведения, три вида</text></svg>
