@@ -1,0 +1,17 @@
+<svg viewBox="0 0 216 103" role="img" aria-label="Верхняя полоска: Who = timur" font-family="Fira Mono, monospace" font-size="11.5" fill="currentColor">
+<text x="5" y="21" fill="currentColor">was_in(</text>
+<rect x="55.3" y="6.5" width="47" height="20" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.3"/><text x="78.8" y="21" text-anchor="middle" fill="var(--accent)">timur</text>
+<text x="103.3" y="21" fill="currentColor">,</text>
+<text x="114.2" y="21" fill="currentColor">hall</text>
+<text x="141.8" y="21" fill="currentColor">)</text>
+<path d="M200 17l4 4 6-9" fill="none" stroke="var(--good)" stroke-width="2"/>
+<text x="5" y="46" fill="var(--care)">has_key(</text>
+<rect x="62.2" y="31.5" width="47" height="20" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.3"/><text x="85.7" y="46" text-anchor="middle" fill="var(--accent)">timur</text>
+<text x="110.2" y="46" fill="var(--care)">,</text>
+<text x="121.1" y="46" fill="var(--care)">cabinet</text>
+<text x="169.4" y="46" fill="var(--care)">)</text>
+<path d="M201 38l8 8m0-8l-8 8" fill="none" stroke="var(--care)" stroke-width="2"/>
+<rect x="12" y="74" width="192" height="21" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/><text x="20" y="88.5" font-size="10.8" fill="var(--accent)">Who = timur</text>
+<path d="M188 71h12v19l-6-4.5-6 4.5z" fill="var(--care)"/>
+<path d="M4 99H212" stroke="currentColor" stroke-width="2"/>
+</svg>

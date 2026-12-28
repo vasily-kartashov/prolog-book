@@ -1,0 +1,19 @@
+<svg viewBox="0 14 340 172" role="img" aria-label="Дерево: выбор из четырёх карточек, под Розой и Анной ещё один выбор, Вера или Галина" font-family="PT Sans, sans-serif" font-size="14.5" fill="currentColor">
+<path d="M178 53.0L207 36" stroke="var(--soft)" stroke-width="1.4"/><text x="212" y="40.5">Вера</text>
+<path d="M256 36l4 4 7-9" fill="none" stroke="var(--good)" stroke-width="2.2"/>
+<path d="M178 53.0L207 70" stroke="var(--soft)" stroke-width="1.4"/><text x="212" y="74.5">Галина</text>
+<path d="M272 70l4 4 7-9" fill="none" stroke="var(--good)" stroke-width="2.2"/>
+<path d="M16 112.5L45 53.0" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="57.5">Роза, Анна</text>
+<path d="M130 53.0H178" stroke="var(--soft)" stroke-width="1.4"/>
+<path d="M16 112.5L45 104" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="108.5">Анна, Вера</text>
+<path d="M140 100l8 8m0-8l-8 8" fill="none" stroke="var(--care)" stroke-width="2.2"/>
+<path d="M178 138.0L207 138" stroke="var(--soft)" stroke-width="1.4"/><text x="212" y="142.5">Миша</text>
+<path d="M256 138l4 4 7-9" fill="none" stroke="var(--good)" stroke-width="2.2"/>
+<path d="M16 112.5L45 138.0" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="142.5">Анна, Галина</text>
+<path d="M145 138.0H178" stroke="var(--soft)" stroke-width="1.4"/>
+<path d="M16 112.5L45 172" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="176.5">Галина, Миша</text>
+<path d="M155 168l8 8m0-8l-8 8" fill="none" stroke="var(--care)" stroke-width="2.2"/>
+<circle cx="178" cy="53.0" r="7" fill="var(--care)"/>
+<circle cx="178" cy="138.0" r="3.5" fill="var(--soft)"/>
+<circle cx="16" cy="112.5" r="7" fill="var(--care)"/>
+</svg>

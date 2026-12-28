@@ -1,0 +1,15 @@
+<svg viewBox="0 0 216 103" role="img" aria-label="Верхняя полоска: нет" font-family="Fira Mono, monospace" font-size="11.5" fill="currentColor">
+<text x="5" y="21" fill="currentColor">was_in(</text>
+<rect x="55.3" y="6.5" width="47" height="20" rx="3" fill="none" stroke="var(--soft)" stroke-width="1.3" stroke-dasharray="3 3"/><text x="78.8" y="21" text-anchor="middle" fill="var(--soft)">Who</text>
+<text x="103.3" y="21" fill="currentColor">,</text>
+<text x="114.2" y="21" fill="currentColor">hall</text>
+<text x="141.8" y="21" fill="currentColor">)</text>
+<path d="M210 17h-10m4-4l-4 4 4 4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="5" y="46" fill="var(--soft)">has_key(</text>
+<rect x="62.2" y="31.5" width="47" height="20" rx="3" fill="none" stroke="var(--soft)" stroke-width="1.3" stroke-dasharray="3 3"/><text x="85.7" y="46" text-anchor="middle" fill="var(--soft)">Who</text>
+<text x="110.2" y="46" fill="var(--soft)">,</text>
+<text x="121.1" y="46" fill="var(--soft)">cabinet</text>
+<text x="169.4" y="46" fill="var(--soft)">)</text>
+<path d="M4 99H212" stroke="currentColor" stroke-width="2"/>
+<text x="108.0" y="89" text-anchor="middle" fill="var(--soft)" font-family="PT Sans, sans-serif">полосок нет</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg viewBox="0 14 340 104" role="img" aria-label="Дерево: один выбор из трёх, Вера, Тимур, Зоя; ответ на ветви Веры" font-family="PT Sans, sans-serif" font-size="14.5" fill="currentColor">
+<path d="M16 70.0L45 36" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="40.5">Вера</text>
+<path d="M94 36l4 4 7-9" fill="none" stroke="var(--good)" stroke-width="2.2"/>
+<path d="M16 70.0L45 70" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="74.5">Тимур</text>
+<path d="M102 66l8 8m0-8l-8 8" fill="none" stroke="var(--care)" stroke-width="2.2"/>
+<path d="M16 70.0L45 104" stroke="var(--soft)" stroke-width="1.4"/><text x="50" y="108.5">Зоя</text>
+<path d="M87 100l8 8m0-8l-8 8" fill="none" stroke="var(--care)" stroke-width="2.2"/>
+<circle cx="16" cy="70.0" r="7" fill="var(--care)"/>
+</svg>
