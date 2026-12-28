@@ -55,6 +55,14 @@ details{margin:.3rem 0;font:1rem/1.55 "PT Sans",sans-serif}
 summary{cursor:pointer;color:var(--accent);padding:.25rem 0}
 details>p{margin:.2rem 0 .8rem 1.1rem}
 .recall{margin:0 0 1.5rem}.recall>p{margin-bottom:.1em}
+.steps,.tree,.tree ul{list-style:none;margin:0;padding:0}.steps{padding:0 1.1rem .6rem}.steps:empty,.tree:empty{display:none}
+.steps li{padding:.5rem 0;border-top:1px solid var(--line);font:.95rem/1.6 "PT Sans",sans-serif}.steps code,.tree code{background:none;padding:0 .4em 0 0;overflow-wrap:anywhere;font-size:.93rem}
+.steps .no,.tree .no{display:inline-block;min-width:1.7em;color:var(--soft)}.steps .how,.tree .how{color:var(--soft);margin-right:.4em}.steps .got,.tree .got{font:.93rem/1.6 "Fira Mono",monospace;color:var(--accent)}
+.steps .rest,.steps .kept{display:block;padding-left:1.7em;font-size:.9rem;color:var(--soft)}
+.steps .dead code,.tree .dead code{color:var(--care)}.steps .answer code,.tree .answer code{color:var(--good);font-weight:700}
+.tree{padding:.2rem 1.1rem .9rem;font:.95rem/1.6 "PT Sans",sans-serif;overflow-x:auto}.tree ul{margin-left:.6rem;padding-left:1rem;border-left:1px solid var(--line)}.tree li{padding:.12rem 0}
+.cell .ask.plain::before{content:none}.cell .ask.plain textarea{padding-left:1.1rem}
+button:disabled{opacity:.45;cursor:default}
 .turn{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;font:1.05rem/1.4 "PT Sans",sans-serif}.turn .next{margin-left:auto}.turn:empty{display:none}
 .text>ol{font-size:1.1rem;padding-left:2.2rem;color:var(--soft)}.text>ol li{margin:.35rem 0}
 .warn{padding:0 1.1rem .9rem;margin:0;font:.98rem/1.5 "PT Sans",sans-serif;color:var(--care)}.warn:empty{display:none}

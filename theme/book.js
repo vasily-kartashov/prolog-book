@@ -2,13 +2,13 @@
 (() => {
 const url = URL.createObjectURL(new Blob([ENGINE.worker], {type: 'text/javascript'}));
 const wasm = WebAssembly.compile(Uint8Array.from(atob(ENGINE.wasm), c => c.charCodeAt(0)));
-let worker, seq = 0, waiting = new Map(), loaded = null, active = null;
+let worker, seq = 0, waiting = new Map(), loaded = null, active = null, tooled = false;
 function call(msg) {
   return new Promise(done => { const id = ++seq; waiting.set(id, done); worker.postMessage({...msg, id}); });
 }
 async function start() {
   if (worker) return;
-  worker = new Worker(url); loaded = null;
+  worker = new Worker(url); loaded = null; tooled = false;
   worker.onmessage = e => { const f = waiting.get(e.data.id); waiting.delete(e.data.id); f?.(e.data); };
   await call({type: 'boot', wasm: await wasm});
 }
@@ -53,6 +53,14 @@ async function ask(text, parts) {
   }
   return call({type: 'ask', text});
 }
+// The search log and the matching steps: see tools.js.
+async function askTools(goal) {
+  await start();
+  if (!tooled) { const r = await call({type: 'load', path: 'tools.pl', text: TOOLS}); if (!r.ok) return r; tooled = true; }
+  return call({type: 'ask', text: goal});
+}
+const quoted = s => '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\t/g, ' ') + '"';
+const spaced = s => s.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/).map((x, i) => i % 2 ? x : x.replace(/,(?=\S)/g, ', ').replace(/;(?=\S)/g, ' ; ').replace(/([\w)\]])=(?=[\w(\["'])/g, '$1 = ').replace(/ & /g, ', ')).join('');
 const clean = s => s.trim().replace(/\.$/, '');
 function explain(t) {
   let m;
@@ -181,13 +189,92 @@ async function verify(checks, parts, say) {
   }
   say.className = 'say good'; say.textContent = 'Верно.';
 }
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? few : many;
+function row(cls, ...cells) { const li = el('li', cls); for (const [c, t] of cells) if (t) li.append(el(c === 'code' ? 'code' : 'span', c === 'code' ? '' : c, t)); return li; }
+const kept = s => s ? 'отложено: ' + s.split(' ').map(x => { const [k, n] = x.split(':'); return `шаг ${k} (ещё ${n})`; }).join(', ') : '';
+function logRow(f) {
+  const t = f.map(spaced), used = {builtin: 'выполнено', either: 'берём одну из половин «или»'};
+  switch (f[0]) {
+    case 'step': return row('', ['no', f[1]], ['code', t[3]], ['how', used[f[4]] || (f[4].includes(' :- ') ? 'по правилу ' : 'подошёл факт ')], ['code', used[f[4]] ? '' : t[4]], ['got', t[5]], ['rest', t[6] && 'осталось: ' + t[6]], ['kept', kept(f[7])]);
+    case 'fail': return row('dead', ['no', f[1]], ['code', t[3]], ['how', f[4] ? 'не выполнено' : 'ничего не подходит'], ['kept', kept(f[6])]);
+    case 'back': return row('back', ['how', `Возвращаемся к шагу ${f[1]} и забываем всё, что узнали начиная с него.`]);
+    case 'answer': return row('answer', ['how', 'Ответ: '], ['code', t[2] || 'true'], ['kept', kept(f[3])]);
+    case 'unknown': return row('dead', ['no', f[1]], ['code', t[3]], ['how', 'такого отношения в программе нет']);
+    case 'limit': return row('back', ['how', 'Дальше журнал не ведётся: шагов слишком много.']);
+  }
+}
+function matchRow(f) {
+  const t = f.map(spaced), pair = `${t[1]} = ${t[2]}`, rest = ['rest', t[4] && 'осталось: ' + t[4]];
+  switch (f[0]) {
+    case 'open': return row('', ['code', pair], ['how', 'имена и число мест совпали, сравниваем места по порядку'], rest);
+    case 'bind': return row('', ['code', pair], ['how', 'заполняем пустое место'], ['got', t[3]], rest);
+    case 'same': return row('', ['code', pair], ['how', 'уже одно и то же'], rest);
+    case 'name': return row('dead', ['code', pair], ['how', 'это разное, сделать одинаковым нельзя']);
+    case 'arity': return row('dead', ['code', pair], ['how', 'имя одно, но число мест разное, сделать одинаковым нельзя']);
+    case 'loop': return row('dead', ['code', pair], ['how', 'пришлось бы вложить запись в саму себя']);
+    case 'done': return row('answer', ['how', 'Сошлось. '], ['code', t[1]]);
+  }
+}
+// The same events as a tree: a node is what remains to be reached, a branch is one record that fits.
+function logTree(events) {
+  const top = el('ul', 'tree'), nodes = new Map([['0', top]]);
+  for (const f of events) {
+    if (f[0] === 'step') {
+      const li = el('li'), sub = el('ul'); li.append(el('span', 'no', f[1]), el('code', '', spaced(f[3])));
+      if (f[5]) li.append(el('span', 'got', spaced(f[5]))); li.append(sub); nodes.get(f[2]).append(li); nodes.set(f[8], sub);
+    } else if (f[0] === 'fail' || f[0] === 'unknown') { const li = el('li', 'dead'); li.append(el('span', 'no', f[1]), el('code', '', spaced(f[3])), el('span', 'how', 'тупик')); nodes.get(f[2]).append(li); }
+    else if (f[0] === 'answer') { const li = el('li', 'answer'); li.append(el('span', 'how', 'Ответ: '), el('code', '', spaced(f[2]) || 'true')); nodes.get(f[1]).append(li); }
+  }
+  return top;
+}
+function stepsCell(initial, goal, toRow, {tree = false, label}) {
+  const cell = el('div', 'cell steps-cell'), ask = el('div', 'ask'), area = el('textarea'), bar = el('div', 'bar'), list = el('ol', 'steps'), view = el('div'), say = el('p', 'say');
+  const next = el('button', 'main', 'Шаг'), all = el('button', '', 'До конца'), again = el('button', '', 'Сначала'), turn = el('button', '', 'Деревом');
+  if (!tree) { ask.classList.add('plain'); }
+  area.rows = 1; area.value = initial; area.spellcheck = false; area.autocapitalize = 'off'; area.setAttribute('aria-label', label);
+  say.setAttribute('role', 'status'); turn.hidden = again.hidden = true; ask.append(area); view.append(list); bar.append(next, all, again); if (tree) bar.append(turn); cell.append(ask, bar, view, say);
+  let events = null, shown = 0, asTree = false;
+  const last = f => ['end', 'done', 'limit', 'unknown', 'name', 'arity', 'loop'].includes(f[0]);
+  function draw() {
+    const part = events ? events.slice(0, shown) : [];
+    if (asTree) view.replaceChildren(logTree(part));
+    else { list.replaceChildren(...part.map(toRow).filter(Boolean)); view.replaceChildren(list); }
+    const over = events && shown >= events.length; next.disabled = all.disabled = !!over; again.hidden = !shown; turn.hidden = !shown;
+    const n = part.filter(f => f[0] === 'step' || f[0] === 'fail').length;
+    say.className = 'say'; say.textContent = over && tree && part.at(-1)[0] === 'end' ? `Больше ничего не отложено, поиск окончен. ${n} ${plural(n, 'шаг', 'шага', 'шагов')}.` : '';
+  }
+  function reset() { events = null; shown = 0; asTree = false; turn.textContent = 'Деревом'; draw(); }
+  async function fetchAll() {
+    if (events) return true;
+    const q = area.value.trim().replace(/^\?-\s*/, ''), bad = t => { say.className = 'say bad'; say.textContent = t; return false; };
+    if (!q.endsWith('.')) return bad('В конце не хватает точки.');
+    next.disabled = all.disabled = true; if (active) active.dispatchEvent(new Event('retire'));
+    let late = false; const clock = setTimeout(() => { late = true; stop(); }, 15000);
+    const r = await serial(() => askTools(goal(q))); clearTimeout(clock); next.disabled = all.disabled = false;
+    if (late) return bad('Слишком долго, остановлено.');
+    if (r.type !== 'answer') { stop(); return bad('Пролог не справился и запущен заново. Попробуйте ещё раз.'); }
+    if (/error\(/.test(r.text) || clean(r.text) === 'false') return bad(explain(r.text) || 'Эту запись разобрать не удалось. Проверьте скобки, запятые и точку в конце.');
+    events = r.out.split('\n').filter(Boolean).map(l => l.split('\t')); return true;
+  }
+  next.onclick = async () => { if (await fetchAll()) { shown++; if (events[shown]?.[0] === 'end') shown++; draw(); } };
+  all.onclick = async () => { if (await fetchAll()) { shown = events.length; draw(); } };
+  again.onclick = reset; turn.onclick = () => { asTree = !asTree; turn.textContent = asTree ? 'Журналом' : 'Деревом'; draw(); };
+  area.addEventListener('input', () => { grow(area); reset(); }); requestAnimationFrame(() => grow(area));
+  cell.reset = reset; return cell;
+}
 let nearest = null;
-for (const e of document.querySelectorAll('pre.program, pre.query, .exercise')) {
+for (const e of document.querySelectorAll('pre.program, pre.query, pre.log, pre.match, .exercise')) {
   if (e.matches('pre.program')) {
     nearest = e.id; e.replaceWith(programCell(e.id, e.textContent.trimEnd(), usesOf(e), `Программа${e.getAttribute('name') || e.dataset.name ? ` «${e.getAttribute('name') || e.dataset.name}»` : ''}. Её можно править.`, e.getAttribute('name') || e.dataset.name).cell);
   } else if (e.matches('pre.query')) {
     const id = e.getAttribute('for') || e.dataset.for || nearest;
     e.replaceWith(queryCell(e.textContent.match(/\?-\s*([\s\S]*?\.)\s*\n/)[1], () => sourceOf([id])));
+  } else if (e.matches('pre.log')) {
+    const id = e.getAttribute('for') || e.dataset.for || nearest, cell = stepsCell(e.textContent.trim().replace(/^\?-\s*/, ''), q => `log_show(${quoted(joined(sourceOf([id])))}, ${quoted(q)}, 400).`, logRow, {tree: true, label: 'Запрос для журнала'});
+    for (const p of sourceOf([id])) p.area.addEventListener('input', () => cell.reset());
+    e.replaceWith(cell);
+  } else if (e.matches('pre.match')) {
+    e.replaceWith(stepsCell(e.textContent.trim().replace(/^\?-\s*/, ''), q => `match_show(${quoted(q)}).`, matchRow, {label: 'Две записи, соединённые знаком ='}));
   } else if (e.dataset.expect) {
     const id = nearest, own = usesOf(e);
     e.querySelector('p').after(queryCell('', () => sourceOf(own.length ? own : [id]), {check: checker(e)}));

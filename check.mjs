@@ -1,8 +1,8 @@
 // Runs every query and exercise of every chapter on the built site and compares it with the source.
-// Usage: node check.mjs [chromium|webkit|firefox] [screenshot folder]   (needs playwright-core)
+// Usage: node check.mjs [chromium|webkit|firefox] [screenshot folder or -] [ch04 ...]   (needs playwright-core)
 import {createRequire} from 'module'; import fs from 'fs';
 const require = createRequire(process.env.PW_FROM || import.meta.url), pw = require('playwright-core');
-const name = process.argv[2] || 'chromium', shots = process.argv[3], here = f => new URL(f, import.meta.url);
+const name = process.argv[2] || 'chromium', shots = process.argv[3] === '-' ? '' : process.argv[3], only = process.argv.slice(4), site = process.env.SITE || 'site', here = f => new URL(f, import.meta.url);
 const norm = s => s.split('\n').map(l => l.trim().replace(/\s+/g, ' ')).filter(Boolean).join('\n');
 const b = await pw[name].launch();
 async function chapter(ch) {
@@ -12,7 +12,7 @@ async function chapter(ch) {
   const blocks = [...src.matchAll(/::: \{\.exercise #(\S+?)[ }][\s\S]*?(?=\n::: \{\.(?:exercise|recall)|\n## )/g)].map(m => ({id: m[1], part: k => m[0].match(new RegExp('```\\{\\.prolog \\.' + k + '\\}\\n([\\s\\S]*?)```'))?.[1]}));
   const p = await b.newPage({viewport: {width: 1360, height: 900}}); p.setDefaultTimeout(20000);
   p.on('pageerror', e => fail('page error', String(e)));
-  await p.goto(here(`site/${ch}.html`).href);
+  await p.goto(here(`${site}/${ch}.html`).href);
   const cells = p.locator('.query-cell:not(.exercise .query-cell)');
   if (await cells.count() !== want.length) fail('cell count', await cells.count(), 'instead of', want.length);
   const settled = c => c.locator('button.main:not([disabled])').first().waitFor();
@@ -21,6 +21,16 @@ async function chapter(ch) {
     const more = c.getByRole('button', {name: 'Ещё'});
     for (let k = 0; k < 30 && await more.isVisible(); k++) { await more.click(); await settled(c); }
     const got = norm(await c.locator('.out').textContent()); if (got !== want[i][1]) fail(want[i][0], '\n got:', got, '\n want:', want[i][1]);
+  }
+  // Step cells: ```{.prolog .log steps=N answers=N} and ```{.prolog .match result=yes|no}
+  const stepped = [...src.matchAll(/```\{\.prolog \.(log|match)([^}]*)\}\n(?:\?- )?([\s\S]*?)\n```/g)].map(m => ({kind: m[1], a: Object.fromEntries([...m[2].matchAll(/(\w+)="?([^"\s]+)"?/g)].map(x => [x[1], x[2]])), q: m[3]}));
+  const sc = p.locator('.steps-cell'); if (await sc.count() !== stepped.length) fail('steps cell count', await sc.count());
+  for (let i = 0; i < stepped.length; i++) {
+    const c = sc.nth(i), x = stepped[i]; await c.getByRole('button', {name: 'До конца'}).click(); await c.locator('.steps li, .say.bad').first().waitFor();
+    const err = await c.locator('.say.bad').count(); if (err) { fail(x.q, await c.locator('.say').textContent()); continue; }
+    const n = await c.locator('.steps li:not(.back):not(.answer)').count(), ans = await c.locator('.steps .answer').count();
+    if (x.kind === 'log') { if (x.a.steps === undefined || +x.a.steps !== n || +x.a.answers !== ans) fail(x.q, `steps=${n} answers=${ans}`, 'source says', JSON.stringify(x.a)); await c.getByRole('button', {name: 'Деревом'}).click(); if (await c.locator('.tree li').count() < n) fail(x.q, 'tree is smaller than the log'); if (!shots) await c.getByRole('button', {name: 'Журналом'}).click(); }
+    else if ((x.a.result === 'yes') !== (ans === 1)) fail(x.q, 'match result', ans);
   }
   const warned = await p.locator('.warn:not(:empty)').allTextContents(); if (warned.length) log.push('warnings: ' + warned.join(' / '));
   const ex = id => p.locator('#' + id);
@@ -52,8 +62,8 @@ async function chapter(ch) {
     if (w === 1360) { const g = await p.evaluate(() => { const n = [...document.querySelectorAll('.note')].map(e => [e, e.getBoundingClientRect()]); return n.slice(1).filter(([, r], i) => r.top < n[i][1].bottom).length; }); if (g) fail('notes overlap', g);
       const far = await p.evaluate(() => [...document.querySelectorAll('.beside')].map(e => [e.querySelector('.note').innerText.slice(0, 50).replace(/\n/g, ' '), Math.round(e.querySelector('.note').getBoundingClientRect().top - e.getBoundingClientRect().top)]).filter(x => x[1] > 250)); if (far.length) log.push('notes pushed down: ' + far.map(x => x.join(' ')).join('; ')); }
     if (shots) await p.screenshot({path: `${shots}/${name}-${ch}-${w}.png`, fullPage: true}); }
-  log.push(`${want.length} queries, ${blocks.length} exercises: ${bad ? bad + ' FAILED' : 'all passed'}`); console.log(log.join('\n')); await p.close(); return bad;
+  log.push(`${want.length} queries, ${stepped.length} step cells, ${blocks.length} exercises: ${bad ? bad + ' FAILED' : 'all passed'}`); console.log(log.join('\n')); await p.close(); return bad;
 }
-const all = fs.readdirSync(here('src')).filter(f => /^ch\d+\.md$/.test(f)).map(f => f.slice(0, -3));
+const all = fs.readdirSync(here('src')).filter(f => /^ch\d+\.md$/.test(f)).map(f => f.slice(0, -3)).filter(c => !only.length || only.includes(c));
 const bad = (await Promise.all(all.map(c => chapter(c).catch(e => { console.log(`== ${name} ${c} CRASHED`, e.message); return 1; })))).reduce((x, y) => x + y, 0);
 await b.close(); process.exit(bad ? 1 : 0);

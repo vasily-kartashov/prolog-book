@@ -1,15 +1,18 @@
 #!/bin/sh
-# Builds the site into site/. Needs pandoc 3.8 or newer. Usage: ./build.sh
+# Builds the site into site/. Needs pandoc 3.8 or newer. Usage: ./build.sh [ch04 ...]
+# SITE=dir builds into another folder.
 set -e
 cd "$(dirname "$0")"
-mkdir -p site
-cp -R theme/fonts theme/book.css theme/book.js LICENSE.md THIRD-PARTY.md LICENSE-CC-BY-NC-SA-4.0.txt engine/LICENSE-scryer-prolog engine/LICENSES-rust-crates.txt site/
-cp "${ENGINE:-engine/dist/engine-embedded.js}" site/engine.js
-page() { pandoc "src/$1.md" -f markdown -t html --syntax-highlighting=none --lua-filter theme/book.lua --template theme/page.html -o "site/$1.html" $2; }
+out=${SITE:-site}
+mkdir -p "$out"
+cp -R theme/fonts theme/book.css theme/book.js theme/tools.js LICENSE.md THIRD-PARTY.md LICENSE-CC-BY-NC-SA-4.0.txt engine/LICENSE-scryer-prolog engine/LICENSES-rust-crates.txt "$out/"
+cp "${ENGINE:-engine/dist/engine-embedded.js}" "$out/engine.js"
+page() { pandoc "src/$1.md" -f markdown -t html --syntax-highlighting=none --lua-filter theme/book.lua --template theme/page.html -o "$out/$1.html" $2; }
 page index
 prev=''; chapters=$(cd src && ls ch*.md | sed 's/\.md$//')
 for c in $chapters; do
   next=$(echo "$chapters" | awk -v c="$c" 'f{print;exit} $0==c{f=1}')
-  page "$c" "${prev:+-V prev=$prev} ${next:+-V next=$next}"
+  case " ${*:-$c} " in *" $c "*)
+  page "$c" "${prev:+-V prev=$prev} ${next:+-V next=$next}" ;; esac
   prev=$c
 done
