@@ -1,0 +1,19 @@
+<svg viewBox="0 0 340 186" role="img" aria-label="Вверху полка с атласом и пустой рамкой: имя Shelf показывает на атлас, имя Hole на рамку. Внизу рамка заполнена рассказами, Hole показывает на них, а за ними новая рамка Next" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<text x="330" y="16" fill="var(--soft)" text-anchor="end" font-family="PT Sans, sans-serif">было</text>
+<text x="38" y="16" fill="currentColor" text-anchor="middle">Shelf</text>
+<text x="128" y="16" fill="var(--accent)" text-anchor="middle">Hole</text>
+<path d="M38 22v9" stroke="currentColor" stroke-width="1.4"/><path d="M38 36l-3.5 -6h7z" fill="currentColor"/>
+<path d="M128 22v9" stroke="var(--accent)" stroke-width="1.4"/><path d="M128 36l-3.5 -6h7z" fill="var(--accent)"/>
+<rect x="8" y="40" width="80" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="48.0" y="59.5" text-anchor="middle" fill="currentColor">atlas</text>
+<rect x="96" y="40" width="64" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-dasharray="4 3"/>
+<text x="330" y="110" fill="var(--soft)" text-anchor="end" font-family="PT Sans, sans-serif">стало</text>
+<text x="38" y="110" fill="currentColor" text-anchor="middle">Shelf</text>
+<text x="128" y="110" fill="currentColor" text-anchor="middle">Hole</text>
+<text x="216" y="110" fill="var(--accent)" text-anchor="middle">Next</text>
+<path d="M38 116v9" stroke="currentColor" stroke-width="1.4"/><path d="M38 130l-3.5 -6h7z" fill="currentColor"/>
+<path d="M128 116v9" stroke="currentColor" stroke-width="1.4"/><path d="M128 130l-3.5 -6h7z" fill="currentColor"/>
+<path d="M216 116v9" stroke="var(--accent)" stroke-width="1.4"/><path d="M216 130l-3.5 -6h7z" fill="var(--accent)"/>
+<rect x="8" y="134" width="80" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="48.0" y="153.5" text-anchor="middle" fill="currentColor">atlas</text>
+<rect x="96" y="134" width="80" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="136.0" y="153.5" text-anchor="middle" fill="currentColor">stories</text>
+<rect x="184" y="134" width="64" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-dasharray="4 3"/>
+</svg>

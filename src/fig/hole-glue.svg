@@ -1,0 +1,17 @@
+<svg viewBox="0 0 340 214" role="img" aria-label="Две полки, у каждой в конце пустая рамка. Начало второй полки кладут в рамку первой, и получается одна полка с одной рамкой в конце" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<text x="8" y="16" fill="var(--soft)" text-anchor="start" font-family="PT Sans, sans-serif">первая</text>
+<rect x="8" y="24" width="62" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="39.0" y="43.5" text-anchor="middle" fill="currentColor">atlas</text>
+<rect x="74" y="24" width="74" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="111.0" y="43.5" text-anchor="middle" fill="currentColor">stories</text>
+<rect x="152" y="24" width="40" height="30" rx="4" fill="none" stroke="var(--care)" stroke-width="1.7" stroke-dasharray="4 3"/>
+<text x="190" y="78" fill="var(--soft)" text-anchor="start" font-family="PT Sans, sans-serif">вторая</text>
+<rect x="148" y="86" width="56" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.3"/><text x="176.0" y="105.5" text-anchor="middle" fill="var(--accent)">songs</text>
+<rect x="208" y="86" width="56" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.3"/><text x="236.0" y="105.5" text-anchor="middle" fill="var(--accent)">poems</text>
+<rect x="268" y="86" width="40" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-dasharray="4 3"/>
+<path d="M172 82V63" stroke="var(--care)" stroke-width="1.6"/><path d="M172 57l-3.5 6h7z" fill="var(--care)"/>
+<text x="8" y="150" fill="var(--soft)" text-anchor="start" font-family="PT Sans, sans-serif">целая: дырка первой заполнена</text>
+<rect x="8" y="160" width="62" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="39.0" y="179.5" text-anchor="middle" fill="currentColor">atlas</text>
+<rect x="74" y="160" width="74" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="111.0" y="179.5" text-anchor="middle" fill="currentColor">stories</text>
+<rect x="152" y="160" width="56" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.3"/><text x="180.0" y="179.5" text-anchor="middle" fill="var(--accent)">songs</text>
+<rect x="212" y="160" width="56" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.3"/><text x="240.0" y="179.5" text-anchor="middle" fill="var(--accent)">poems</text>
+<rect x="272" y="160" width="40" height="30" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-dasharray="4 3"/>
+</svg>
