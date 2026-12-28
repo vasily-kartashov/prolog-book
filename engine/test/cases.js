@@ -97,6 +97,12 @@ count(N, C) :- retractall(size(_)), assertz(size(N)), findall(Y, path(1, Y), Ys)
     t = performance.now();
     check(`fib(${n})`, await texts(`fib(${n}, F).`, 1), `F = ${fib(n)}`, performance.now() - t);
   }
+
+  // 6. Tables stay right over many separate queries
+  await e.load(':- use_module(library(tabling)).\n:- table same/2.\nsame(X, X).\n');
+  let same = '';
+  for (let i = 1; i <= 24; i++) same += await texts(`same(${i}, X).`) + '\n';
+  check('24 queries to one table', same, Array.from({length: 24}, (_, i) => `X = ${i + 1} ; false\n`).join(''));
 };
 
 // Wraps a Worker (or something like one) in promises.

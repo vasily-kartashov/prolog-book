@@ -493,7 +493,7 @@ index d43a8cfa..3134ee14 100644
          self.unwind_stack();
      }
 diff --git a/src/machine/machine_state.rs b/src/machine/machine_state.rs
-index ca88a6ea..f0d722e7 100644
+index ca88a6ea..0567fef3 100644
 --- a/src/machine/machine_state.rs
 +++ b/src/machine/machine_state.rs
 @@ -92,6 +92,7 @@ pub struct MachineState {
@@ -513,8 +513,42 @@ index ca88a6ea..f0d722e7 100644
      }
  
      pub(super) fn copy_and_align_to(&self, dest: &mut Heap) -> Result<usize, usize> {
+@@ -363,7 +364,6 @@ fn copy_slice_to_end(&mut self, bounds: Range<usize>) -> Result<(), usize> {
+ 
+ #[derive(Debug)]
+ pub(super) struct CopyBallTerm<'a> {
+-    attr_var_queue: &'a mut Vec<usize>,
+     stack: &'a mut Stack,
+     heap: &'a mut Heap,
+     stub: &'a mut Heap,
+@@ -371,13 +371,11 @@ pub(super) struct CopyBallTerm<'a> {
+ 
+ impl<'a> CopyBallTerm<'a> {
+     pub(super) fn new(
+-        attr_var_queue: &'a mut Vec<usize>,
+         stack: &'a mut Stack,
+         heap: &'a mut Heap,
+         stub: &'a mut Heap,
+     ) -> Self {
+         CopyBallTerm {
+-            attr_var_queue,
+             stack,
+             heap,
+             stub,
+@@ -415,8 +413,9 @@ fn threshold(&self) -> usize {
+     }
+ 
+     #[inline(always)]
+-    fn push_attr_var_queue(&mut self, attr_var_loc: usize) {
+-        self.attr_var_queue.push(attr_var_loc);
++    fn push_attr_var_queue(&mut self, _attr_var_loc: usize) {
++        // EMBED: the copy lives in the stub, not in the heap. Its address in the
++        // queue would make call_residue_vars/2 read unrelated cells later on.
+     }
+ 
+     fn store(&self, value: HeapCellValue) -> HeapCellValue {
 diff --git a/src/machine/machine_state_impl.rs b/src/machine/machine_state_impl.rs
-index 04fd143f..1bcd8d7c 100644
+index 04fd143f..1b75e8a5 100644
 --- a/src/machine/machine_state_impl.rs
 +++ b/src/machine/machine_state_impl.rs
 @@ -63,6 +63,7 @@ pub(crate) fn new() -> Self {
@@ -525,6 +559,14 @@ index 04fd143f..1bcd8d7c 100644
              dynamic_mode: FirstOrNext::First,
              unify_fn: MachineState::unify,
              bind_fn: MachineState::bind,
+@@ -329,7 +330,6 @@ pub(super) fn set_ball(&mut self) {
+             self,
+             copy_term(
+                 CopyBallTerm::new(
+-                    &mut self.attr_var_init.attr_var_queue,
+                     &mut self.stack,
+                     &mut self.heap,
+                     &mut self.ball.stub,
 diff --git a/src/machine/mod.rs b/src/machine/mod.rs
 index db6dae7e..2d37e543 100644
 --- a/src/machine/mod.rs
@@ -584,10 +626,18 @@ index db6dae7e..2d37e543 100644
  
                      match self.indices.global_variables.get_mut(&key) {
 diff --git a/src/machine/system_calls.rs b/src/machine/system_calls.rs
-index 5fc4088b..5a24cb1f 100644
+index 5fc4088b..124916fb 100644
 --- a/src/machine/system_calls.rs
 +++ b/src/machine/system_calls.rs
-@@ -4351,11 +4351,7 @@ pub(crate) fn cpu_now(&mut self) {
+@@ -918,7 +918,6 @@ pub(crate) fn copy_findall_solution(
+         let old_lifted_cell_len = self.lifted_heap.cell_len();
+ 
+         let copy_ball_term = CopyBallTerm::new(
+-            &mut self.attr_var_init.attr_var_queue,
+             &mut self.stack,
+             &mut self.heap,
+             &mut self.lifted_heap,
+@@ -4351,11 +4350,7 @@ pub(crate) fn cpu_now(&mut self) {
      #[cfg(target_arch = "wasm32")]
      #[inline(always)]
      pub(crate) fn cpu_now(&mut self) {
@@ -600,7 +650,15 @@ index 5fc4088b..5a24cb1f 100644
          let secs = float_alloc!(millisecs / 1000.0, self.machine_st.arena);
  
          self.machine_st.unify_f64(secs, self.deref_register(1));
-@@ -9181,6 +9177,10 @@ pub(crate) fn devour_whitespace(&mut self) -> CallResult {
+@@ -7425,7 +7420,6 @@ pub(crate) fn store_global_var(&mut self) {
+             self.machine_st,
+             copy_term(
+                 CopyBallTerm::new(
+-                    &mut self.machine_st.attr_var_init.attr_var_queue,
+                     &mut self.machine_st.stack,
+                     &mut self.machine_st.heap,
+                     &mut ball.stub,
+@@ -9181,6 +9175,10 @@ pub(crate) fn devour_whitespace(&mut self) -> CallResult {
              Ok(false) => {
                  // not at EOF.
                  stream.add_lines_read(parser.lines_read());
