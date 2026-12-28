@@ -1,0 +1,6 @@
+<svg viewBox="0 0 340 214" role="img" aria-label="Два случая. Слева Old — сам родитель Young. Справа Middle — родитель Young, а Old — предок Middle, и сколько поколений между ними, неизвестно" font-family="Fira Mono, monospace" font-size="14" fill="currentColor" text-anchor="middle">
+<g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M80 116V164M250 122V164"/><path d="M250 46V94" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="4 6"/></g>
+<path d="M80 170l-5-10h10zM250 170l-5-10h10z"/><path d="M250 100l-5-10h10z" fill="var(--accent)"/>
+<text x="80" y="108">Old</text><text x="80" y="186">Young</text><text x="250" y="38">Old</text><text x="250" y="115">Middle</text><text x="250" y="186">Young</text>
+<g font-family="PT Sans, sans-serif" font-size="13" text-anchor="start"><text x="90" y="144">родитель</text><text x="262" y="144">родитель</text><text x="262" y="74" fill="var(--accent)">предок</text></g>
+<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="80" y="208">первая запись</text><text x="250" y="208">вторая запись</text></g><path d="M170 20V196" stroke="var(--soft)" stroke-width="1" stroke-dasharray="2 4"/></svg>

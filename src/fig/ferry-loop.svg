@@ -1,0 +1,8 @@
+<svg viewBox="0 0 340 214" role="img" aria-label="Маршрут: из деревни на набережную, с набережной на остров посреди реки, с острова к мельнице на другом берегу, от мельницы снова на набережную. В деревню ни одна стрелка не ведёт" font-family="Fira Mono, monospace" font-size="14" fill="currentColor" text-anchor="middle">
+<path d="M4 76C70 58 110 82 176 70S290 58 336 72V140C290 128 240 146 176 136S70 128 4 142Z" fill="var(--soft)" fill-opacity=".16"/>
+<ellipse cx="150" cy="104" rx="42" ry="20" fill="var(--bg)" stroke="var(--soft)"/>
+<g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M70 176H112"/><path d="M152 162V134M178 86L230 50"/></g>
+<path d="M276 58C278 110 250 160 198 174" fill="none" stroke="var(--care)" stroke-width="2.6"/>
+<path d="M120 176l-10-5v10zM152 126l-5 10h10zM237 45l-11 2 6 8z"/><path d="M188 176l11-8 2 10z" fill="var(--care)"/>
+<g><text x="38" y="181">village</text><text x="152" y="181">quay</text><text x="150" y="101">island</text><text x="272" y="32">mill</text></g>
+<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="38" y="200">деревня</text><text x="152" y="200">набережная</text><text x="150" y="116">остров</text><text x="272" y="49">мельница</text></g></svg>

@@ -29,7 +29,7 @@ async function chapter(ch) {
     const c = sc.nth(i), x = stepped[i]; await c.getByRole('button', {name: 'До конца'}).click(); await c.locator('.steps li, .say.bad').first().waitFor();
     const err = await c.locator('.say.bad').count(); if (err) { fail(x.q, await c.locator('.say').textContent()); continue; }
     const n = await c.locator('.steps li:not(.back):not(.answer)').count(), ans = await c.locator('.steps .answer').count();
-    if (x.kind === 'log') { if (x.a.steps === undefined || +x.a.steps !== n || +x.a.answers !== ans) fail(x.q, `steps=${n} answers=${ans}`, 'source says', JSON.stringify(x.a)); await c.getByRole('button', {name: 'Деревом'}).click(); if (await c.locator('.tree li').count() < n) fail(x.q, 'tree is smaller than the log'); if (!shots) await c.getByRole('button', {name: 'Журналом'}).click(); }
+    if (x.kind === 'log') { if (x.a.steps === undefined || +x.a.steps !== n || +x.a.answers !== ans) fail(x.q, `steps=${n} answers=${ans}`, 'source says', JSON.stringify(x.a)); await c.getByRole('button', {name: 'Деревом'}).click(); if (await c.locator('.tree li').count() < n) fail(x.q, 'tree is smaller than the log'); if (!shots) await c.getByRole('button', {name: 'Журналом'}).click(); if (n > 60) await c.getByRole('button', {name: 'Сначала'}).click(); }
     else if ((x.a.result === 'yes') !== (ans === 1)) fail(x.q, 'match result', ans);
   }
   const warned = await p.locator('.warn:not(:empty)').allTextContents(); if (warned.length) log.push('warnings: ' + warned.join(' / '));

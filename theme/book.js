@@ -72,6 +72,10 @@ function explain(t) {
   if (/syntax_error/.test(t)) return 'Пролог не смог прочитать запись. Проверьте скобки, запятые и точку в конце.';
   return '';
 }
+// After a crash the engine is started again; the reader learns why it gave up.
+const broken = r => r.reason === 'stack' || r.reason === 'memory'
+  ? 'У машины кончилась память: поиск зашёл слишком далеко и, скорее всего, не кончится никогда. Пролог запущен заново, ваши программы на месте.'
+  : r.reason === 'halt' ? 'Программа попросила Пролог закончить работу. Он запущен заново.' : 'Пролог не справился и запущен заново. Попробуйте ещё раз.';
 const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
@@ -99,7 +103,7 @@ function queryCell(initial, parts, {check} = {}) {
       more.hidden = true; say.className = 'say bad';
       if (r.type === 'stopped') { say.textContent = 'Остановлено. Можно спросить что-нибудь другое.'; return; }
       if (r.type === 'program-error') { out.textContent = r.text; say.textContent = 'Ошибка в самой программе, до запроса дело не дошло. ' + explain(r.text); return; }
-      stop(); say.textContent = 'Пролог не справился и запущен заново. Попробуйте ещё раз.'; return;
+      stop(); say.textContent = broken(r); return;
     }
     out.textContent += (n ? '\n;  ' : '   ') + clean(r.text) + (r.last ? '.' : ''); n++;
     more.hidden = r.last;
@@ -183,7 +187,7 @@ async function verify(checks, parts, say) {
     if (late) return fail(`На вопросе «${q}» программа не остановилась за десять секунд.`);
     if (r.type === 'program-error') return fail('Программу не удалось прочитать. ' + (explain(r.text) || r.text));
     if (r.type === 'raised') return fail(`Вопрос «${q}» закончился ошибкой. ` + (explain(r.text) || r.text));
-    if (!r.all) { stop(); return fail('Пролог не справился и запущен заново. Попробуйте ещё раз.'); }
+    if (!r.all) { stop(); return fail(broken(r)); }
     if (want === 'yes') { if (!r.all.includes('true')) return fail(`На вопрос «${q}» должно быть true, а получилось ${show(r.all)}.` + added()); continue; }
     if (want === 'no') { if (r.all.length) return fail(`На вопрос «${q}» должно быть false, а получилось ${show(r.all)}.` + added()); continue; }
     if (want === 'one' || want === 'many') {
@@ -261,7 +265,7 @@ function stepsCell(initial, goal, toRow, {tree = false, label}) {
     let late = false; const clock = setTimeout(() => { late = true; stop(); }, 15000);
     const r = await serial(() => askTools(goal(q))); clearTimeout(clock); next.disabled = all.disabled = false;
     if (late) return bad('Слишком долго, остановлено.');
-    if (r.type !== 'answer') { stop(); return bad('Пролог не справился и запущен заново. Попробуйте ещё раз.'); }
+    if (r.type !== 'answer') { stop(); return bad(broken(r)); }
     if (/error\(/.test(r.text) || clean(r.text) === 'false') return bad(explain(r.text) || 'Эту запись разобрать не удалось. Проверьте скобки, запятые и точку в конце.');
     events = r.out.split('\n').filter(Boolean).map(l => l.split('\t')); return true;
   }

@@ -21,36 +21,36 @@ lang: ru
 
 Город пришёл в восторг, а Инна, редактор газеты «Заречный вестник», захотела напечатать благодарность. Для благодарности нужно имя. Записки при шарфе не нашлось, и никто не признавался.
 
-Инна взяла блокнот и составила список тех, кто бывает у реки каждый день. Библиотекарь Клара, почтальон Фёдор, аптекарь Ида, пекарь Марк, учительница рисования Полина и Савва, который водит нынешний, вполне настоящий паром. С этого списка начнём и мы. Лист пока пуст, и первым делом надо сказать, о ком вообще идёт речь:
+Инна взяла блокнот и составила список тех, кто бывает у реки каждый день. Библиотекарь Клара, почтальон Фёдор, аптекарь Ида, пекарь Матвей, учительница рисования Полина и Савва, который водит нынешний, вполне настоящий паром. С этого списка начнём и мы. Лист пока пуст, и первым делом надо сказать, о ком вообще идёт речь:
 
 ```{.prolog .program #people name="Жители"}
 person(klara).
 person(fedor).
 person(ida).
-person(mark).
+person(matvey).
 person(polina).
 person(savva).
 ```
 
 Отношение с одним местом в скобках мы встречали не раз: `woman`, `guest`, `colour`. Оно перечисляет, кто или что у нас есть. Для расследования такой список важнее, чем кажется. Виновного машина будет искать только в нём, и если шарф связал кто-то седьмой, мы об этом не узнаем.
 
-Дальше Инна ходила по городу и расспрашивала. Вяжут, как выяснилось, четверо: Клара, Ида, Полина и пекарь Марк, который берётся за вязание, пока подходит тесто. Спицы есть у них же и ещё у Саввы, он прочищает ими трубку. Лестницу держат дома или на работе все, кроме Иды: у неё в аптеке лестница ездит по рельсу вдоль полок, и на улицу её не вынести. А в лавке «Клубок» нашлась тетрадь, куда хозяйка записывает покупки.
+Дальше Инна ходила по городу и расспрашивала. Вяжут, как выяснилось, четверо: Клара, Ида, Полина и пекарь Матвей, который берётся за вязание, пока подходит тесто. Спицы есть у них же и ещё у Саввы, он прочищает ими трубку. Лестницу держат дома или на работе все, кроме Иды: у неё в аптеке лестница ездит по рельсу вдоль полок, и на улицу её не вынести. А в лавке «Клубок» нашлась тетрадь, куда хозяйка записывает покупки.
 
 ```{.prolog .program #known name="Блокнот Инны" uses="people"}
 knits(klara).
 knits(ida).
-knits(mark).
+knits(matvey).
 knits(polina).
 
 has_needles(klara).
 has_needles(ida).
-has_needles(mark).
+has_needles(matvey).
 has_needles(polina).
 has_needles(savva).
 
 has_ladder(klara).
 has_ladder(fedor).
-has_ladder(mark).
+has_ladder(matvey).
 has_ladder(polina).
 has_ladder(savva).
 
@@ -59,7 +59,7 @@ has_ladder(savva).
 bought(klara, buttons).
 bought(fedor, wool(red)).
 bought(ida, wool(red)).
-bought(mark, wool(red)).
+bought(matvey, wool(red)).
 bought(polina, wool(blue)).
 ```
 
@@ -93,7 +93,7 @@ clue(2, Suspect) :- has_needles(Suspect).
 ?- person(Who), clue(1, Who).
    Who = klara
 ;  Who = ida
-;  Who = mark
+;  Who = matvey
 ;  Who = polina
 ;  false.
 ```
@@ -104,7 +104,7 @@ clue(2, Suspect) :- has_needles(Suspect).
 ?- person(Who), clue(1, Who), clue(2, Who).
    Who = klara
 ;  Who = ida
-;  Who = mark
+;  Who = matvey
 ;  Who = polina
 ;  false.
 ```
@@ -143,7 +143,7 @@ culprit(Who) :-
 
 ```{.prolog .query}
 ?- culprit(Who).
-   Who = mark
+   Who = matvey
 ;  Who = polina
 ;  false.
 ```
@@ -166,11 +166,11 @@ culprit(Who) :-
 
 ```{.prolog .query}
 ?- culprit(Who).
-   Who = mark
+   Who = matvey
 ;  false.
 ```
 
-Марк, пекарь. Посмотрим, как к нему пришла машина, и на этот раз следите за тупиками:
+Матвей, пекарь. Посмотрим, как к нему пришла машина, и на этот раз следите за тупиками:
 
 ```{.prolog .log for="case" steps=33 answers=1}
 ?- culprit(Who).
@@ -187,16 +187,16 @@ culprit(Who) :-
 ```{.prolog .query}
 ?- person(Who), clue(2, Who), clue(3, Who).
    Who = fedor
-;  Who = mark
+;  Who = matvey
 ;  false.
 ```
 
-К Марку присоединился Фёдор. Уберём вторую:
+К Матвею присоединился Фёдор. Уберём вторую:
 
 ```{.prolog .query}
 ?- person(Who), clue(1, Who), clue(3, Who).
    Who = ida
-;  Who = mark
+;  Who = matvey
 ;  false.
 ```
 
@@ -205,7 +205,7 @@ culprit(Who) :-
 ```{.prolog .query}
 ?- person(Who), clue(1, Who), clue(2, Who).
    Who = klara
-;  Who = mark
+;  Who = matvey
 ;  Who = polina
 ;  false.
 ```
@@ -218,13 +218,13 @@ culprit(Who) :-
 В 1929 году Рональд Нокс, священник и автор детективов, составил [десять заповедей жанра](https://en.wikipedia.org/wiki/Golden_Age_of_Detective_Fiction). Одна из них обязывает сыщика сообщать читателю о каждой найденной улике.
 :::
 
-А Марк? Машина сказала о нём не больше, чем о Вере в первой главе: он подходит под то, что мы записали. Поэтому Инна отправилась в пекарню и спросила. Марк долго вытирал руки. «Он же на ветру стоит, — сказал он наконец. — Смотреть холодно». И попросил имени не печатать. В газете поблагодарили «жителя, которому не спится», а шарф паромщик проносил до апреля.
+А Матвей? Машина сказала о нём не больше, чем о Вере в первой главе: он подходит под то, что мы записали. Поэтому Инна отправилась в пекарню и спросила. Матвей долго вытирал руки. «Он же на ветру стоит, — сказал он наконец. — Смотреть холодно». И попросил имени не печатать. В газете поблагодарили «жителя, которому не спится», а шарф паромщик проносил до апреля.
 
 ## П.5 Сочиняем с конца
 
 Расследовать нам было трудно, потому что факты уже случились и менять их нельзя. Автору легче: город он выдумывает сам. И удобнее всего начинать с ответа.
 
-Взгляните на наше дело как на таблицу. У Марка отмечены все три столбца. А под ним и над ним стоят люди, которым не хватает *ровно одной* отметки: Фёдору вязания, Иде лестницы, Кларе и Полине красной шерсти.
+Взгляните на наше дело как на таблицу. У Матвея отмечены все три столбца. А под ним и над ним стоят люди, которым не хватает *ровно одной* отметки: Фёдору вязания, Иде лестницы, Кларе и Полине красной шерсти.
 
 ::: {.note .fig}
 ![Кому чего не хватило. В каждом столбце нужен крестик, единственный в своей строке.](fig/one-miss.svg)
@@ -279,13 +279,13 @@ clue(3, Suspect) :-
 person(klara).
 person(fedor).
 person(ida).
-person(mark).
+person(matvey).
 person(savva).
 
 bought(klara, fish).
 bought(ida, fish).
 bought(savva, fish).
-bought(mark, flour).
+bought(matvey, flour).
 
 came(klara, tuesday).
 came(fedor, tuesday).
@@ -308,8 +308,8 @@ culprit(Who) :-
 ```
 
 ```{.prolog .checks}
-person(Who) => klara ; fedor ; ida ; mark ; savva
-bought(Who, What) => klara fish ; ida fish ; savva fish ; mark flour
+person(Who) => klara ; fedor ; ida ; matvey ; savva
+bought(Who, What) => klara fish ; ida fish ; savva fish ; matvey flour
 came(Who, Day) => klara tuesday ; fedor tuesday ; savva tuesday ; ida friday
 saucer(Who, Colour) => klara white ; fedor blue ; ida blue ; savva blue
 person(Who), clue(1, Who) => klara ; ida ; savva
@@ -327,13 +327,13 @@ culprit(Who) => savva ; tonya
 person(klara).
 person(fedor).
 person(ida).
-person(mark).
+person(matvey).
 person(savva).
 
 bought(klara, fish).
 bought(ida, fish).
 bought(savva, fish).
-bought(mark, flour).
+bought(matvey, flour).
 
 came(klara, tuesday).
 came(fedor, tuesday).
@@ -361,13 +361,13 @@ culprit(Who) :-
 person(klara).
 person(fedor).
 person(ida).
-person(mark).
+person(matvey).
 person(savva).
 
 bought(klara, fish).
 bought(ida, fish).
 bought(savva, fish).
-bought(mark, flour).
+bought(matvey, flour).
 
 came(klara, tuesday).
 came(fedor, tuesday).

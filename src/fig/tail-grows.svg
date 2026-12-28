@@ -1,0 +1,9 @@
+<svg viewBox="0 0 340 218" role="img" aria-label="Что остаётся искать на трёх кругах. Если сначала родитель, очередь не растёт: предок Миши, предок Галины, предок Анны. Если сначала предок, к вопросу без имени каждый раз прибавляется ещё одна цель parent" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor">
+<text x="8" y="16" font-weight="700">сначала родитель</text><text x="8" y="116" font-weight="700">сначала предок</text>
+<g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="8" y="26" width="122" height="20" rx="3"/><rect x="8" y="50" width="122" height="20" rx="3"/><rect x="8" y="74" width="122" height="20" rx="3"/></g>
+<g><text x="16" y="41">предок Миши?</text><text x="16" y="65">предок Галины?</text><text x="16" y="89">предок Анны?</text></g>
+<g fill="none" stroke="var(--care)" stroke-width="2"><rect x="8" y="126" width="92" height="20" rx="3"/><rect x="8" y="150" width="92" height="20" rx="3"/><rect x="8" y="174" width="92" height="20" rx="3"/></g>
+<g><text x="16" y="141">предок ___?</text><text x="16" y="165">предок ___?</text><text x="16" y="189">предок ___?</text></g>
+<g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="106" y="126" width="66" height="20" rx="3"/><rect x="106" y="150" width="66" height="20" rx="3"/><rect x="178" y="150" width="66" height="20" rx="3"/><rect x="106" y="174" width="66" height="20" rx="3"/><rect x="178" y="174" width="66" height="20" rx="3"/><rect x="250" y="174" width="66" height="20" rx="3"/></g>
+<g text-anchor="middle"><text x="139" y="141">parent</text><text x="139" y="165">parent</text><text x="211" y="165">parent</text><text x="139" y="189">parent</text><text x="211" y="189">parent</text><text x="283" y="189">parent</text></g>
+<text x="8" y="213" fill="var(--soft)">…и так на каждом круге</text></svg>
