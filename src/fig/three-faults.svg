@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 272" role="img" aria-label="Три неисправности и три приёма. Лишний ответ: выключайте записи, пока ответ приходит. Потерянный ответ: снимайте условия, пока ответа нет. Поиск без конца: вписывайте false, пока он не кончается. Во всех трёх случаях виновато то, что осталось" font-family="PT Sans, sans-serif" font-size="13.5" fill="currentColor">
+<g fill="none" stroke="var(--soft)" stroke-width="1.4"><rect x="4" y="4" width="332" height="66" rx="5"/><rect x="4" y="80" width="332" height="66" rx="5"/><rect x="4" y="156" width="332" height="66" rx="5"/></g>
+<g font-weight="700"><text x="14" y="27">лишний ответ</text><text x="14" y="103">потерянный ответ</text><text x="14" y="179">поиск без конца</text></g>
+<g><text x="14" y="55">выключайте записи,</text><text x="14" y="131">снимайте условия,</text><text x="14" y="207">вписывайте</text></g>
+<text x="86" y="207" font-family="Fira Mono, monospace" font-size="12.5">false,</text>
+<g fill="var(--accent)" text-anchor="end"><text x="326" y="55">пока ответ приходит</text><text x="326" y="131">пока ответа нет</text><text x="326" y="207">пока поиск не кончается</text></g>
+<text x="170" y="254" text-anchor="middle" font-weight="700">виновато то, что осталось</text></svg>

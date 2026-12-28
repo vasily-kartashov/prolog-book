@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 170" role="img" aria-label="Прямая цен от нуля до ста пятидесяти рублей. Цены трёх дней, 20, 25 и 40, стоят слева от сотни. Воскресные цены, 120 и 150, стоят справа, там не было ни одного примера" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor">
+<rect x="222" y="34" width="112" height="72" rx="4" fill="var(--care)" fill-opacity=".13"/>
+<path d="M12 106H334" stroke="currentColor" stroke-width="1.6"/><path d="M222 24V120" stroke="var(--care)" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="var(--accent)"><circle cx="54" cy="96" r="6"/><circle cx="54" cy="80" r="6"/><circle cx="54" cy="64" r="6"/><circle cx="70" cy="96" r="6"/><circle cx="96" cy="96" r="6"/><circle cx="96" cy="80" r="6"/><circle cx="96" cy="64" r="6"/><circle cx="96" cy="48" r="6"/><circle cx="96" cy="32" r="6"/></g>
+<g fill="none" stroke="var(--care)" stroke-width="2"><circle cx="264" cy="96" r="6"/><circle cx="318" cy="96" r="6"/></g>
+<g font-family="Fira Mono, monospace" font-size="12" text-anchor="middle"><text x="12" y="126">0</text><text x="52" y="126">20</text><text x="96" y="126">40</text><text x="222" y="136">100</text><text x="264" y="126">120</text><text x="318" y="126">150</text></g>
+<text x="12" y="22">три проверенных дня</text><text x="332" y="22" text-anchor="end">воскресенье</text><text x="222" y="158" text-anchor="middle" fill="var(--soft)">отсюда начинает программа Миши</text></svg>

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 214" role="img" aria-label="Правило minutes и правило in_time. Зачёркнуты цели, без которых ответа всё равно нет: сравнение с тридцатью, сложение, остаток ряда. Осталась цель lasts от break и минуты" font-family="Fira Mono, monospace" font-size="13" fill="currentColor">
+<text x="8" y="20" font-weight="700">in_time(Numbers, Evening) :-</text><text x="32" y="42" font-weight="700">with_breaks(…),</text><text x="32" y="64" font-weight="700">minutes(Evening, Total),</text><text x="32" y="86" fill="var(--soft)">Total #=&lt; 30.</text>
+<path d="M118 96V118" stroke="var(--accent)" stroke-width="2"/><path d="M113 113l5 8 5-8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="8" y="140" font-weight="700">minutes([break|Others], Total) :-</text>
+<rect x="24" y="147" width="190" height="24" rx="4" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="2"/><text x="32" y="164" font-weight="700">lasts(break, Minutes),</text>
+<text x="32" y="186" fill="var(--soft)">Total #= Minutes + Rest,</text><text x="32" y="207" fill="var(--soft)">minutes(Others, Rest).</text>
+<g stroke="var(--care)" stroke-width="1.6"><path d="M29 82H138M29 182H226M29 203H208"/></g></svg>
