@@ -46,17 +46,22 @@ function warn(parts, out) {
     p.warn.textContent = !all.length ? '' : `Внимание: ${all.length > 1 ? all.slice(0, -1).join(', ') + ' и ' + all.at(-1) + ' встречаются' : all[0] + ' встречается'} в записи только один раз. Нет ли здесь описки?`;
   }
 }
-async function ask(text, parts) {
+// Reading the libraries takes seconds on a slow machine; asked() says that the question itself has begun.
+let reading = false, patience = 10;   // seconds a check may take: more where the libraries were slow to read
+async function ask(text, parts, asked) {
   const src = joined(parts);
   if (loaded !== src && loaded !== null) stop();   // a changed program gets a fresh engine
   await start();
   if (loaded !== src) {
-    const r = await call({type: 'load', path: 'page.pl', text: src});
+    reading = true; const began = Date.now();
+    const r = await call({type: 'load', path: 'page.pl', text: src}); reading = false;
     if (r.type !== 'loaded') return r;
+    patience = Math.min(40, Math.max(10, Math.round((Date.now() - began) / 250)));
     warn(parts, r.out);
     if (!r.ok) return {type: 'program-error', text: r.error};
     loaded = src;
   }
+  asked?.();
   return call({type: 'ask', text});
 }
 // The search log and the matching steps: see tools.js.
@@ -95,9 +100,13 @@ function queryCell(initial, parts, {check} = {}) {
   let n = 0;
   async function waitFor(p) {
     go.disabled = more.disabled = true;
-    const slow = setTimeout(() => { halt.hidden = false; say.className = 'say'; say.textContent = 'Пролог всё ещё ищет.'; }, 1200);
-    const r = await p; clearTimeout(slow);
-    go.disabled = more.disabled = false; halt.hidden = true; if (say.textContent === 'Пролог всё ещё ищет.') say.textContent = '';
+    const began = Date.now(), notes = ['Пролог читает программу и библиотеки.', 'Пролог всё ещё ищет.'];
+    const slow = setInterval(() => {
+      const past = Date.now() - began, search = !reading || past > 20000;
+      if (past > 1200) { halt.hidden = !search; say.className = 'say'; say.textContent = notes[+search]; }
+    }, 300);
+    const r = await p; clearInterval(slow);
+    go.disabled = more.disabled = false; halt.hidden = true; if (notes.includes(say.textContent)) say.textContent = '';
     return r;
   }
   function show(r) {
@@ -166,8 +175,8 @@ function ordered(q, answer) {
   const names = [...new Set(q.match(/\b[A-Z]\w*/g) || [])];
   return names.length && names.every(n => got.get(n)) && got.size === names.length ? names.map(n => got.get(n)).join(' ') : answer;
 }
-async function collect(q, parts) {
-  const all = []; let r = await ask(q + '.', parts);
+async function collect(q, parts, asked) {
+  const all = []; let r = await ask(q + '.', parts, asked);
   for (;;) {
     if (r.type !== 'answer') return r;
     const t = clean(r.text); if (/error\(/.test(t)) return {type: 'raised', text: t};
@@ -184,9 +193,10 @@ async function verify(checks, parts, say) {
   for (const line of checks) {
     if (line.startsWith('+')) { extraFacts += line.slice(1).trim() + '\n'; continue; }
     const [q, want] = line.split(' => ');
-    let late = false; const clock = setTimeout(() => { late = true; stop(); }, 10000);
-    const r = await serial(() => collect(q, extraFacts ? [...parts, {area: {value: extraFacts}, warn: {}}] : parts)); clearTimeout(clock);
-    if (late) return fail(`На вопросе «${q}» программа не остановилась за десять секунд.`);
+    let late = false, clock; const limit = ms => { clearTimeout(clock); clock = setTimeout(() => { late = true; stop(); }, ms); };
+    limit(60000);   // reading the program; the time for the question starts afterwards
+    const r = await serial(() => collect(q, extraFacts ? [...parts, {area: {value: extraFacts}, warn: {}}] : parts, () => limit(patience * 1000))); clearTimeout(clock);
+    if (late) return fail(`На вопросе «${q}» программа не остановилась за ${patience} ${plural(patience, 'секунду', 'секунды', 'секунд')}.`);
     if (r.type === 'program-error') return fail('Программу не удалось прочитать. ' + (explain(r.text) || r.text));
     if (r.type === 'raised') return fail(`Вопрос «${q}» закончился ошибкой. ` + (explain(r.text) || r.text));
     if (!r.all) { stop(); return fail(broken(r)); }
