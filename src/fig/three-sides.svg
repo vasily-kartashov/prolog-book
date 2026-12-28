@@ -1,0 +1,7 @@
+<svg viewBox="0 0 340 190" role="img" aria-label="Одно равенство в трёх видах. Двенадцать и пять дают неизвестное, семнадцать. Двенадцать и неизвестное дают тридцать, неизвестное восемнадцать. Неизвестное и пять дают тридцать, неизвестное двадцать пять" font-family="Fira Mono, monospace" font-size="16" fill="currentColor" text-anchor="middle">
+<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="14" width="62" height="36" stroke="var(--accent)" stroke-dasharray="5 4"/><rect x="134" y="14" width="62" height="36"/><rect x="234" y="14" width="62" height="36"/>
+<rect x="8" y="76" width="62" height="36"/><rect x="134" y="76" width="62" height="36"/><rect x="234" y="76" width="62" height="36" stroke="var(--accent)" stroke-dasharray="5 4"/>
+<rect x="8" y="138" width="62" height="36"/><rect x="134" y="138" width="62" height="36" stroke="var(--accent)" stroke-dasharray="5 4"/><rect x="234" y="138" width="62" height="36"/></g>
+<g><text x="102" y="38">#=</text><text x="102" y="100">#=</text><text x="102" y="162">#=</text><text x="215" y="38">+</text><text x="215" y="100">+</text><text x="215" y="162">+</text>
+<text x="165" y="38">12</text><text x="265" y="38">5</text><text x="39" y="100">30</text><text x="165" y="100">12</text><text x="39" y="162">30</text><text x="265" y="162">5</text></g>
+<g fill="var(--accent)" font-weight="700"><text x="39" y="38">17</text><text x="265" y="100">18</text><text x="165" y="162">25</text></g></svg>

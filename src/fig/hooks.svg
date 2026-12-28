@@ -1,0 +1,5 @@
+<svg viewBox="0 0 340 170" role="img" aria-label="Два крючка и три плаща. Верин висит на первом, Зоин на втором, для Идиного крючка нет" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<path d="M14 26H214" stroke="currentColor" stroke-width="5"/><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M64 28v14a8 8 0 0 0 14 4M164 28v14a8 8 0 0 0 14 4"/></g>
+<g font-family="Fira Mono, monospace"><text x="64" y="16">1</text><text x="164" y="16">2</text></g>
+<g stroke-width="1.8"><path d="M60 50h16l22 22-9 11-6-5v52H53V78l-6 5-9-11z" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><path d="M160 50h16l22 22-9 11-6-5v52h-30V78l-6 5-9-11z" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)"/><path d="M270 50h16l22 22-9 11-6-5v52h-30V78l-6 5-9-11z" fill="none" stroke="var(--care)" stroke-dasharray="5 4"/></g>
+<text x="68" y="152">Верин</text><text x="168" y="152">Зоин</text><text x="278" y="152" fill="var(--care)">Идин</text><text x="278" y="38" font-size="18" fill="var(--care)">?</text></svg>
