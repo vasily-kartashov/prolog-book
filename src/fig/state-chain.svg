@@ -1,0 +1,6 @@
+<svg viewBox="0 0 340 160" role="img" aria-label="Цепочка: на борту 0, вошли 12, стало 12, вышли 5, стало 7, вошли 9, стало 16. Числа посередине одновременно стало для одного события и было для следующего" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<g stroke="currentColor" stroke-width="1.8" fill="none"><path d="M44 76H104M142 76H200M238 76H296"/><path d="M98 71l7 5-7 5M194 71l7 5-7 5M290 71l7 5-7 5"/></g>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="2"><circle cx="26" cy="76" r="17"/><circle cx="314" cy="76" r="17"/></g><g fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2"><circle cx="123" cy="76" r="17"/><circle cx="219" cy="76" r="17"/></g>
+<g font-family="Fira Mono, monospace" font-size="14"><text x="26" y="81">0</text><text x="123" y="81">12</text><text x="219" y="81">7</text><text x="314" y="81">16</text></g>
+<text x="75" y="44">вошли 12</text><text x="171" y="44">вышли 5</text><text x="267" y="44">вошли 9</text>
+<g fill="var(--accent)"><text x="123" y="114">стало</text><text x="123" y="131">и было</text><text x="219" y="114">стало</text><text x="219" y="131">и было</text></g><text x="26" y="114">было</text><text x="314" y="114">стало</text></svg>

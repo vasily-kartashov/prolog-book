@@ -60,7 +60,7 @@ details>p{margin:.2rem 0 .8rem 1.1rem}
 .steps .no,.tree .no{display:inline-block;min-width:1.7em;color:var(--soft)}.steps .how,.tree .how{color:var(--soft);margin-right:.4em}.steps .got,.tree .got{font:.93rem/1.6 "Fira Mono",monospace;color:var(--accent)}
 .steps .rest,.steps .kept{display:block;padding-left:1.7em;font-size:.9rem;color:var(--soft)}
 .steps .dead code,.tree .dead code{color:var(--care)}.steps .answer code,.tree .answer code{color:var(--good);font-weight:700}
-.tree{padding:.2rem 1.1rem .9rem;font:.95rem/1.6 "PT Sans",sans-serif;overflow-x:auto}.tree ul{margin-left:.6rem;padding-left:1rem;border-left:1px solid var(--line)}.tree li{padding:.12rem 0}
+.tree{padding:.2rem 1.1rem .9rem;font:.95rem/1.6 "PT Sans",sans-serif;overflow-x:auto}.tree ul{margin-left:.6rem;padding-left:1rem;border-left:1px solid var(--line)}.tree li{padding:.12rem 0;min-width:15rem}
 .cell .ask.plain::before{content:none}.cell .ask.plain textarea{padding-left:1.1rem}
 button:disabled{opacity:.45;cursor:default}
 .turn{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;font:1.05rem/1.4 "PT Sans",sans-serif}.turn .next{margin-left:auto}.turn:empty{display:none}
