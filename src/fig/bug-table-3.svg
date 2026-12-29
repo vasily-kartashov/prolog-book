@@ -1,0 +1,22 @@
+<svg viewBox="0 0 216 176" role="img" aria-label="Ищут строку для команды 11. В таблице адреса 5, 9 и 13, подходит 9, строка 4" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="13" fill="var(--soft)" font-size="12" text-anchor="start">команды</text>
+<text x="140" y="13" fill="var(--soft)" font-size="12" text-anchor="start">таблица</text>
+<text x="24" y="39" fill="var(--soft)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">9</text>
+<text x="36" y="39" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">load(люди)</text>
+<text x="24" y="65" fill="var(--soft)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">10</text>
+<text x="36" y="65" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">push(28)</text>
+<rect x="30" y="76" width="98" height="22" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.4"/>
+<text x="24" y="91" fill="var(--care)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">11</text>
+<text x="36" y="91" fill="var(--care)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">compute(-)</text>
+<text x="24" y="117" fill="var(--soft)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">12</text>
+<text x="36" y="117" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">save(люди)</text>
+<rect x="140" y="24" width="72" height="40" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="176" y="40" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">5</text>
+<text x="176" y="57" fill="currentColor" font-size="12" text-anchor="middle">строка 3</text>
+<rect x="140" y="70" width="72" height="40" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.4"/>
+<text x="176" y="86" fill="var(--care)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">9</text>
+<text x="176" y="103" fill="var(--care)" font-size="12" text-anchor="middle">строка 4</text>
+<rect x="140" y="116" width="72" height="40" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="176" y="132" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">13</text>
+<text x="176" y="149" fill="currentColor" font-size="12" text-anchor="middle">строка 5</text>
+</svg>

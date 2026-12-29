@@ -1,0 +1,16 @@
+<svg viewBox="0 0 340 294" role="img" aria-label="Стопка ожидающих: сверху считают слева 0, справа 1, под ним ждут 5" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="20" y="20" fill="var(--accent)" font-size="14" text-anchor="start">считает сейчас</text>
+<rect x="20" y="30" width="300" height="32" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
+<text x="34" y="51" fill="var(--accent)" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">слева: 0, справа: 1</text>
+<rect x="20" y="94" width="300" height="32" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="34" y="115" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">слева: 1, справа: 1</text>
+<rect x="20" y="134" width="300" height="32" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="34" y="155" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">слева: 1, справа: 2</text>
+<rect x="20" y="174" width="300" height="32" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="34" y="195" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">слева: 2, справа: 2</text>
+<rect x="20" y="214" width="300" height="32" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="34" y="235" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">слева: 3, справа: 2</text>
+<rect x="20" y="254" width="300" height="32" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="34" y="275" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">печатай …</text>
+<text x="20" y="80" fill="var(--soft)" font-size="14" text-anchor="start">ждут ответа, верхний дождётся первым</text>
+</svg>

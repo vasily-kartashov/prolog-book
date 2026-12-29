@@ -1,0 +1,15 @@
+<svg viewBox="0 0 216 176" role="img" aria-label="Команды получили адреса с 9 по 12. В таблице против строки 4 стоит 9" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="13" fill="var(--soft)" font-size="12" text-anchor="start">команды</text>
+<text x="140" y="13" fill="var(--soft)" font-size="12" text-anchor="start">таблица</text>
+<text x="24" y="39" fill="var(--accent)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">9</text>
+<text x="36" y="39" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">load(люди)</text>
+<text x="24" y="65" fill="var(--soft)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">10</text>
+<text x="36" y="65" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">push(28)</text>
+<text x="24" y="91" fill="var(--soft)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">11</text>
+<text x="36" y="91" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">compute(-)</text>
+<text x="24" y="117" fill="var(--soft)" font-size="12" text-anchor="end" font-family="Fira Mono, monospace">12</text>
+<text x="36" y="117" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">save(люди)</text>
+<rect x="140" y="24" width="72" height="40" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
+<text x="176" y="40" fill="var(--accent)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">9</text>
+<text x="176" y="57" fill="currentColor" font-size="12" text-anchor="middle">строка 4</text>
+</svg>
