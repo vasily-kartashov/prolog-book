@@ -1,0 +1,17 @@
+<svg viewBox="0 0 340 146" role="img" aria-label="Два часа. В первом музыка и хор, во втором шахматы, чтение и рисование" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="86" y="16" fill="var(--soft)" font-size="13" text-anchor="middle">первый час</text>
+<rect x="6" y="24" width="160" height="116" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<rect x="30" y="32" width="112" height="28" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="86.0" y="50.5" fill="var(--accent)" font-size="13" text-anchor="middle">музыка</text>
+<rect x="30" y="67" width="112" height="28" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="86.0" y="85.5" fill="var(--accent)" font-size="13" text-anchor="middle">хор</text>
+<rect x="30" y="102" width="112" height="28" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="254" y="16" fill="var(--soft)" font-size="13" text-anchor="middle">второй час</text>
+<rect x="174" y="24" width="160" height="116" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+<rect x="198" y="32" width="112" height="28" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="254.0" y="50.5" fill="var(--good)" font-size="13" text-anchor="middle">шахматы</text>
+<rect x="198" y="67" width="112" height="28" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="254.0" y="85.5" fill="var(--good)" font-size="13" text-anchor="middle">чтение</text>
+<rect x="198" y="102" width="112" height="28" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="254.0" y="120.5" fill="var(--good)" font-size="13" text-anchor="middle">рисование</text>
+</svg>

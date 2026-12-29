@@ -1,0 +1,24 @@
+<svg viewBox="0 0 340 212" role="img" aria-label="Просьбы, потом вопрос, хватает ли тихим мест. Если нет, отказ с причиной. Если да, поиск до миллиона шагов, и три исхода: расписание, отказ, не знаю" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="110" y="4" width="120" height="28" rx="4" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.6"/>
+<text x="170.0" y="22.5" fill="currentColor" font-size="13" text-anchor="middle">просьбы</text>
+<path d="M170 32L170 50M173.4 43.9L170 50L166.6 43.9" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="76" y="52" width="188" height="30" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="170.0" y="71.5" fill="var(--accent)" font-size="14" text-anchor="middle">тихим хватает мест?</text>
+<path d="M110 82L62 118M68.9 117.0L62 118L64.9 111.6" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<text x="66" y="100" fill="var(--soft)" font-size="12.5" text-anchor="middle">нет</text>
+<path d="M206 82L206 118M209.4 111.9L206 118L202.6 111.9" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<text x="222" y="103" fill="var(--soft)" font-size="12.5" text-anchor="middle">да</text>
+<rect x="4" y="120" width="116" height="34" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6"/>
+<text x="62.0" y="141.5" fill="var(--care)" font-size="13" text-anchor="middle">нет, и вот почему</text>
+<rect x="134" y="120" width="202" height="34" rx="4" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.6"/>
+<text x="235.0" y="141.5" fill="currentColor" font-size="13.5" text-anchor="middle">поиск, до миллиона шагов</text>
+<path d="M171.0 154L171.0 174M174.4 167.9L171.0 174L167.6 167.9" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="134" y="176" width="74" height="30" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="171.0" y="195.5" fill="var(--good)" font-size="13" text-anchor="middle">расписание</text>
+<path d="M239.0 154L239.0 174M242.4 167.9L239.0 174L235.6 167.9" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="212" y="176" width="54" height="30" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6"/>
+<text x="239.0" y="195.5" fill="var(--care)" font-size="13" text-anchor="middle">отказ</text>
+<path d="M303.0 154L303.0 174M306.4 167.9L303.0 174L299.6 167.9" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<rect x="270" y="176" width="66" height="30" rx="4" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.6"/>
+<text x="303.0" y="195.5" fill="var(--soft)" font-size="13" text-anchor="middle">не знаю</text>
+</svg>
