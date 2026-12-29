@@ -1,0 +1,15 @@
+<svg viewBox="0 0 340 176" role="img" aria-label="Две страницы тетради. На странице won(7) ждут ответа о шести, страница won(6) ещё не закрыта, и отрицание принимает это за проигрыш" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="10" y="10" width="140" height="104" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<text x="80" y="34" fill="currentColor" font-size="16" text-anchor="middle" font-family="Fira Mono, monospace">won(7)</text>
+<path d="M20 44h120" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="70" fill="var(--soft)" font-size="14" text-anchor="middle">ждёт ответа</text>
+<text x="80" y="90" fill="var(--soft)" font-size="14" text-anchor="middle">о шести</text>
+<rect x="190" y="10" width="140" height="104" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<text x="260" y="34" fill="currentColor" font-size="16" text-anchor="middle" font-family="Fira Mono, monospace">won(6)</text>
+<path d="M200 44h120" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260" y="80" fill="var(--care)" font-size="14" text-anchor="middle">не закрыта</text>
+<path d="M150 62H186" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181.0 66.2L188 62L181.0 57.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="146" fill="currentColor" font-size="14" text-anchor="middle">«не» смотрит сюда сейчас</text>
+<text x="170" y="166" fill="var(--care)" font-size="14" text-anchor="middle">и решает: шесть не выиграна</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 216 180" role="img" aria-label="Партия, начатая с четвёрки: Миша 11, Савва 12" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="62" y="10" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--care)" stroke-width="2.4"/>
+<text x="85.0" y="36.0" fill="var(--care)" font-size="18" text-anchor="middle" font-weight="700">3</text>
+<text x="67" y="23" fill="var(--care)" font-size="11" text-anchor="start">6</text>
+<rect x="104" y="10" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.4"/>
+<text x="127.0" y="36.0" fill="var(--accent)" font-size="18" text-anchor="middle" font-weight="700">4</text>
+<text x="109" y="23" fill="var(--accent)" font-size="11" text-anchor="start">1</text>
+<rect x="146" y="10" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.4"/>
+<text x="169.0" y="36.0" fill="var(--accent)" font-size="18" text-anchor="middle" font-weight="700">1</text>
+<text x="151" y="23" fill="var(--accent)" font-size="11" text-anchor="start">7</text>
+<rect x="62" y="52" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="81.0" y="78.0" fill="currentColor" font-size="18" text-anchor="middle">2</text>
+<rect x="104" y="52" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--care)" stroke-width="2.4"/>
+<text x="127.0" y="78.0" fill="var(--care)" font-size="18" text-anchor="middle" font-weight="700">4</text>
+<text x="109" y="65" fill="var(--care)" font-size="11" text-anchor="start">2</text>
+<rect x="146" y="52" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.4"/>
+<text x="169.0" y="78.0" fill="var(--accent)" font-size="18" text-anchor="middle" font-weight="700">2</text>
+<text x="151" y="65" fill="var(--accent)" font-size="11" text-anchor="start">3</text>
+<rect x="62" y="94" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.4"/>
+<text x="85.0" y="120.0" fill="var(--accent)" font-size="18" text-anchor="middle" font-weight="700">4</text>
+<text x="67" y="107" fill="var(--accent)" font-size="11" text-anchor="start">5</text>
+<rect x="104" y="94" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>
+<text x="123.0" y="120.0" fill="currentColor" font-size="18" text-anchor="middle">1</text>
+<rect x="146" y="94" width="38" height="38" rx="9" fill="var(--bg)" stroke="var(--care)" stroke-width="2.4"/>
+<text x="169.0" y="120.0" fill="var(--care)" font-size="18" text-anchor="middle" font-weight="700">5</text>
+<text x="151" y="107" fill="var(--care)" font-size="11" text-anchor="start">4</text>
+<text x="100" y="158" fill="var(--accent)" font-size="15" text-anchor="end" font-weight="700">Миша 11</text>
+<text x="116" y="158" fill="var(--care)" font-size="15" text-anchor="start" font-weight="700">Савва 12</text>
+</svg>

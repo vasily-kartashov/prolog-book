@@ -1,0 +1,21 @@
+<svg viewBox="0 0 216 166" role="img" aria-label="Из двух один ход, в единицу, а она выиграна. Значит, два проиграна" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M68.0 79Q54.75 62 41.5 79" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42.5 70.9L41.5 79L49.1 76.1" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="15.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--care)" stroke-width="2.2"/>
+<text x="15.0" y="97" fill="var(--care)" font-size="14" text-anchor="middle" font-weight="700">0</text>
+<circle cx="41.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="41.5" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">1</text>
+<circle cx="68.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--care)" stroke-width="2.2"/>
+<text x="68.0" y="97" fill="var(--care)" font-size="14" text-anchor="middle" font-weight="700">2</text>
+<circle cx="94.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="94.5" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">3</text>
+<circle cx="121.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="121.0" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">4</text>
+<circle cx="147.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--line)" stroke-width="2.2"/>
+<text x="147.5" y="97" fill="var(--soft)" font-size="14" text-anchor="middle">5</text>
+<circle cx="174.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--line)" stroke-width="2.2"/>
+<text x="174.0" y="97" fill="var(--soft)" font-size="14" text-anchor="middle">6</text>
+<circle cx="200.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--line)" stroke-width="2.2"/>
+<text x="200.5" y="97" fill="var(--soft)" font-size="14" text-anchor="middle">7</text>
+<text x="108" y="132" fill="var(--care)" font-size="13" text-anchor="middle">из двух — только в один</text>
+</svg>

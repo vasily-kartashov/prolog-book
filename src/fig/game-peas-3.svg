@@ -1,0 +1,25 @@
+<svg viewBox="0 0 216 166" role="img" aria-label="Из семи три хода: в шесть, четыре и три. Все они выиграны, значит, семь проиграна" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M200.5 79Q187.25 62 174.0 79" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M175.0 70.9L174.0 79L181.6 76.1" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.5 79Q160.75 30 121.0 79" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.1 70.9L121.0 79L128.7 76.2" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200.5 79Q147.5 14 94.5 79" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95.7 70.9L94.5 79L102.2 76.2" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="15.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--care)" stroke-width="2.2"/>
+<text x="15.0" y="97" fill="var(--care)" font-size="14" text-anchor="middle" font-weight="700">0</text>
+<circle cx="41.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="41.5" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">1</text>
+<circle cx="68.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--care)" stroke-width="2.2"/>
+<text x="68.0" y="97" fill="var(--care)" font-size="14" text-anchor="middle" font-weight="700">2</text>
+<circle cx="94.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="94.5" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">3</text>
+<circle cx="121.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="121.0" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">4</text>
+<circle cx="147.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="147.5" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">5</text>
+<circle cx="174.0" cy="92" r="11.5" fill="var(--bg)" stroke="var(--good)" stroke-width="2.2"/>
+<text x="174.0" y="97" fill="var(--good)" font-size="14" text-anchor="middle" font-weight="700">6</text>
+<circle cx="200.5" cy="92" r="11.5" fill="var(--bg)" stroke="var(--care)" stroke-width="2.2"/>
+<text x="200.5" y="97" fill="var(--care)" font-size="14" text-anchor="middle" font-weight="700">7</text>
+<text x="108" y="132" fill="var(--care)" font-size="13" text-anchor="middle">все три зелёные</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg viewBox="0 0 340 186" role="img" aria-label="Прогноз для одной позиции при глубине от одного до шести: 6, 0, 8, -1, 7, 0" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M40 130H320" fill="none" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="135" fill="var(--soft)" font-size="13" text-anchor="end">0</text>
+<text x="40" y="20" fill="var(--soft)" font-size="13" text-anchor="start">прогноз перевеса</text>
+<rect x="57" y="64" width="26" height="66" rx="1" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="70" y="56" fill="var(--accent)" font-size="15" text-anchor="middle">6</text>
+<text x="70" y="162" fill="currentColor" font-size="14" text-anchor="middle">1</text>
+<rect x="103" y="130" width="26" height="1" rx="1" fill="var(--care)" stroke="var(--care)" stroke-width="1.6"/>
+<text x="116" y="122" fill="var(--care)" font-size="15" text-anchor="middle">0</text>
+<text x="116" y="162" fill="currentColor" font-size="14" text-anchor="middle">2</text>
+<rect x="149" y="42" width="26" height="88" rx="1" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="162" y="34" fill="var(--accent)" font-size="15" text-anchor="middle">8</text>
+<text x="162" y="162" fill="currentColor" font-size="14" text-anchor="middle">3</text>
+<rect x="195" y="130" width="26" height="11" rx="1" fill="var(--care)" stroke="var(--care)" stroke-width="1.6"/>
+<text x="208" y="124" fill="var(--care)" font-size="15" text-anchor="middle">−1</text>
+<text x="208" y="162" fill="currentColor" font-size="14" text-anchor="middle">4</text>
+<rect x="241" y="53" width="26" height="77" rx="1" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="254" y="45" fill="var(--accent)" font-size="15" text-anchor="middle">7</text>
+<text x="254" y="162" fill="currentColor" font-size="14" text-anchor="middle">5</text>
+<rect x="287" y="130" width="26" height="1" rx="1" fill="var(--care)" stroke="var(--care)" stroke-width="1.6"/>
+<text x="300" y="122" fill="var(--care)" font-size="15" text-anchor="middle">0</text>
+<text x="300" y="162" fill="currentColor" font-size="14" text-anchor="middle">6</text>
+<text x="180" y="181" fill="var(--soft)" font-size="13" text-anchor="middle">сколько ходов смотрим</text>
+</svg>
