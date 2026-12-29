@@ -1,0 +1,17 @@
+<svg viewBox="0 0 216 188" role="img" aria-label="Те же люди. Анна предок Галины и Миши, Галина предок Миши" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M54 29V57m-4-6l4 6 4-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 85V113m-4-6l4 6 4-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 21H114Q124 21 124 31V57Q124 67 114 67H90m6-4l-6 4 6 4" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 77H114Q124 77 124 87V113Q124 123 114 123H90m6-4l-6 4 6 4" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 12H168Q178 12 178 22V122Q178 132 168 132H90m6-4l-6 4 6 4" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="3" width="68" height="26" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="54" y="20" fill="currentColor" font-size="13" text-anchor="middle">Анна</text>
+<rect x="20" y="59" width="68" height="26" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="54" y="76" fill="currentColor" font-size="13" text-anchor="middle">Галина</text>
+<rect x="20" y="115" width="68" height="26" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="54" y="132" fill="currentColor" font-size="13" text-anchor="middle">Миша</text>
+<path d="M6 176h20m-5-4l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="180" fill="currentColor" font-size="12" text-anchor="start">родитель</text>
+<path d="M104 176h20m-5-4l5 4-5 4" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="130" y="180" fill="var(--accent)" font-size="12" text-anchor="start">предок</text>
+</svg>

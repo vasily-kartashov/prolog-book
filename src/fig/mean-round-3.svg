@@ -1,0 +1,13 @@
+<svg viewBox="0 0 216 188" role="img" aria-label="Набор после третьего круга. Были: parent anna galina; parent galina misha; ancestor anna galina; ancestor galina misha. Новые: ancestor anna misha" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="14" fill="var(--soft)" font-size="12" text-anchor="start">после третьего круга</text>
+<rect x="4" y="24" width="208" height="25" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="12" y="41" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">parent(anna, galina)</text>
+<rect x="4" y="55" width="208" height="25" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="12" y="72" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">parent(galina, misha)</text>
+<rect x="4" y="86" width="208" height="25" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="12" y="103" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">ancestor(anna, galina)</text>
+<rect x="4" y="117" width="208" height="25" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="12" y="134" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">ancestor(galina, misha)</text>
+<rect x="4" y="148" width="208" height="25" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="12" y="165" fill="var(--accent)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">ancestor(anna, misha)</text>
+</svg>

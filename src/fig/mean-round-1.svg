@@ -1,0 +1,7 @@
+<svg viewBox="0 0 216 188" role="img" aria-label="Набор после первого круга. Новые: parent anna galina; parent galina misha" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="14" fill="var(--soft)" font-size="12" text-anchor="start">после первого круга</text>
+<rect x="4" y="24" width="208" height="25" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="12" y="41" fill="var(--accent)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">parent(anna, galina)</text>
+<rect x="4" y="55" width="208" height="25" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="12" y="72" fill="var(--accent)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">parent(galina, misha)</text>
+</svg>
