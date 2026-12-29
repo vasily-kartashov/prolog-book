@@ -1,0 +1,22 @@
+<svg viewBox="0 0 340 180" role="img" aria-label="Три дороги: после молока катят инструменты, после молока катят лекарства, сразу катят книги. Клетка «молоко» общая у двух дорог, клетка «утро» у всех трёх" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M90 27L130 57" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M90 77L130 67" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M90 137L246 82" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M208 62L246 62" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M121 57L129 56L125 49" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M122 64L129 67L123 72" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M238 80L247 81L241 88" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M239 56L246 62L239 68" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="12" y="12" width="78" height="30" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="51" y="32" fill="var(--accent)" font-size="13" text-anchor="middle">инструм.</text>
+<rect x="12" y="62" width="78" height="30" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="51" y="82" fill="var(--accent)" font-size="13" text-anchor="middle">лекарства</text>
+<rect x="12" y="122" width="78" height="30" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="51" y="142" fill="var(--accent)" font-size="13" text-anchor="middle">книги</text>
+<rect x="130" y="47" width="78" height="30" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/>
+<text x="169" y="67" fill="currentColor" font-size="13" text-anchor="middle">молоко</text>
+<rect x="248" y="47" width="78" height="30" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/>
+<text x="287" y="67" fill="currentColor" font-size="13" text-anchor="middle">утро</text>
+<text x="51" y="172" fill="var(--accent)" font-size="13" text-anchor="middle">последний ход</text>
+<text x="287" y="98" fill="var(--soft)" font-size="13" text-anchor="middle">начало</text>
+</svg>
