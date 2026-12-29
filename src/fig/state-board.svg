@@ -6,5 +6,5 @@
 <path d="M55 69h40m-7 -5l7 5-7 5" stroke="currentColor" stroke-width="1.8" fill="none"/><text x="76" y="32">вошли 12</text>
 <path d="M149 69h40m-7 -5l7 5-7 5" stroke="currentColor" stroke-width="1.8" fill="none"/><text x="170" y="32">сошли 5</text>
 <path d="M242 69h40m-7 -5l7 5-7 5" stroke="currentColor" stroke-width="1.8" fill="none"/><text x="263" y="32">вошли 9</text>
-<path d="M101 100v8h231v-8" stroke="var(--accent)" stroke-width="1.6" fill="none"/><text x="216" y="128" fill="var(--accent)">ряд Boards</text>
+<path d="M101 100v8h231v-8" stroke="var(--accent)" stroke-width="1.6" fill="none"/><text x="216" y="128" fill="var(--accent)">список Boards</text>
 <text x="30" y="108" fill="var(--soft)">утро</text></svg>

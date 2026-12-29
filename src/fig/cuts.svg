@@ -1,4 +1,4 @@
-<svg viewBox="0 0 340 138" role="img" aria-label="Трое в ряду: Ида, Инна, Клара. Четыре места для разреза: перед Идой, между Идой и Инной, между Инной и Кларой, после Клары" font-family="Fira Mono, monospace" font-size="13" fill="currentColor" text-anchor="middle">
+<svg viewBox="0 0 340 138" role="img" aria-label="Трое в списке: Ида, Инна, Клара. Четыре места для разреза: перед Идой, между Идой и Инной, между Инной и Кларой, после Клары" font-family="Fira Mono, monospace" font-size="13" fill="currentColor" text-anchor="middle">
 <g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="32" y="44" width="76" height="34" rx="5"/><rect x="132" y="44" width="76" height="34" rx="5"/><rect x="232" y="44" width="76" height="34" rx="5"/></g>
 <text x="70" y="66">ida</text><text x="170" y="66">inna</text><text x="270" y="66">klara</text>
 <path d="M20 30V94M120 30V94M220 30V94M320 30V94" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>

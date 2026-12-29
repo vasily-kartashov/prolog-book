@@ -77,13 +77,13 @@ function explain(t, running) {
   let m;
   if (m = t.match(/existence_error\(procedure,\(?(.*?)\)?\/(\d+)\)/)) return `Отношение ${m[1]} с числом мест ${m[2]} в программе не встречается. Проверьте, нет ли опечатки и столько ли в скобках мест.`;
   if (m = t.match(/permission_error\(modify,static_procedure,\(?(.*?)\)?\/(\d+)\)/)) return running ? `Менять ${m[1]} с числом мест ${m[2]} во время работы не разрешено. Если это ваше отношение, предупредите о нём в программе строкой :- dynamic(${m[1]}/${m[2]}).` : `Имя ${m[1]} с числом мест ${m[2]} в Прологе уже занято. Назовите своё отношение иначе.`;
-  if (/syntax_error/.test(t)) return 'Пролог не смог прочитать запись. Проверьте скобки, запятые и точку в конце.';
+  if (/syntax_error/.test(t)) return 'Пролог-машина не смогла прочитать запись. Проверьте скобки, запятые и точку в конце.';
   return '';
 }
 // After a crash the engine is started again; the reader learns why it gave up.
 const broken = r => r.reason === 'stack' || r.reason === 'memory'
-  ? 'У Пролог-машины кончилась память: поиск зашёл слишком далеко и, скорее всего, не кончится никогда. Пролог запущен заново, ваши программы на месте.'
-  : r.reason === 'halt' ? 'Программа попросила Пролог закончить работу. Он запущен заново.' : 'Пролог не справился и запущен заново. Попробуйте ещё раз.';
+  ? 'У Пролог-машины кончилась память: поиск зашёл слишком далеко и, скорее всего, не кончится никогда. Пролог-машина перезапущена, ваши программы на месте.'
+  : r.reason === 'halt' ? 'Программа завершила работу. Пролог-машина перезапущена.' : 'Произошла ошибка. Пролог-машина перезапущена. Попробуйте ещё раз.';
 const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
@@ -101,7 +101,7 @@ function queryCell(initial, parts, {check} = {}) {
   let n = 0;
   async function waitFor(p) {
     go.disabled = more.disabled = true;
-    const began = Date.now(), notes = ['Пролог читает программу и библиотеки.', 'Пролог всё ещё ищет.'];
+    const began = Date.now(), notes = ['Пролог-машина читает программу и библиотеки.', 'Пролог-машина всё ещё ищет.'];
     const slow = setInterval(() => {
       const past = Date.now() - began, search = !reading || past > 20000;
       if (past > 1200) { halt.hidden = !search; say.className = 'say'; say.textContent = notes[+search]; }
