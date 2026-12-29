@@ -1,0 +1,14 @@
+<svg viewBox="0 0 216 176" role="img" aria-label="Четыре команды: load(люди) из левой ветви, push(30) из правой, compute(-) от знака, save(люди) от самого приказа" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="4" y="14" width="122" height="28" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="12" y="32" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">load(люди)</text>
+<text x="134" y="32" fill="var(--soft)" font-size="12" text-anchor="start">левая ветвь</text>
+<rect x="4" y="52" width="122" height="28" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="12" y="70" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">push(30)</text>
+<text x="134" y="70" fill="var(--soft)" font-size="12" text-anchor="start">правая ветвь</text>
+<rect x="4" y="90" width="122" height="28" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="12" y="108" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">compute(-)</text>
+<text x="134" y="108" fill="var(--soft)" font-size="12" text-anchor="start">знак</text>
+<rect x="4" y="128" width="122" height="28" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<text x="12" y="146" fill="currentColor" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">save(люди)</text>
+<text x="134" y="146" fill="var(--soft)" font-size="12" text-anchor="start">приказ</text>
+</svg>

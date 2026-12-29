@@ -1,0 +1,42 @@
+<svg viewBox="0 0 340 420" role="img" aria-label="Восемнадцать команд программы Саввы. От пятнадцатой, jump(3), стрелка ведёт назад к третьей. От шестой, jump_zero(16), вперёд к шестнадцатой" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="76" y="35" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">1</text>
+<text x="90" y="35" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">push(0)</text>
+<text x="76" y="57" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">2</text>
+<text x="90" y="57" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">save(рейсы)</text>
+<text x="76" y="79" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">3</text>
+<text x="90" y="79" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">load(люди)</text>
+<text x="76" y="101" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">4</text>
+<text x="90" y="101" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">push(0)</text>
+<text x="76" y="123" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">5</text>
+<text x="90" y="123" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">compute(&gt;)</text>
+<text x="76" y="145" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">6</text>
+<text x="90" y="145" fill="var(--accent)" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">jump_zero(16)</text>
+<text x="76" y="167" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">7</text>
+<text x="90" y="167" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">load(люди)</text>
+<text x="76" y="189" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">8</text>
+<text x="90" y="189" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">push(30)</text>
+<text x="76" y="211" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">9</text>
+<text x="90" y="211" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">compute(-)</text>
+<text x="76" y="233" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">10</text>
+<text x="90" y="233" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">save(люди)</text>
+<text x="76" y="255" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">11</text>
+<text x="90" y="255" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">load(рейсы)</text>
+<text x="76" y="277" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">12</text>
+<text x="90" y="277" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">push(1)</text>
+<text x="76" y="299" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">13</text>
+<text x="90" y="299" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">compute(+)</text>
+<text x="76" y="321" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">14</text>
+<text x="90" y="321" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">save(рейсы)</text>
+<text x="76" y="343" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">15</text>
+<text x="90" y="343" fill="var(--care)" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">jump(3)</text>
+<text x="76" y="365" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">16</text>
+<text x="90" y="365" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">load(рейсы)</text>
+<text x="76" y="387" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">17</text>
+<text x="90" y="387" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">print</text>
+<text x="76" y="409" fill="var(--soft)" font-size="14" text-anchor="end" font-family="Fira Mono, monospace">18</text>
+<text x="90" y="409" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">stop</text>
+<path d="M48 338H18V74H48m-7-5l7 5-7 5" fill="none" stroke="var(--care)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 140H292V360H214m7-5l-7 5 7 5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(12 206) rotate(-90)"><text x="0" y="0" fill="var(--care)" font-size="14" text-anchor="middle">новый круг</text></g>
+<g transform="translate(312 250) rotate(-90)"><text x="0" y="0" fill="var(--accent)" font-size="14" text-anchor="middle">людей не осталось</text></g>
+</svg>
