@@ -1,0 +1,17 @@
+<svg viewBox="0 0 216 184" role="img" aria-label="Дерево доказательства: неверное cousin(misha, misha) держится дважды на верном grandparent(anna, misha), а та на фактах parent(galina, misha) и parent(anna, galina)" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="30" y="54" width="156.0" height="20" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.3"/>
+<text x="34" y="68" fill="currentColor" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">parent(galina, misha)</text>
+<rect x="30" y="79" width="149.0" height="20" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.3"/>
+<text x="34" y="93" fill="currentColor" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">parent(anna, galina)</text>
+<path d="M23 50V89M23 64h7M23 89h7" fill="none" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="21" y="43" fill="currentColor" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">grandparent(anna, misha)</text>
+<rect x="30" y="129" width="156.0" height="20" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.3"/>
+<text x="34" y="143" fill="currentColor" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">parent(galina, misha)</text>
+<rect x="30" y="154" width="149.0" height="20" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.3"/>
+<text x="34" y="168" fill="currentColor" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">parent(anna, galina)</text>
+<path d="M23 125V164M23 139h7M23 164h7" fill="none" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="21" y="118" fill="currentColor" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">grandparent(anna, misha)</text>
+<path d="M10 25V114M10 39h7M10 114h7" fill="none" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="4" width="149.0" height="20" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.8"/>
+<text x="8" y="18" fill="var(--care)" font-size="11.75" text-anchor="start" font-family="Fira Mono, monospace">cousin(misha, misha)</text>
+</svg>
