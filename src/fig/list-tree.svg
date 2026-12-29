@@ -3,5 +3,5 @@
 <g fill="none" stroke="var(--accent)" stroke-width="1.8"><circle cx="96" cy="26" r="14"/><circle cx="166" cy="86" r="14"/><circle cx="236" cy="146" r="14"/></g>
 <g fill="var(--accent)"><circle cx="96" cy="26" r="3"/><circle cx="166" cy="86" r="3"/><circle cx="236" cy="146" r="3"/></g>
 <g text-anchor="middle" font-weight="700"><text x="36" y="90">vera</text><text x="106" y="150">zoya</text><text x="176" y="210">timur</text><text x="290" y="210">[]</text></g>
-<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="188" y="80">остаток: снова список</text><text x="118" y="22">имя структуры — точка</text><text x="332" y="236" text-anchor="end">здесь ряд кончается</text></g>
+<g font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)"><text x="188" y="80">остаток: снова список</text><text x="118" y="22">имя структуры — точка</text><text x="332" y="236" text-anchor="end">здесь список кончается</text></g>
 </svg>
