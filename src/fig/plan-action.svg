@@ -1,0 +1,16 @@
+<svg viewBox="0 0 340 170" role="img" aria-label="Карточка действия «завязать брезент». Нужно: брезент откинут, верёвка у Глеба. Даёт: завязан. Портит: откинут, верёвка у Глеба" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="4" y="6" width="332" height="158" rx="4" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.4"/>
+<text x="170" y="30" fill="currentColor" font-size="16" text-anchor="middle">tie — завязать брезент</text>
+<text x="60" y="62" fill="currentColor" font-size="15" text-anchor="middle">нужно</text>
+<path d="M14 72H106" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="96" fill="currentColor" font-size="13" text-anchor="middle">откинут</text>
+<text x="60" y="120" fill="currentColor" font-size="13" text-anchor="middle">верёвка у Глеба</text>
+<text x="170" y="62" fill="var(--good)" font-size="15" text-anchor="middle">даёт</text>
+<path d="M124 72H216" fill="none" stroke="var(--good)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="96" fill="currentColor" font-size="13" text-anchor="middle">завязан</text>
+<text x="280" y="62" fill="var(--care)" font-size="15" text-anchor="middle">портит</text>
+<path d="M234 72H326" fill="none" stroke="var(--care)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="96" fill="currentColor" font-size="13" text-anchor="middle">откинут</text>
+<text x="280" y="120" fill="currentColor" font-size="13" text-anchor="middle">верёвка у Глеба</text>
+<text x="170" y="154" fill="var(--soft)" font-size="13" text-anchor="middle">об остальном не сказано: оно не меняется</text>
+</svg>

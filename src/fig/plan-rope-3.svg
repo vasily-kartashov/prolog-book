@@ -1,0 +1,14 @@
+<svg viewBox="0 0 216 156" role="img" aria-label="Верёвка у Глеба, бидоны стоят в углу под откинутым брезентом" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M8 132H208" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="90" width="28" height="40" rx="5" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<rect x="56" y="82" width="12" height="8" rx="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<rect x="84" y="90" width="28" height="40" rx="5" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<rect x="92" y="82" width="12" height="8" rx="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<path d="M26 132V44H136V132" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 40q8 -10 26 -10h72q18 0 24 10q-4 10 -20 9H40q-16 1 -20 -9Z" fill="var(--line)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="180" cy="92" r="17" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="180" cy="92" r="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<text x="180" y="126" fill="var(--accent)" font-size="12" text-anchor="middle">у Глеба</text>
+<text x="81" y="24" fill="var(--good)" font-size="12" text-anchor="middle">осталось завязать</text>
+<text x="81" y="150" fill="var(--soft)" font-size="12" text-anchor="middle">бидоны на полу</text>
+</svg>

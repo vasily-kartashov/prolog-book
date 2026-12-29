@@ -1,0 +1,19 @@
+<svg viewBox="0 0 216 178" role="img" aria-label="Перед действием «поставить бидоны» должно быть верно: верёвка у Глеба (ещё нет), бидоны на берегу (уже так), угол свободен (уже так), брезент откинут (уже так), сходни спущены (уже так)" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="14" fill="var(--soft)" font-size="12" text-anchor="start">должно быть верно перед тем, как</text>
+<text x="4" y="32" fill="var(--accent)" font-size="14" text-anchor="start">поставить бидоны</text>
+<path d="M4 41H212" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="50" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="32" y="63" fill="var(--care)" font-size="13" text-anchor="start">верёвка у Глеба</text>
+<rect x="6" y="75" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="32" y="88" fill="currentColor" font-size="13" text-anchor="start">бидоны на берегу</text>
+<path d="M10 83l3 4 6-8" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="100" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="32" y="113" fill="currentColor" font-size="13" text-anchor="start">угол свободен</text>
+<path d="M10 108l3 4 6-8" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="125" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="32" y="138" fill="currentColor" font-size="13" text-anchor="start">брезент откинут</text>
+<path d="M10 133l3 4 6-8" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="150" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="32" y="163" fill="currentColor" font-size="13" text-anchor="start">сходни спущены</text>
+<path d="M10 158l3 4 6-8" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

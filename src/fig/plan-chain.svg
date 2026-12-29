@@ -1,0 +1,18 @@
+<svg viewBox="0 0 340 176" role="img" aria-label="Цепочка сверху вниз: молоко на берегу, для этого сходни спущены, для этого паром причален. Справа действие, которое даёт каждое" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="8" y="6" width="160" height="30" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="88" y="26" fill="var(--accent)" font-size="14" text-anchor="middle">молоко на берегу</text>
+<text x="196" y="26" fill="var(--soft)" font-size="14" text-anchor="start">скатить молоко</text>
+<path d="M190 21h-16m6-5l-6 5 6 5" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 38v30m-5-7l5 7 5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="57" fill="var(--soft)" font-size="12" text-anchor="start">а для этого</text>
+<rect x="8" y="72" width="160" height="30" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<text x="88" y="92" fill="currentColor" font-size="14" text-anchor="middle">сходни спущены</text>
+<text x="196" y="92" fill="var(--soft)" font-size="14" text-anchor="start">спустить сходни</text>
+<path d="M190 87h-16m6-5l-6 5 6 5" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M88 104v30m-5-7l5 7 5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="123" fill="var(--soft)" font-size="12" text-anchor="start">а для этого</text>
+<rect x="8" y="138" width="160" height="30" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<text x="88" y="158" fill="currentColor" font-size="14" text-anchor="middle">паром причален</text>
+<text x="196" y="158" fill="var(--soft)" font-size="14" text-anchor="start">причалить</text>
+<path d="M190 153h-16m6-5l-6 5 6 5" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

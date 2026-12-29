@@ -1,0 +1,27 @@
+<svg viewBox="0 0 216 208" role="img" aria-label="План из 7 действий: поставить бидоны, убрать бидоны, поднять верёвку, завязать брезент, развязать брезент, поставить бидоны, завязать брезент. Зря сделано: 4" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="10" y="21" fill="var(--soft)" font-size="12" text-anchor="middle">1</text>
+<rect x="22" y="4" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="96" y="20" fill="var(--care)" font-size="13" text-anchor="middle">поставить бидоны</text>
+<text x="10" y="50" fill="var(--soft)" font-size="12" text-anchor="middle">2</text>
+<rect x="22" y="33" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="96" y="49" fill="var(--care)" font-size="13" text-anchor="middle">убрать бидоны</text>
+<text x="10" y="79" fill="var(--soft)" font-size="12" text-anchor="middle">3</text>
+<rect x="22" y="62" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="96" y="78" fill="currentColor" font-size="13" text-anchor="middle">поднять верёвку</text>
+<text x="10" y="108" fill="var(--soft)" font-size="12" text-anchor="middle">4</text>
+<rect x="22" y="91" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="96" y="107" fill="var(--care)" font-size="13" text-anchor="middle">завязать брезент</text>
+<text x="10" y="137" fill="var(--soft)" font-size="12" text-anchor="middle">5</text>
+<rect x="22" y="120" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="96" y="136" fill="var(--care)" font-size="13" text-anchor="middle">развязать брезент</text>
+<text x="10" y="166" fill="var(--soft)" font-size="12" text-anchor="middle">6</text>
+<rect x="22" y="149" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="96" y="165" fill="currentColor" font-size="13" text-anchor="middle">поставить бидоны</text>
+<text x="10" y="195" fill="var(--soft)" font-size="12" text-anchor="middle">7</text>
+<rect x="22" y="178" width="148" height="24" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="96" y="194" fill="currentColor" font-size="13" text-anchor="middle">завязать брезент</text>
+<path d="M174 16h12v29h-12" fill="none" stroke="var(--care)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190" y="35" fill="var(--care)" font-size="12" text-anchor="start">зря</text>
+<path d="M174 103h12v29h-12" fill="none" stroke="var(--care)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190" y="122" fill="var(--care)" font-size="12" text-anchor="start">зря</text>
+</svg>

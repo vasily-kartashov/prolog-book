@@ -1,0 +1,13 @@
+<svg viewBox="0 0 216 156" role="img" aria-label="Брезент завязан над пустым углом, бидоны стоят снаружи" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M8 132H208" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 132L30 44H132L142 132Z" fill="var(--line)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27 72H135M24 100H138" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="72" r="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.4"/>
+<rect x="150" y="92" width="28" height="40" rx="5" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<rect x="158" y="84" width="12" height="8" rx="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<rect x="182" y="92" width="28" height="40" rx="5" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<rect x="190" y="84" width="12" height="8" rx="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+<text x="81" y="34" fill="var(--accent)" font-size="12" text-anchor="middle">завязан</text>
+<text x="81" y="150" fill="var(--soft)" font-size="12" text-anchor="middle">внутри пусто</text>
+<text x="180" y="150" fill="var(--soft)" font-size="12" text-anchor="middle">на берегу</text>
+</svg>
