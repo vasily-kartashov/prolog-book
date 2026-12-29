@@ -1,0 +1,24 @@
+<svg viewBox="0 0 340 170" role="img" aria-label="Таблица: три человека и три комнаты. У Льва и Глеба в клетке мастерской стоят сразу два слова, можно и нельзя" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="118" y="16" fill="var(--soft)" font-size="14" text-anchor="middle">зал</text>
+<text x="206" y="16" fill="var(--soft)" font-size="14" text-anchor="middle">мастерская</text>
+<text x="294" y="16" fill="var(--soft)" font-size="14" text-anchor="middle">архив</text>
+<text x="6" y="52" fill="currentColor" font-size="15" text-anchor="start">Лев</text>
+<rect x="76" y="26" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+<text x="117" y="51" fill="var(--good)" font-size="14" text-anchor="middle">можно</text>
+<rect x="164" y="26" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="2.4"/>
+<text x="205" y="43" fill="var(--good)" font-size="14" text-anchor="middle">можно</text>
+<text x="205" y="60" fill="var(--care)" font-size="14" text-anchor="middle">нельзя</text>
+<rect x="252" y="26" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+<text x="293" y="51" fill="var(--good)" font-size="14" text-anchor="middle">можно</text>
+<text x="6" y="98" fill="currentColor" font-size="15" text-anchor="start">Глеб</text>
+<rect x="76" y="72" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+<rect x="164" y="72" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="2.4"/>
+<text x="205" y="89" fill="var(--good)" font-size="14" text-anchor="middle">можно</text>
+<text x="205" y="106" fill="var(--care)" font-size="14" text-anchor="middle">нельзя</text>
+<rect x="252" y="72" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+<text x="6" y="144" fill="currentColor" font-size="15" text-anchor="start">Миша</text>
+<rect x="76" y="118" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+<text x="117" y="143" fill="var(--good)" font-size="14" text-anchor="middle">можно</text>
+<rect x="164" y="118" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+<rect x="252" y="118" width="82" height="40" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.3"/>
+</svg>

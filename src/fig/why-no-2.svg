@@ -1,0 +1,22 @@
+<svg viewBox="0 0 216 226" role="img" aria-label="Две записи о запрете barred(gleb, archive). В обеих все три условия доказаны: Глеб сотрудник, архив по пропуску, пропуска нет; Глеб отстранён, архив есть, пропуска нет" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="6" y="13" fill="var(--soft)" font-size="12" text-anchor="start">запрет, первая запись</text>
+<rect x="4" y="18" width="208" height="93" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.4"/>
+<text x="108" y="36" fill="var(--care)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">barred(gleb, archive)</text>
+<path d="M12 44H204" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 56l4 5 7-9" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="61" fill="var(--good)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">works_here(gleb)</text>
+<path d="M12 77l4 5 7-9" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="82" fill="var(--good)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">restricted(archive)</text>
+<path d="M12 98l4 5 7-9" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="103" fill="var(--good)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">\+ pass(gleb, archive)</text>
+<text x="6" y="126" fill="var(--soft)" font-size="12" text-anchor="start">запрет, вторая запись</text>
+<rect x="4" y="131" width="208" height="93" rx="4" fill="var(--bg)" stroke="var(--care)" stroke-width="1.4"/>
+<text x="108" y="149" fill="var(--care)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">barred(gleb, archive)</text>
+<path d="M12 157H204" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 169l4 5 7-9" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="174" fill="var(--good)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">suspended(gleb)</text>
+<path d="M12 190l4 5 7-9" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="195" fill="var(--good)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">room(archive)</text>
+<path d="M12 211l4 5 7-9" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="216" fill="var(--good)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">\+ pass(gleb, archive)</text>
+</svg>
