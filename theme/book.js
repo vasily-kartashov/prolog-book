@@ -82,7 +82,7 @@ function explain(t, running) {
 }
 // After a crash the engine is started again; the reader learns why it gave up.
 const broken = r => r.reason === 'stack' || r.reason === 'memory'
-  ? 'У машины кончилась память: поиск зашёл слишком далеко и, скорее всего, не кончится никогда. Пролог запущен заново, ваши программы на месте.'
+  ? 'У Пролог-машины кончилась память: поиск зашёл слишком далеко и, скорее всего, не кончится никогда. Пролог запущен заново, ваши программы на месте.'
   : r.reason === 'halt' ? 'Программа попросила Пролог закончить работу. Он запущен заново.' : 'Пролог не справился и запущен заново. Попробуйте ещё раз.';
 const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -151,8 +151,8 @@ function checker(box) {
     if (say.textContent) return;
     const fail = t => { say.className = 'say bad'; say.textContent = t; };
     const forbid = box.dataset.forbid;
-    if (forbid && new RegExp('\\b' + forbid + '\\b').test(q)) return fail(`Ответ нашёлся, но слово ${forbid} вы подсказали сами. Пусть его найдёт машина.`);
-    if (!answers.some(a => a.includes(' = '))) return fail(answers[0] === 'true' ? 'Так машина только подтверждает то, что вы уже знаете. Поставьте на неизвестное место переменную.' : 'Ничего не нашлось. Попробуйте перечитать вопрос по-русски.');
+    if (forbid && new RegExp('\\b' + forbid + '\\b').test(q)) return fail(`Ответ нашёлся, но слово ${forbid} вы подсказали сами. Пусть его найдёт Пролог-машина.`);
+    if (!answers.some(a => a.includes(' = '))) return fail(answers[0] === 'true' ? 'Так Пролог-машина только подтверждает то, что вы уже знаете. Поставьте на неизвестное место переменную.' : 'Ничего не нашлось. Попробуйте перечитать вопрос по-русски.');
     const got = [...new Set(answers.filter(a => a.includes(' = ')).map(values))].sort();
     const extra = got.filter(x => !want.includes(x)), miss = want.filter(x => !got.includes(x));
     if (!extra.length && !miss.length) { say.className = 'say good'; say.textContent = 'Верно.'; }
