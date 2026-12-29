@@ -1,6 +1,6 @@
-<svg viewBox="0 0 340 178" role="img" aria-label="Три круга сложения. Утренняя кучка убывает: два жетона, один, ни одного. Вечерняя не меняется, в ней один. Общая убывает вместе с утренней: три, два, один" font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+<svg viewBox="0 0 340 178" role="img" aria-label="Утром один жетон. Вечером два, один, ни одного. Всего три, два, один." font-family="PT Sans, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
 <text x="62" y="16">утро</text><text x="170" y="16">вечер</text><text x="278" y="16">всего</text>
-<g fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="2"><circle cx="50" cy="46" r="10"/><circle cx="74" cy="46" r="10"/><circle cx="62" cy="98" r="10"/><circle cx="254" cy="46" r="10"/><circle cx="278" cy="46" r="10"/><circle cx="266" cy="98" r="10"/></g>
-<g fill="var(--bg)" stroke="currentColor" stroke-width="2"><circle cx="170" cy="46" r="10"/><circle cx="170" cy="98" r="10"/><circle cx="170" cy="150" r="10"/><circle cx="302" cy="46" r="10"/><circle cx="290" cy="98" r="10"/><circle cx="278" cy="150" r="10"/></g>
-<text x="62" y="155" font-family="Fira Mono, monospace">zero</text>
+<g fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="2"><circle cx="158" cy="46" r="10"/><circle cx="182" cy="46" r="10"/><circle cx="170" cy="98" r="10"/><circle cx="254" cy="46" r="10"/><circle cx="278" cy="46" r="10"/><circle cx="266" cy="98" r="10"/></g>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="2"><circle cx="62" cy="46" r="10"/><circle cx="62" cy="98" r="10"/><circle cx="62" cy="150" r="10"/><circle cx="302" cy="46" r="10"/><circle cx="290" cy="98" r="10"/><circle cx="278" cy="150" r="10"/></g>
+<text x="170" y="155" font-family="Fira Mono, monospace">zero</text>
 <g stroke="var(--soft)" stroke-width="1" stroke-dasharray="2 4"><path d="M10 72H330M10 124H330"/></g></svg>
