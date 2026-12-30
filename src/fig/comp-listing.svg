@@ -37,6 +37,6 @@
 <text x="90" y="409" fill="currentColor" font-size="15" text-anchor="start" font-family="Fira Mono, monospace">stop</text>
 <path d="M48 338H18V74H48m-7-5l7 5-7 5" fill="none" stroke="var(--care)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M232 140H292V360H214m7-5l-7 5 7 5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(12 206) rotate(-90)"><text x="0" y="0" fill="var(--care)" font-size="14" text-anchor="middle">новый круг</text></g>
+<g transform="translate(16 206) rotate(-90)"><text x="0" y="0" fill="var(--care)" font-size="14" text-anchor="middle">к началу цикла</text></g>
 <g transform="translate(312 250) rotate(-90)"><text x="0" y="0" fill="var(--accent)" font-size="14" text-anchor="middle">людей не осталось</text></g>
 </svg>

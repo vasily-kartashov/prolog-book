@@ -91,3 +91,7 @@ main{max-width:42rem}
 .pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 1rem;margin:1.7rem 0}
 .pages figcaption{font-family:"PT Sans",sans-serif;font-size:.92rem}.pages figcaption p{margin:0}
 @media(max-width:36rem){.pages{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.6rem}.pages figure{scroll-snap-align:start}}
+
+/* Preserve indentation and the underlying source, including when pasted back. */
+.cell textarea,.given textarea,.given pre{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.given pre{max-height:min(42rem,35vh)}

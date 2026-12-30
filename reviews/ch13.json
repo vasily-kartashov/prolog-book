@@ -1,0 +1,19 @@
+{
+  "revision": "f703e6fb91ba50cc22481a9be0e8e3c1baaa751d4dd44785dedbf6f9866a6ecd",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "В §13.5 программа «Успеваем ли» содержит lasts(pause, 3) и непосредственно под ней есть нужный запрос in_time. Указание отличает её от второго варианта со снятым условием."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверен §13.5: указаны и название программы («Успеваем ли»), и точный запрос `in_time([waltz, song, march], Evening).` под той же программой после замены `pause` на `break`. В /tmp/book-review30/full.log все 25 запросов, 1 журнал и 5 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "f703e6fb91ba50cc22481a9be0e8e3c1baaa751d4dd44785dedbf6f9866a6ecd",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

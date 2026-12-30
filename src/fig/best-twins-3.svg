@@ -1,0 +1,31 @@
+<svg viewBox="0 0 216 160" role="img" aria-label="Четверг в двух планах. План с пятым классом впереди остался, другой зачёркнут" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="12" fill="var(--soft)" font-size="11.5" text-anchor="start">четверг</text>
+<rect x="3" y="17" width="51" height="38" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="28.5" y="32" fill="var(--soft)" font-size="11" text-anchor="middle">5-й</text>
+<text x="28.5" y="48" fill="currentColor" font-size="11" text-anchor="middle">Поляна</text>
+<rect x="56" y="17" width="51" height="38" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="81.5" y="32" fill="var(--soft)" font-size="11" text-anchor="middle">6-й</text>
+<text x="81.5" y="48" fill="var(--accent)" font-size="11" text-anchor="middle">5-й класс</text>
+<rect x="109" y="17" width="51" height="38" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="134.5" y="32" fill="var(--soft)" font-size="11" text-anchor="middle">7-й</text>
+<text x="134.5" y="48" fill="var(--accent)" font-size="11" text-anchor="middle">6-й класс</text>
+<rect x="162" y="17" width="51" height="38" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="187.5" y="32" fill="var(--soft)" font-size="11" text-anchor="middle">8-й</text>
+<text x="187.5" y="48" fill="currentColor" font-size="11" text-anchor="middle">Горки</text>
+<text x="108" y="72" fill="var(--good)" font-size="12.5" text-anchor="middle" font-weight="bold">остаётся</text>
+<text x="4" y="92" fill="var(--soft)" font-size="11.5" text-anchor="start">четверг</text>
+<rect x="3" y="97" width="51" height="38" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="28.5" y="112" fill="var(--soft)" font-size="11" text-anchor="middle">5-й</text>
+<text x="28.5" y="128" fill="currentColor" font-size="11" text-anchor="middle">Поляна</text>
+<rect x="56" y="97" width="51" height="38" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="81.5" y="112" fill="var(--soft)" font-size="11" text-anchor="middle">6-й</text>
+<text x="81.5" y="128" fill="var(--accent)" font-size="11" text-anchor="middle">6-й класс</text>
+<rect x="109" y="97" width="51" height="38" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="134.5" y="112" fill="var(--soft)" font-size="11" text-anchor="middle">7-й</text>
+<text x="134.5" y="128" fill="var(--accent)" font-size="11" text-anchor="middle">5-й класс</text>
+<rect x="162" y="97" width="51" height="38" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="187.5" y="112" fill="var(--soft)" font-size="11" text-anchor="middle">8-й</text>
+<text x="187.5" y="128" fill="currentColor" font-size="11" text-anchor="middle">Горки</text>
+<path d="M4 134L212 98" fill="none" stroke="var(--care)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="153" fill="var(--care)" font-size="12.5" text-anchor="middle" font-weight="bold">выброшен</text>
+</svg>

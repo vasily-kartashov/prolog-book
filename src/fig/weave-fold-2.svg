@@ -1,0 +1,20 @@
+<svg viewBox="0 0 216 212" role="img" aria-label="Дерево: наверху предок, Old и Young, под ним родитель, Middle и Young, и предок, Old и Middle. Под ними пустые места One и Two" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="13" fill="var(--soft)" font-size="12" text-anchor="start">цели пройдены, дерево сложено</text>
+<rect x="38" y="28" width="140" height="24" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/>
+<text x="108" y="44" fill="var(--good)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">ancestor(…)</text>
+<path d="M84 52L56 76M132 52L160 76" fill="none" stroke="var(--good)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="76" width="100" height="24" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/>
+<text x="54" y="92" fill="var(--good)" font-size="11.5" text-anchor="middle" font-family="Fira Mono, monospace">parent(…)</text>
+<path d="M54 100v14" fill="none" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="114" width="56" height="24" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="54" y="130" fill="var(--accent)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">One</text>
+<rect x="112" y="76" width="100" height="24" rx="4" fill="var(--bg)" stroke="var(--good)" stroke-width="1.8"/>
+<text x="162" y="92" fill="var(--good)" font-size="11.5" text-anchor="middle" font-family="Fira Mono, monospace">ancestor(…)</text>
+<path d="M162 100v14" fill="none" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="134" y="114" width="56" height="24" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="162" y="130" fill="var(--accent)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">Two</text>
+<text x="4" y="172" fill="var(--soft)" font-size="12" text-anchor="start">не хватает двух мест</text>
+<text x="4" y="194" fill="var(--accent)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">One</text>
+<text x="34" y="194" fill="var(--soft)" font-size="12" text-anchor="start">и</text>
+<text x="48" y="194" fill="var(--accent)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">Two</text>
+</svg>

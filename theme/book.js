@@ -134,7 +134,11 @@ function queryCell(initial, parts, {check} = {}) {
     if (check && r.type === 'answer') {
       const all = [clean(r.text)]; let last = r.last;
       while (!last && all.length < 30) { const x = await waitFor(serial(() => call({type: 'next'}))); show(x); if (x.type !== 'answer') return; all.push(clean(x.text)); last = x.last; }
-      check(q, all, say);
+      if (!last) {
+        say.className = 'say bad'; say.textContent = 'Уже тридцать ответов. Проверьте, все ли условия вы указали.';
+        return;
+      }
+      await waitFor(check(q, all, say, parts()));
     }
   }
   go.onclick = run;
@@ -144,10 +148,44 @@ function queryCell(initial, parts, {check} = {}) {
   cell.run = run; return cell;
 }
 // An answer is compared by its values only: the reader may name variables freely.
-const values = a => a.split(/,\s*(?=[A-Z_]\w* = )/).map(x => x.split(' = ')[1]).sort().join(' ');
+const values = a => a.split(/,\s*(?=[\p{Lu}_][\p{L}\p{M}\p{N}_]* = )/u).map(x => x.split(' = ')[1]).sort().join(' ');
+// Re-run on independent facts without changing the reader's editors or visible answer.
+// Compare sets, allowing different variable names and a different order of goals.
+async function challenge({facts, shape, solution}, goal, parts) {
+  const retry = 'Не удалось закончить проверку. Попробуйте ещё раз.';
+  if (shape === 'equality') {
+    // Check the two terms before executing the equality. Each blank must stay
+    // a distinct variable. Either side of the equality may be written first.
+    const blanks = solution.match(/\b[A-Z]\w*/g);
+    const [left, right] = solution.slice(0, -1).replace(/\b[A-Z]\w*/g, '_').split(' = ');
+    const pattern = `((${goal}) = (${left} = ${right}) ; (${goal}) = (${right} = ${left}))`;
+    const test = `once((${pattern}, term_variables((${goal}), [${blanks.map(() => '_')}]))).`;
+    const r = await ask(test, parts);
+    if (r.type !== 'answer') return retry;
+    return clean(r.text) === 'false' || /error\(/.test(r.text)
+      ? 'Сверьте обе записи хода с условием. Откуда и куда пошла ладья?' : '';
+  }
+  if (facts) {
+    for (const fact of facts.match(/[^.]+\./g)) {
+      const r = await ask(fact.trim(), parts);
+      if (r.type !== 'answer') return retry;
+      if (clean(r.text) !== 'true') return 'Проверьте, указали ли вы и комнату Нины, и её ключ.';
+    }
+  }
+  const trial = parts.find(p => p.trial)?.trial;
+  if (!trial) return retry;
+  const sample = [{area: {value: trial}, warn: {}}];
+  const expected = await collect(solution.slice(0, -1), sample);
+  if (!expected.all?.length) return retry;
+  const actual = await collect(goal, sample);
+  const key = rows => JSON.stringify([...new Set(rows.map(values))].sort());
+  if (!actual.all || key(actual.all) !== key(expected.all))
+    return 'На других данных запрос дал неверный ответ. Оставьте неизвестные значения переменными, чтобы их нашла Пролог-машина.';
+  return '';
+}
 function checker(box) {
   const want = box.dataset.expect.split('|').map(x => x.split(' ').sort().join(' ')).sort();
-  return (q, answers, say) => {
+  return async (q, answers, say, parts) => {
     if (say.textContent) return;
     const fail = t => { say.className = 'say bad'; say.textContent = t; };
     const forbid = box.dataset.forbid;
@@ -155,7 +193,11 @@ function checker(box) {
     if (!answers.some(a => a.includes(' = '))) return fail(answers[0] === 'true' ? 'Так Пролог-машина только подтверждает то, что вы уже знаете. Поставьте на неизвестное место переменную.' : 'Ничего не нашлось. Попробуйте перечитать вопрос по-русски.');
     const got = [...new Set(answers.filter(a => a.includes(' = ')).map(values))].sort();
     const extra = got.filter(x => !want.includes(x)), miss = want.filter(x => !got.includes(x));
-    if (!extra.length && !miss.length) { say.className = 'say good'; say.textContent = 'Верно.'; }
+    if (!extra.length && !miss.length) {
+      const message = await serial(() => challenge(box.dataset, q.slice(0, -1), parts));
+      if (message) return fail(message);
+      say.className = 'say good'; say.textContent = 'Верно.';
+    }
     else if (extra.length) fail(`Пока не то: среди ответов есть лишний, ${answers.find(a => values(a) === extra[0])}.`);
     else fail(`Не хватает ответов: ${miss.length}. Все ли сведения учтены?`);
   };
@@ -181,7 +223,7 @@ function given(parts, direct, box, editable) {
     if (editable) { text.spellcheck = false; text.autocapitalize = 'off'; text.setAttribute('aria-label', 'Программа, её можно править'); text.oninput = () => { p.area.value = text.value; p.area.dispatchEvent(new Event('input')); }; }
     else text.tabIndex = 0;
     // Counters and other helpers, and a program that stands right above, start folded.
-    fold.open = direct.includes(p.id) && !/inference_(count|limit)/.test(p.area.value) && !(above && (above === p.area.parentNode || above.contains(p.area)));
+    fold.open = (editable || !panel.querySelector("details[open]")) && direct.includes(p.id) && !/inference_(count|limit)/.test(p.area.value) && !(above && (above === p.area.parentNode || above.contains(p.area)));
     fold.append(el('summary', '', 'Дано: ' + (p.name ? `«${p.name}»` : 'программа')), text); fold.ontoggle = put;
     p.area.addEventListener('input', put); put(); panel.append(fold);
   }
@@ -312,6 +354,7 @@ let nearest = null;
 for (const e of document.querySelectorAll('pre.program, pre.query, pre.log, pre.match, .exercise')) {
   if (e.matches('pre.program')) {
     nearest = e.id; e.replaceWith(programCell(e.id, e.textContent.trimEnd(), usesOf(e), `Программа${e.getAttribute('name') || e.dataset.name ? ` «${e.getAttribute('name') || e.dataset.name}»` : ''}. Её можно править.`, e.getAttribute('name') || e.dataset.name).cell);
+    programs.get(nearest).trial = e.dataset.trial;
   } else if (e.matches('pre.query')) {
     const id = e.getAttribute('for') || e.dataset.for || nearest;
     e.replaceWith(queryCell(e.textContent.match(/\?-\s*([\s\S]*?\.)\s*\n/)[1], () => sourceOf([id])));

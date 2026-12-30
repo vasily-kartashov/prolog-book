@@ -1,0 +1,84 @@
+<svg viewBox="0 0 340 378" role="img" aria-label="Слева шесть строк листа с адресами 1, 7, 13, 3, 4, 16. От каждой черта к своей ячейке. Справа ячейки: 1: смотри 2; 2: '.'/2; 3: смотри 5; 4: смотри 6; 5: ida/0; 6: []/0; 7: смотри 8; 8: '.'/2; 9: смотри 11; 10: смотри 12; 11: lev/0; 12: []/0; 13: смотри 14; 14: '.'/2; 15: смотри 3; 16: пусто" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="14" fill="var(--soft)" font-size="13" text-anchor="start">лист</text>
+<text x="170" y="14" fill="var(--soft)" font-size="13" text-anchor="start">ячейки</text>
+<rect x="4" y="40" width="92" height="24" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="14" y="57" fill="var(--soft)" font-size="13" text-anchor="start">1</text>
+<text x="60" y="57" fill="var(--good)" font-size="13" text-anchor="middle" font-family="Fira Mono, monospace">1</text>
+<path d="M98 52L146 33" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="84" width="92" height="24" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="14" y="101" fill="var(--soft)" font-size="13" text-anchor="start">2</text>
+<text x="60" y="101" fill="var(--good)" font-size="13" text-anchor="middle" font-family="Fira Mono, monospace">7</text>
+<path d="M98 96L146 165" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="128" width="92" height="24" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="14" y="145" fill="var(--soft)" font-size="13" text-anchor="start">3</text>
+<text x="60" y="145" fill="var(--good)" font-size="13" text-anchor="middle" font-family="Fira Mono, monospace">13</text>
+<path d="M98 140L146 297" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="172" width="92" height="24" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="14" y="189" fill="var(--soft)" font-size="13" text-anchor="start">4</text>
+<text x="60" y="189" fill="var(--good)" font-size="13" text-anchor="middle" font-family="Fira Mono, monospace">3</text>
+<path d="M98 184L146 77" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="216" width="92" height="24" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="14" y="233" fill="var(--soft)" font-size="13" text-anchor="start">5</text>
+<text x="60" y="233" fill="var(--good)" font-size="13" text-anchor="middle" font-family="Fira Mono, monospace">4</text>
+<path d="M98 228L146 99" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="260" width="92" height="24" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="14" y="277" fill="var(--soft)" font-size="13" text-anchor="start">6</text>
+<text x="60" y="277" fill="var(--good)" font-size="13" text-anchor="middle" font-family="Fira Mono, monospace">16</text>
+<path d="M98 272L146 363" fill="none" stroke="var(--good)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 37.0H260Q266 37.0 266 43.0V47.0Q266 53.0 260 53.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 169.0H260Q266 169.0 266 175.0V179.0Q266 185.0 260 185.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 301.0H260Q266 301.0 266 307.0V311.0Q266 317.0 260 317.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 81.0H260Q266 81.0 266 87.0V113.0Q266 119.0 260 119.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 103.0H273Q279 103.0 279 109.0V135.0Q279 141.0 273 141.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 213.0H260Q266 213.0 266 219.0V245.0Q266 251.0 260 251.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 235.0H273Q279 235.0 279 241.0V267.0Q279 273.0 273 273.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 339.0H286Q292 339.0 292 333.0V87.0Q292 81.0 286 81.0H253m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="24" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="38.0" fill="var(--soft)" font-size="12" text-anchor="end">1</text>
+<text x="210.0" y="38.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">2</text>
+<rect x="170" y="46" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="60.0" fill="var(--soft)" font-size="12" text-anchor="end">2</text>
+<text x="210.0" y="60.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">'.'/2</text>
+<rect x="170" y="68" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="82.0" fill="var(--soft)" font-size="12" text-anchor="end">3</text>
+<text x="210.0" y="82.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">5</text>
+<rect x="170" y="90" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="104.0" fill="var(--soft)" font-size="12" text-anchor="end">4</text>
+<text x="210.0" y="104.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">6</text>
+<rect x="170" y="112" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="126.0" fill="var(--soft)" font-size="12" text-anchor="end">5</text>
+<text x="210.0" y="126.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">ida/0</text>
+<rect x="170" y="134" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="148.0" fill="var(--soft)" font-size="12" text-anchor="end">6</text>
+<text x="210.0" y="148.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">[]/0</text>
+<rect x="170" y="156" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="170.0" fill="var(--soft)" font-size="12" text-anchor="end">7</text>
+<text x="210.0" y="170.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">8</text>
+<rect x="170" y="178" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="192.0" fill="var(--soft)" font-size="12" text-anchor="end">8</text>
+<text x="210.0" y="192.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">'.'/2</text>
+<rect x="170" y="200" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="214.0" fill="var(--soft)" font-size="12" text-anchor="end">9</text>
+<text x="210.0" y="214.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">11</text>
+<rect x="170" y="222" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="236.0" fill="var(--soft)" font-size="12" text-anchor="end">10</text>
+<text x="210.0" y="236.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">12</text>
+<rect x="170" y="244" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="258.0" fill="var(--soft)" font-size="12" text-anchor="end">11</text>
+<text x="210.0" y="258.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">lev/0</text>
+<rect x="170" y="266" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="280.0" fill="var(--soft)" font-size="12" text-anchor="end">12</text>
+<text x="210.0" y="280.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">[]/0</text>
+<rect x="170" y="288" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="302.0" fill="var(--soft)" font-size="12" text-anchor="end">13</text>
+<text x="210.0" y="302.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">14</text>
+<rect x="170" y="310" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="324.0" fill="var(--soft)" font-size="12" text-anchor="end">14</text>
+<text x="210.0" y="324.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">'.'/2</text>
+<rect x="170" y="332" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="346.0" fill="var(--soft)" font-size="12" text-anchor="end">15</text>
+<text x="210.0" y="346.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">3</text>
+<rect x="170" y="354" width="80" height="18" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="164" y="368.0" fill="var(--soft)" font-size="12" text-anchor="end">16</text>
+<text x="210.0" y="368.0" fill="var(--soft)" font-size="12" text-anchor="middle">16 пусто</text>
+</svg>

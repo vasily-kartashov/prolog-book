@@ -1,0 +1,19 @@
+{
+  "revision": "26cd253a1eeb20e5dc4c58912d3e1e7aea8e614e7e9ef007aa2ee5d6be4017d8",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Сопоставил результат portray_clause с новым полем. В нём сохранены все 15 записей без завершающего false. Пропуск Глеба касается мастерской, прямой запрос об архиве должен дать false."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверены §39.8 (добавлены готовая переведённая программа `#translated-lev` и прямой запрос `allowed(gleb, archive).` с противопоставлением интерпретатору из главы 38) и `src/fig/comp-listing.svg` (подпись сдвинута на `x=16` и уточнена до «к началу цикла»). В /tmp/book-review30/full.log все 14 запросов и 5 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "26cd253a1eeb20e5dc4c58912d3e1e7aea8e614e7e9ef007aa2ee5d6be4017d8",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "revision": "a1b71e34f0d1fe83f4c49d08c461d1780d140e59f88ed660a1d6501be6508dfc",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Проверил вопрос о мастерской по правилам двери. Миша гость, мастерская не общедоступна. Глеб отстранён, но у него пропуск. В обоих случаях читатель сохраняет explained."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверен §38.3: приведён полный запрос `explained(allowed(misha, workshop)).` с последующей заменой `misha` на `gleb` и явным напоминанием, что `allowed` пока встречается только внутри записей `rule`. В /tmp/book-review30/full.log все 17 запросов и 5 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "a1b71e34f0d1fe83f4c49d08c461d1780d140e59f88ed660a1d6501be6508dfc",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

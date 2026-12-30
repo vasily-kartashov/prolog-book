@@ -1,0 +1,8 @@
+<svg viewBox="0 0 216 204" role="img" aria-label="Таблица четыре на четыре. Известны: 1 в первой строке слева, 3 во второй строке на третьем месте, 4 в третьей строке на втором месте, 2 в последней строке справа" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M60 6v192M12 54h192M156 6v192M12 150h192" fill="none" stroke="var(--soft)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 6h192v192h-192ZM108 6v192M12 102h192" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36.0" y="38.0" fill="currentColor" font-size="23" text-anchor="middle" font-weight="700">1</text>
+<text x="132.0" y="86.0" fill="currentColor" font-size="23" text-anchor="middle" font-weight="700">3</text>
+<text x="84.0" y="134.0" fill="currentColor" font-size="23" text-anchor="middle" font-weight="700">4</text>
+<text x="180.0" y="182.0" fill="currentColor" font-size="23" text-anchor="middle" font-weight="700">2</text>
+</svg>

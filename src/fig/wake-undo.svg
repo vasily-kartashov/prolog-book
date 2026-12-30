@@ -1,0 +1,18 @@
+<svg viewBox="0 0 340 84" role="img" aria-label="Сначала записка note(no_clock), потом note(no_cup), после возврата снова note(no_clock)" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="52" y="16" fill="currentColor" font-size="15" text-anchor="middle">положили</text>
+<path d="M4 28H90L100 38V74H4Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M90 28V38H100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="48" fill="currentColor" font-size="14.5" text-anchor="middle" font-family="Fira Mono, monospace">note(</text>
+<text x="52.0" y="65" fill="currentColor" font-size="14.5" text-anchor="middle" font-family="Fira Mono, monospace">no_clock)</text>
+<text x="170" y="16" fill="var(--accent)" font-size="15" text-anchor="middle">заменили</text>
+<path d="M122 28H208L218 38V74H122Z" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M208 28V38H218" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170.0" y="48" fill="var(--accent)" font-size="14.5" text-anchor="middle" font-family="Fira Mono, monospace">note(</text>
+<text x="170.0" y="65" fill="var(--accent)" font-size="14.5" text-anchor="middle" font-family="Fira Mono, monospace">no_cup)</text>
+<text x="288" y="16" fill="var(--good)" font-size="15" text-anchor="middle">вернулись</text>
+<path d="M240 28H326L336 38V74H240Z" fill="var(--bg)" stroke="var(--good)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M326 28V38H336" fill="none" stroke="var(--good)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="288.0" y="48" fill="var(--good)" font-size="14.5" text-anchor="middle" font-family="Fira Mono, monospace">note(</text>
+<text x="288.0" y="65" fill="var(--good)" font-size="14.5" text-anchor="middle" font-family="Fira Mono, monospace">no_clock)</text>
+<path d="M103 51h14m-5-4l5 4-5 4M221 51h14m-5-4l5 4-5 4" fill="none" stroke="var(--soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

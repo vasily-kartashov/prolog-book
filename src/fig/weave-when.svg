@@ -1,0 +1,13 @@
+<svg viewBox="0 0 340 142" role="img" aria-label="Слева загрузка: прочесть запись, заменить, положить в память. Справа вопрос: искать в том, что лежит в памяти" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="85" y="18" fill="var(--accent)" font-size="16" text-anchor="middle">загрузка</text>
+<text x="262" y="18" fill="currentColor" font-size="16" text-anchor="middle">вопрос</text>
+<rect x="4" y="30" width="162" height="104" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="16" y="56" fill="currentColor" font-size="15" text-anchor="start">прочесть запись</text>
+<text x="16" y="84" fill="var(--accent)" font-size="15" text-anchor="start">заменить</text>
+<text x="16" y="112" fill="currentColor" font-size="15" text-anchor="start">положить в память</text>
+<path d="M170 82h20m-6-5l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="196" y="30" width="140" height="104" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.3"/>
+<text x="208" y="56" fill="currentColor" font-size="15" text-anchor="start">искать</text>
+<text x="208" y="84" fill="currentColor" font-size="15" text-anchor="start">в том, что</text>
+<text x="208" y="112" fill="currentColor" font-size="15" text-anchor="start">лежит в памяти</text>
+</svg>

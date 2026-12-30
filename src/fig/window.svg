@@ -1,5 +1,5 @@
-<svg viewBox="0 0 340 236" role="img" aria-label="Список 9, 11, 14, 18. Сверху окошко на двоих сдвигается на одного и видит три промежутка: 2, 3 и 4. Внизу окошко сдвинули на двоих, и промежуток между 11 и 14 пропал" font-family="Fira Mono, monospace" font-size="15" fill="currentColor" text-anchor="middle">
-<g font-family="PT Sans, sans-serif" font-size="13.5"><text x="170" y="16">снимаем одного</text><text x="170" y="164" fill="var(--care)">сняли двоих</text></g>
+<svg viewBox="0 0 340 236" role="img" aria-label="Список 9, 11, 14, 18. Сверху окно сдвигается на одну позицию и видит три промежутка: 2, 3 и 4. Внизу окно сдвинули на две позиции, и промежуток между 11 и 14 пропал" font-family="Fira Mono, monospace" font-size="15" fill="currentColor" text-anchor="middle">
+<g font-family="PT Sans, sans-serif" font-size="13.5"><text x="170" y="16">сдвиг на одну позицию</text><text x="170" y="164" fill="var(--care)">сдвиг на две позиции</text></g>
 <text x="50" y="50">9</text><text x="130" y="50">11</text><text x="210" y="50">14</text><text x="290" y="50">18</text>
 <g fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M50 62v10h76v-10M134 62v10h72v-10M214 62v10h76v-10"/></g>
 <g fill="var(--accent)"><text x="88" y="92">2</text><text x="170" y="92">3</text><text x="252" y="92">4</text></g><text x="170" y="122" font-family="PT Sans, sans-serif" font-size="13" fill="var(--soft)">11 и 14 участвуют дважды</text>

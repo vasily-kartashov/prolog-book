@@ -1,0 +1,16 @@
+<svg viewBox="0 0 216 244" role="img" aria-label="piece(Colour, queen). Ячейки: 1: piece/2; 2: пусто; 3: смотри 4; 4: queen/0" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="26" y="14" fill="var(--soft)" font-size="12" text-anchor="start" font-family="Fira Mono, monospace">piece(Colour, queen)</text>
+<path d="M118 88.0H128Q134 88.0 134 94.0V100.0Q134 106.0 128 106.0H121m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="26" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="41.0" fill="var(--soft)" font-size="12" text-anchor="end">1</text>
+<text x="72.0" y="41.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">piece/2</text>
+<rect x="26" y="50" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="65.0" fill="var(--soft)" font-size="12" text-anchor="end">2</text>
+<text x="72.0" y="65.0" fill="var(--soft)" font-size="12" text-anchor="middle">2 пусто</text>
+<rect x="26" y="74" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="89.0" fill="var(--soft)" font-size="12" text-anchor="end">3</text>
+<text x="72.0" y="89.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">4</text>
+<rect x="26" y="98" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="113.0" fill="var(--soft)" font-size="12" text-anchor="end">4</text>
+<text x="72.0" y="113.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">queen/0</text>
+</svg>

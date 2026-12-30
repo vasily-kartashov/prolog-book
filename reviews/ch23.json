@@ -1,0 +1,19 @@
+{
+  "revision": "ec5f0c96da53303caeaae4324ec9e53f10338da6ebf5d0dee4fa608a4bc5a9c0",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Сверил подпись choice-both и таблицу для 360 рублей. Ветка от десяти даёт 12, другая 9. В новом примере с memberd_t указано успешное связывание Truth = false."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверены перенос `src/fig/choice-both.svg` к `group_price` (где действительно разбираются 12 и 9 человек) и новый запрос `memberd_t(vera, [], Truth).` в §23.7 с явным пояснением, что запрос удаётся и связывает `Truth = false`. В /tmp/book-review30/full.log все 29 запросов и 6 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "ec5f0c96da53303caeaae4324ec9e53f10338da6ebf5d0dee4fa608a4bc5a9c0",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

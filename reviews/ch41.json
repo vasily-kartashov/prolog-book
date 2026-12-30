@@ -1,0 +1,19 @@
+{
+  "revision": "112d6f7df9fd8b1a03706fd3a68e9f7c9ad5db22fd36232a00b69255209bd7af",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Проверил перевод append([Who|Others], Back, [Who|Rest]). Названы оба хвоста, общая голова проверяется при сопоставлении третьего аргумента. Для пустого тела перед компилятором объяснена команда done."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Напрямую прочитаны §41.1–§41.3 черновика и проверены 12 иллюстраций: перед первым запросом `united` объяснён `assoc_to_values(Cells, Changed)`, в §41.3 сопоставление головы `append` разложено на 7 конкретных шагов по двум спискам до введения команд `match`/`new`/`old`/`same`, а перед `#compiler` выделено, какие правила нужны для первого запуска с пустым телом (`compiled`, `matched`, `body([], _) --> [done]`). В /tmp/book-review30/full.log все 13 запросов и 6 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "112d6f7df9fd8b1a03706fd3a68e9f7c9ad5db22fd36232a00b69255209bd7af",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

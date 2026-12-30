@@ -1,0 +1,19 @@
+{
+  "revision": "f17c9256b9a46dc7dad92c7ac35a317a8eb497e8ff8dce58e577dba1d3e0f1dd",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "В Chromium после подмены факта запрос barred(Who, archive) выдал Веру, Тимура, Глеба, Зою и nobody. После suspended(_) :- false. осталось ровно четыре человека. Это соответствует объяснению."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверен §22.7: опыт с `suspended(nobody).` дополнен открытым запросом `barred(Who, archive).`, выявляющим утечку `Who = nobody`, и предложено корректное решение `suspended(_) :- false.` с последующим возвратом исходной программы. В /tmp/book-review30/full.log все 26 запросов, 1 журнал и 6 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "f17c9256b9a46dc7dad92c7ac35a317a8eb497e8ff8dce58e577dba1d3e0f1dd",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

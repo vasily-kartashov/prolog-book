@@ -1,0 +1,30 @@
+<svg viewBox="0 0 216 234" role="img" aria-label="Граница 3. След: пуст. Ячейки: 1: пусто; 2: пусто; 3: roza/0; 4: date/2; 5: смотри 7; 6: смотри 8; 7: 17/0; 8: may/0. Ячейки с третьей по восьмую свободны" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<rect x="26" y="4" width="80" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="19.0" fill="var(--soft)" font-size="12" text-anchor="end">1</text>
+<text x="66.0" y="19.0" fill="var(--soft)" font-size="12" text-anchor="middle">1 пусто</text>
+<rect x="26" y="28" width="80" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="43.0" fill="var(--soft)" font-size="12" text-anchor="end">2</text>
+<text x="66.0" y="43.0" fill="var(--soft)" font-size="12" text-anchor="middle">2 пусто</text>
+<rect x="26" y="64" width="80" height="20" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="79.0" fill="var(--soft)" font-size="12" text-anchor="end">3</text>
+<text x="66.0" y="79.0" fill="var(--soft)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">roza/0</text>
+<rect x="26" y="88" width="80" height="20" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="103.0" fill="var(--soft)" font-size="12" text-anchor="end">4</text>
+<text x="66.0" y="103.0" fill="var(--soft)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">date/2</text>
+<rect x="26" y="112" width="80" height="20" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="127.0" fill="var(--soft)" font-size="12" text-anchor="end">5</text>
+<text x="66.0" y="127.0" fill="var(--soft)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">7</text>
+<rect x="26" y="136" width="80" height="20" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="151.0" fill="var(--soft)" font-size="12" text-anchor="end">6</text>
+<text x="66.0" y="151.0" fill="var(--soft)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">8</text>
+<rect x="26" y="160" width="80" height="20" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="175.0" fill="var(--soft)" font-size="12" text-anchor="end">7</text>
+<text x="66.0" y="175.0" fill="var(--soft)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">17/0</text>
+<rect x="26" y="184" width="80" height="20" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="20" y="199.0" fill="var(--soft)" font-size="12" text-anchor="end">8</text>
+<text x="66.0" y="199.0" fill="var(--soft)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">may/0</text>
+<path d="M4 55H212" fill="none" stroke="var(--care)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="212" y="50" fill="var(--care)" font-size="12" text-anchor="end">граница 3</text>
+<text x="26" y="226" fill="var(--soft)" font-size="13" text-anchor="start">след: пуст</text>
+<text x="116" y="140" fill="var(--soft)" font-size="12" text-anchor="start">свободны</text>
+</svg>

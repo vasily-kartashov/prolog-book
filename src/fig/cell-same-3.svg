@@ -1,0 +1,30 @@
+<svg viewBox="0 0 216 198" role="img" aria-label="Ячейки: 1: piece/2; 2: смотри 8; 3: смотри 4; 4: queen/0; 5: piece/2; 6: смотри 8; 7: смотри 4; 8: white/0" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<path d="M118 66.0H128Q134 66.0 134 72.0V78.0Q134 84.0 128 84.0H121m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 138.0H128Q134 138.0 134 144.0V174.0Q134 180.0 128 180.0H121m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 156.0H141Q147 156.0 147 150.0V96.0Q147 90.0 141 90.0H121m6-4l-6 4 6 4" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 42.0H154Q160 42.0 160 48.0V174.0Q160 180.0 154 180.0H121m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="4" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="19.0" fill="var(--soft)" font-size="12" text-anchor="end">1</text>
+<text x="72.0" y="19.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">piece/2</text>
+<rect x="26" y="28" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="43.0" fill="var(--soft)" font-size="12" text-anchor="end">2</text>
+<text x="72.0" y="43.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">8</text>
+<rect x="26" y="52" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="67.0" fill="var(--soft)" font-size="12" text-anchor="end">3</text>
+<text x="72.0" y="67.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">4</text>
+<rect x="26" y="76" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="91.0" fill="var(--soft)" font-size="12" text-anchor="end">4</text>
+<text x="72.0" y="91.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">queen/0</text>
+<rect x="26" y="100" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="115.0" fill="var(--soft)" font-size="12" text-anchor="end">5</text>
+<text x="72.0" y="115.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">piece/2</text>
+<rect x="26" y="124" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="139.0" fill="var(--soft)" font-size="12" text-anchor="end">6</text>
+<text x="72.0" y="139.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">8</text>
+<rect x="26" y="148" width="92" height="20" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+<text x="20" y="163.0" fill="var(--soft)" font-size="12" text-anchor="end">7</text>
+<text x="72.0" y="163.0" fill="var(--accent)" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">4</text>
+<rect x="26" y="172" width="92" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="20" y="187.0" fill="var(--soft)" font-size="12" text-anchor="end">8</text>
+<text x="72.0" y="187.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">white/0</text>
+</svg>

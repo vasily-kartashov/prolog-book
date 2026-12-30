@@ -1,0 +1,19 @@
+{
+  "revision": "0e45d27ecff620b14c2342e8407dacfaf0f2a78b12d70e1b4ade0c01b3d5891d",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "В moved ровно два once. Правка снимает только обёртку solved, сохраняет once(rolls(...)) и возвращает читателя к запросу с очередью. Указан откат."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверен §34.3: опыт с удалением первого `once` в `moved` явно ссылается на запрос с очередью `moved(queue([], []), Carts), length(Carts, Count).`, уточняет удаление скобок и восстановление `once`. В /tmp/book-review30/full.log все 8 запросов и 5 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "0e45d27ecff620b14c2342e8407dacfaf0f2a78b12d70e1b4ade0c01b3d5891d",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

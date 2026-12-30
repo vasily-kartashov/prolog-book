@@ -1,0 +1,19 @@
+{
+  "revision": "be2af82988274c9cc6ba9b4dc21561e51946919b94d4f195a2eaab87d36e781a",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "В задаче 4 указан известный Statement. Проверки об отказе Тимуру запрашивают Condition и проверяют заданное отрицание. В обоих случаях знак отрицания входит в терм."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверена задача 40.4: явно указано, что голова правила `Statement` задана, а условие `Condition` можно как запросить, так и передать для проверки. В /tmp/book-review30/full.log все 6 запросов и 6 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "be2af82988274c9cc6ba9b4dc21561e51946919b94d4f195a2eaab87d36e781a",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

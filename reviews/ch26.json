@@ -1,0 +1,25 @@
+{
+  "revision": "e3f41c794b0a580418f6f5f3e52f6ec4da241bc686beaba5da3f73e3f62bd4e2",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Опыт с must_be теперь явно указывает программу в §26.1 и вопрос fair_fee(Bags, 50), исключая смешение с fair_fee(many, Rubles) из §26.4. После опыта исходные правила восстанавливаются."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверен §26.6: для опыта с `must_be(integer, Bags)` точно указаны программа «То же с решёткой» в §26.1, запрос `fair_fee(Bags, 50).`, ожидаемая ошибка и возврат программы («Нажмите „Вернуть как было“»). В /tmp/book-review30/full.log все 28 запросов и 6 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [
+    {
+      "revision": "e2124b5f1dfeca56ca40c4084c21825fb8bef7b78ffaa73b13f21337d5d0694c",
+      "decision": "object",
+      "evidence": "После §26.4 в поле может оставаться fair_fee(many, Rubles). В §26.6 назвать программу «То же с решёткой» (§26.1), заменить предыдущий вопрос на fair_fee(Bags, 50). После опыта с must_be вернуть исходную программу."
+    }
+  ],
+  "claudeWaiver": {
+    "revision": "e3f41c794b0a580418f6f5f3e52f6ec4da241bc686beaba5da3f73e3f62bd4e2",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

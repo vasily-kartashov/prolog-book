@@ -20,3 +20,9 @@ Prefer structural guarantees over repeated local corrections.
 Do not declare a problem resolved merely because the reported instance has been corrected. Completion requires verification at the level of the underlying problem.
 
 If the search cannot be exhaustive or recurrence cannot be prevented, explicitly state the remaining limitations and the assumptions under which the problem is considered resolved.
+
+## Chapter agreement
+
+Use Codex, Antigravity and Claude for independent adversarial review of every chapter and project. Include natural Russian, a literal reading and actual exercise behavior. Claude joins as soon as its quota permits. A missing review leaves the chapter pending.
+
+Follow the disagreement procedure in EDITORIAL.md. Give reviewers the same revision, all open objections and the relevant test results. Return disputed findings to their authors and the other two reviewers until they explicitly agree. Never infer assent from silence, a majority, a quota failure, a passing test or the author's own edit. Run `node review.mjs ch01` (or omit the chapter for the whole book) before describing a chapter as agreed.

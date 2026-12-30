@@ -1,0 +1,25 @@
+{
+  "revision": "78d2918f2ca49e275dbaec674eeea99212aaf7b48cae2b52a2c34267de549f9e",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Проверено в Chromium. С walk вопрос reach(village, To) даёт пять ответов. §21.4 теперь указывает этот вопрос, а §21.8 ведёт к изменяемым фактам в §21.1 и обратно к запросу в §21.4."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверены §21.3 (явные названия «Лунки рядами» и «Сколько дорог между лунками», запрос `ways(hole(1, 1), hole(5, 5), Count).` и удаление факта), §21.4 (возврат «Куда доедут сани» после опыта с `walk`) и §21.8 (пояснение предварительного запроса `trail(mill, To, _)` перед `road(quay, village, Path)`, проверка состояния перед заменой `trail` на `trial`, точная привязка опыта с `trail(village, island, 40).` к «Карте Саввы» в §21.1 и `reach(village, To).` в §21.4). В /tmp/book-review30/full.log все 15 запросов, 1 журнал и 6 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [
+    {
+      "revision": "0d2a8aa011dc645750e75c948fd48f211291e2e367a39f4197117775d2242572",
+      "decision": "object",
+      "evidence": "В Chromium после замены trail на walk запрошенное перед этим reach(quay, sea) всё ещё даёт false. Указать в §21.4 запрос reach(village, To), он дал пять ответов. В §21.8 направить за фактом в «Карту Саввы» в §21.1, за запросом в §21.4."
+    }
+  ],
+  "claudeWaiver": {
+    "revision": "78d2918f2ca49e275dbaec674eeea99212aaf7b48cae2b52a2c34267de549f9e",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

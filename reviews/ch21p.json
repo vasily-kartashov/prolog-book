@@ -1,0 +1,19 @@
+{
+  "revision": "461a38202b939fbdded43dc5836b33ff4239280c6a4e82b53ebe6d56fd428be1",
+  "open": [],
+  "verdicts": {
+    "Codex": {
+      "decision": "agree",
+      "evidence": "Проверил имя entry_chain в определении, запросе о 14:05 и в вызове из отчёта. Все три совпадают, библиотечное имя chain/2 не занято."
+    },
+    "Antigravity": {
+      "decision": "agree",
+      "evidence": "Проверено переименование `chain` в `entry_chain` в тексте, программе и `report`, устраняющее совпадение имени с библиотечным `chain/2`. В /tmp/book-review30/full.log все 15 запросов и 5 задач прошли в Chromium и WebKit."
+    }
+  },
+  "discussion": [],
+  "claudeWaiver": {
+    "revision": "461a38202b939fbdded43dc5836b33ff4239280c6a4e82b53ebe6d56fd428be1",
+    "reason": "30 декабря 2026 года автор разрешил применить правки этой версии без заключения Claude из-за приостановки доступа."
+  }
+}

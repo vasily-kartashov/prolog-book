@@ -1,0 +1,33 @@
+<svg viewBox="0 0 216 176" role="img" aria-label="Режим чтения. Строка 1 показывает в ячейку 1, та на точку в ячейке 2. Строки 4 и 5 показывают на её места, ячейки 3 и 4" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="4" y="14" fill="var(--good)" font-size="13" text-anchor="start">читает</text>
+<path d="M158 40.0H168Q174 40.0 174 46.0V52.0Q174 58.0 168 58.0H161m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 88.0H168Q174 88.0 174 94.0V124.0Q174 130.0 168 130.0H161m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 112.0H181Q187 112.0 187 118.0V148.0Q187 154.0 181 154.0H161m6-4l-6 4 6 4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="26" width="74" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="78" y="41.0" fill="var(--soft)" font-size="12" text-anchor="end">1</text>
+<text x="121.0" y="41.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">2</text>
+<rect x="84" y="50" width="74" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="78" y="65.0" fill="var(--soft)" font-size="12" text-anchor="end">2</text>
+<text x="121.0" y="65.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">'.'/2</text>
+<rect x="84" y="74" width="74" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="78" y="89.0" fill="var(--soft)" font-size="12" text-anchor="end">3</text>
+<text x="121.0" y="89.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">5</text>
+<rect x="84" y="98" width="74" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="78" y="113.0" fill="var(--soft)" font-size="12" text-anchor="end">4</text>
+<text x="121.0" y="113.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">6</text>
+<rect x="84" y="122" width="74" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="78" y="137.0" fill="var(--soft)" font-size="12" text-anchor="end">5</text>
+<text x="121.0" y="137.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">ida/0</text>
+<rect x="84" y="146" width="74" height="20" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/>
+<text x="78" y="161.0" fill="var(--soft)" font-size="12" text-anchor="end">6</text>
+<text x="121.0" y="161.0" fill="currentColor" font-size="12" text-anchor="middle" font-family="Fira Mono, monospace">[]/0</text>
+<rect x="4" y="26" width="50" height="20" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="29" y="40" fill="var(--good)" font-size="11.5" text-anchor="middle">строка 1</text>
+<path d="M56 36h5" fill="none" stroke="var(--good)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="74" width="50" height="20" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="29" y="88" fill="var(--good)" font-size="11.5" text-anchor="middle">строка 4</text>
+<path d="M56 84h5" fill="none" stroke="var(--good)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="98" width="50" height="20" rx="3" fill="var(--bg)" stroke="var(--good)" stroke-width="1.6"/>
+<text x="29" y="112" fill="var(--good)" font-size="11.5" text-anchor="middle">строка 5</text>
+<path d="M56 108h5" fill="none" stroke="var(--good)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

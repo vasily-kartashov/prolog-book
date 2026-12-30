@@ -1,0 +1,14 @@
+<svg viewBox="0 0 340 190" role="img" aria-label="Три исхода: доказанная лучшая цена 120, промежуток от 75 до 160 без доказательства, плана нет" font-family="PT Sans, sans-serif" font-size="12" fill="currentColor">
+<text x="14" y="20" fill="var(--good)" font-size="15" text-anchor="start" font-weight="bold">доказано: лучшая цена 120</text>
+<path d="M14 44H326" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="212.0" cy="44" r="6" fill="var(--good)"/>
+<text x="212.0" y="63" fill="var(--good)" font-size="13" text-anchor="middle">120</text>
+<text x="14" y="86" fill="var(--accent)" font-size="15" text-anchor="start" font-weight="bold">не доказано: где-то от 75 до 160</text>
+<path d="M14 110H326" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140.0 110H276.0" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="129" fill="var(--accent)" font-size="13" text-anchor="middle">75</text>
+<text x="276.0" y="129" fill="var(--accent)" font-size="13" text-anchor="middle">160</text>
+<text x="14" y="152" fill="var(--care)" font-size="15" text-anchor="start" font-weight="bold">плана нет</text>
+<path d="M14 176H326" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 167l18 18m0-18l-18 18" fill="none" stroke="var(--care)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
