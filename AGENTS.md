@@ -1,3 +1,7 @@
+## Working on the book
+
+Read [the editorial guide](EDITORIAL.md) before writing or reviewing chapters, exercises, illustrations or reader-facing UI. Apply its final checklist across all affected pages.
+
 ## Problem-solving semantics
 
 A reported defect is an observation of a problem, not an exhaustive specification of its instances.
