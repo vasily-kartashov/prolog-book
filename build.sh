@@ -12,6 +12,14 @@ v=$(cat theme/book.css theme/*.js "$out/engine.js" | cksum | cut -d" " -f1)
 page() { pandoc "src/$1.md" -f markdown -t html --syntax-highlighting=none --lua-filter theme/book.lua --template theme/page.html -V v="$v" -o "$out/$1.html" $2; }
 page index
 prev=''; chapters=$(cd src && ls ch*.md | sed 's/\.md$//')
+# Full builds must expose the same reading order in the contents and page navigation.
+if [ "$#" -eq 0 ]; then
+  contents=$(grep -oE 'href="ch[0-9]+p?\.html"' "$out/index.html" | sed 's/^href="//;s/\.html"$//')
+  if [ "$contents" != "$chapters" ]; then
+    echo "Chapter and project links in src/index.md must match src/ch*.md in reading order." >&2
+    exit 1
+  fi
+fi
 for c in $chapters; do
   next=$(echo "$chapters" | awk -v c="$c" 'f{print;exit} $0==c{f=1}')
   case " ${*:-$c} " in *" $c "*)
